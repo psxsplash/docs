@@ -1007,14 +1007,22 @@ end
 
 ```lua
 local pos, rot = SkinnedAnim.GetBone(objectName, bone)  -- bone: name or index
+local pos, rot = SkinnedAnim.GetBone(objectName, bone, offset, rotation)
 ```
 
 Returns where a bone is right now: its world position as a Vec3, and its world rotation as a Vec3 (the same convention as `Entity.GetRotation`). Returns `nil` if the object is not skinned or the bone does not exist. Use it to attach a weapon or an effect to a hand.
 
+`offset` (Vec3, world units) is a point in the bone's own frame: the returned position is then that point as the bone carries it, such as a muzzle or a grip. `rotation` (Vec3, `Entity.SetRotation` units) turns the returned rotation within the bone's frame, so an item can sit at an angle to the hand. Both are optional, default to zero, and either can be `nil`.
+
 ```lua
 local hand = SkinnedAnim.GetBone("Hero", "hand_r")
 if hand then Entity.SetPosition(Entity.Find("Sword"), hand) end
+
+-- A muzzle point 0.1 units along the hand bone's Y axis, and the gun held at a quarter turn.
+local muzzle, rot = SkinnedAnim.GetBone("Hero", "hand_r", Vec3.new(0, 0.1, 0), Vec3.new(0, 0, 0.5))
 ```
+
+Objects placed from `GetBone` in `onUpdate` draw one frame behind the skinned mesh, because the skin pose is computed before `onUpdate` runs.
 
 ---
 
