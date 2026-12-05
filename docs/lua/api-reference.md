@@ -1058,8 +1058,24 @@ Controls.SetEnabledPlayer2(false)
 Enable/disable interaction on specific objects.
 
 ```lua
-Interact.SetEnabled(object, bool)    -- Enable/disable + hide prompt
-Interact.IsEnabled(object)           -- Check state -> boolean
+Interact.SetEnabled(object, bool)       -- Enable/disable + hide prompt
+Interact.IsEnabled(object)              -- Check state -> boolean
+Interact.SetRadius(object, radius)      -- How close the player must be, in world units
+Interact.GetRadius(object)              -- -> radius
+Interact.SetFacingAngle(object, angle)  -- How far off-centre the player may face it
+Interact.GetFacingAngle(object)         -- -> angle (1 when the facing check is off)
+```
+
+Radius and facing angle start at the values set in the editor and take effect on the next interaction check, so they can change while the game runs (a weapon swap changing its reach, for example). Radii above about 724 units are clamped.
+
+The facing angle uses the same units as [`Entity.SetRotationY`](#entity): 1 is 180 degrees. It is the widest angle between the player's forward direction and the object that still counts as facing it, so 0.5 allows 90 degrees either side. An angle of 1 or more turns the facing check off.
+
+```lua
+-- Called when the player switches weapon; target is an interactable entity
+function equipSpear(target)
+    Interact.SetRadius(target, 3)         -- longer reach
+    Interact.SetFacingAngle(target, 0.25) -- must be aimed: 45 degrees either side
+end
 ```
 
 ---
