@@ -2233,6 +2233,7 @@
 <p>The scene settings read <strong>Culling: rooms and portals, N rooms</strong> once one Room exists; with none it reads <strong>Culling: frustum (BVH)</strong>. The <strong>Scene type</strong> dropdown is stored but not read by the engine: culling follows the Rooms.</p>
 <p>A scene holds at most 31 Rooms. A portal with a missing, duplicated or identical Room names shows what to fix under the component, and the export stops until you do.</p>
 <p>Press <strong>Build &gt; Room Debug Overlay</strong> and then Play to see each room's wireframe in the game.</p>
+<p>Scripts can hide, force and query rooms with <a href="../../lua/api-reference/#room"><code>Room</code></a>, and the scene script's <a href="../../lua/events/#scene-callbacks"><code>onRoomChange</code></a> runs when the camera changes room.</p>
 
 
 

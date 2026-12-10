@@ -1561,6 +1561,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Scene Callbacks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiplayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiplayer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2224,6 +2241,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Scene Callbacks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiplayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiplayer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2312,7 +2346,15 @@
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onDisable</span><span class="p">(</span><span class="nv">self</span><span class="p">)</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="c1">-- Called when Entity.SetActive(self, false) deactivates the object.</span>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="kr">end</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onDestroy</span><span class="p">(</span><span class="nv">self</span><span class="p">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="c1">-- Registered, but the engine never calls it.</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="kr">end</span>
 </code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">onDestroy never runs</p>
+<p>No Lua function destroys an object, and clearing a scene calls no callback. Use <code>onDisable</code> instead. See <a href="../../reference/known-issues/#the-engine-never-calls-ondestroy">Known Issues</a>.</p>
+</div>
 <h3 id="per-frame">Per-Frame<a class="headerlink" href="#per-frame" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onUpdate</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">dt</span><span class="p">)</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="c1">-- Called every frame. dt is a 4.12 fixed-point delta time value.</span>
@@ -2346,8 +2388,8 @@
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="kr">end</span>
 </code></pre></div>
 <div class="admonition note">
-<p class="admonition-title">Two players</p>
-<p>These callbacks fire for presses on <strong>either</strong> controller and receive only the <code>button</code> id - not which player pressed it. To handle players separately, poll the <a href="../api-reference/#input"><code>Input.*Player1</code> / <code>Input.*Player2</code></a> functions directly (typically in <code>onUpdate</code>).</p>
+<p class="admonition-title">Several players</p>
+<p>These callbacks fire for presses on <strong>any</strong> controller. <code>player</code> says which one, so check it to handle players separately.</p>
 </div>
 <h2 id="scene-callbacks">Scene Callbacks<a class="headerlink" href="#scene-callbacks" title="Permanent link">&para;</a></h2>
 <p>Defined in the scene's own script (<strong>Script &gt; File</strong> in the <a href="../../editor/scene-settings/#scene-script">scene settings</a>). No <code>self</code> argument.</p>
@@ -2360,48 +2402,65 @@
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="c1">-- Called AFTER all objects are created and their onCreate() has fired.</span>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="c1">-- Good for: UI setup, starting ambient effects, initial game state.</span>
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="kr">end</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onRoomChange</span><span class="p">(</span><span class="nv">oldRoom</span><span class="p">,</span><span class="w"> </span><span class="nv">newRoom</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="c1">-- Called when the camera moves from one room to another.</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="c1">-- Either argument is nil for no room (outside every Room box).</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="kr">end</span>
 </code></pre></div>
-<h2 id="agent-callbacks">Agent Callbacks<a class="headerlink" href="#agent-callbacks" title="Permanent link">&para;</a></h2>
-<p>Defined in the script of an object with an <strong>Agent (NPC)</strong> component (see <a href="../../editor/agents/">Agents</a>). States are the numbers <code>Agent.GetState</code> returns.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onStateEnter</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">newState</span><span class="p">,</span><span class="w"> </span><span class="nv">oldState</span><span class="p">)</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="c1">-- Called after the agent's state changes (Agent.SetState, or Idle -&gt; Patrol on its own).</span>
+<p><code>onRoomChange</code> only runs in a scene with <a href="../../editor/navigation-rooms/#rooms-and-portals">rooms</a>. It is called as the frame is drawn, once per change, with the room numbers <a href="../api-reference/#room"><code>Room</code></a> uses. On the first frame it runs if the camera is not in the room the player started in.</p>
+<h3 id="multiplayer">Multiplayer<a class="headerlink" href="#multiplayer" title="Permanent link">&para;</a></h3>
+<p>In a <a href="../../editor/multiplayer/">multiplayer</a> session the scene script also receives the reliable messages the other consoles send with <a href="../api-reference/#messages"><code>Net</code></a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onNetEvent</span><span class="p">(</span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">arg</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="c1">-- Another console called Net.Send(id, arg): two integers.</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kr">end</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onStateExit</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">state</span><span class="p">)</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="c1">-- Called just before it leaves `state`.</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onNetData</span><span class="p">(</span><span class="nv">str</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="c1">-- Another console called Net.SendData(str): the string as sent.</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="kr">end</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTargetSeen</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">target</span><span class="p">)</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="c1">-- Called when it starts seeing its target (the player unless Agent.SetTarget set another).</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="c1">-- target is nil for the player.</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="kr">end</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTargetLost</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">target</span><span class="p">)</span>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="c1">-- Called once the alert timeout runs out after it last saw or heard the target.</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="kr">end</span>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTargetReached</span><span class="p">(</span><span class="nv">self</span><span class="p">)</span>
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="c1">-- Called when it arrives at a position in the Seek, Wander or Investigate state</span>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="c1">-- (not while following an actor).</span>
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="kr">end</span>
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onPatrolPoint</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">index</span><span class="p">)</span>
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">    </span><span class="c1">-- Called at each patrol waypoint, index counting from 0.</span>
-<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="kr">end</span>
-<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>
-<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onPathBlocked</span><span class="p">(</span><span class="nv">self</span><span class="p">)</span>
-<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">    </span><span class="c1">-- Registered, but the engine never calls it yet.</span>
-<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="kr">end</span>
+</code></pre></div>
+<p>Messages that arrived since the last frame are delivered at the start of the frame, before any game logic.</p>
+<h2 id="agent-callbacks">Agent Callbacks<a class="headerlink" href="#agent-callbacks" title="Permanent link">&para;</a></h2>
+<p>Defined in the script of an object with an <strong>Agent (NPC)</strong> component (see <a href="../../editor/agents/">Agents</a>). States are the numbers <code>Agent.GetState</code> returns.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onStateEnter</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">newState</span><span class="p">,</span><span class="w"> </span><span class="nv">oldState</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="c1">-- Called after the agent's state changes (Agent.SetState, or Idle -&gt; Patrol on its own).</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kr">end</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onStateExit</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">state</span><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="c1">-- Called just before it leaves `state`.</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="kr">end</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTargetSeen</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">target</span><span class="p">)</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="c1">-- Called when it starts seeing its target (the player unless Agent.SetTarget set another).</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="c1">-- target is nil for the player.</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="kr">end</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTargetLost</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">target</span><span class="p">)</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">    </span><span class="c1">-- Called once the alert timeout runs out after it last saw or heard the target.</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="kr">end</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTargetReached</span><span class="p">(</span><span class="nv">self</span><span class="p">)</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">    </span><span class="c1">-- Called when it arrives at a position in the Seek, Wander or Investigate state</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="w">    </span><span class="c1">-- (not while following an actor).</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="kr">end</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onPatrolPoint</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">index</span><span class="p">)</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="w">    </span><span class="c1">-- Called at each patrol waypoint, index counting from 0.</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="kr">end</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onPathBlocked</span><span class="p">(</span><span class="nv">self</span><span class="p">)</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">    </span><span class="c1">-- Registered, but the engine never calls it yet.</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="kr">end</span>
 </code></pre></div>
 <h2 id="trigger-callbacks">Trigger Callbacks<a class="headerlink" href="#trigger-callbacks" title="Permanent link">&para;</a></h2>
 <p>Defined in the script of a <strong>Trigger box</strong> component. <strong>No <code>self</code> argument</strong>: the one argument is <code>index</code>, the trigger's index in the scene.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTriggerEnter</span><span class="p">(</span><span class="nv">index</span><span class="p">)</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="c1">-- Called when the player enters the trigger volume.</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kr">end</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTriggerExit</span><span class="p">(</span><span class="nv">index</span><span class="p">)</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="c1">-- Called when the player leaves the trigger volume.</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="kr">end</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTriggerEnter</span><span class="p">(</span><span class="nv">index</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="c1">-- Called when the player enters the trigger volume.</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kr">end</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTriggerExit</span><span class="p">(</span><span class="nv">index</span><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="c1">-- Called when the player leaves the trigger volume.</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="kr">end</span>
 </code></pre></div>
 <h2 id="callback-execution-order">Callback Execution Order<a class="headerlink" href="#callback-execution-order" title="Permanent link">&para;</a></h2>
 <p>On scene load, callbacks fire in this order:</p>
@@ -2413,7 +2472,9 @@
 </ol>
 <p>During gameplay, per frame:</p>
 <ol>
+<li>Network messages received -&gt; <code>onNetEvent</code>, <code>onNetData</code> (scene script, multiplayer only)</li>
 <li>Cutscenes, animations and skinned meshes tick -&gt; <code>onComplete</code> callbacks</li>
+<li>The scene is drawn -&gt; <code>onRoomChange</code> (scene script, scenes with rooms only)</li>
 <li>Player movement and collision -&gt; <code>onCollideWithPlayer</code>, <code>onTriggerEnter</code> / <code>onTriggerExit</code></li>
 <li><code>onUpdate(self, dt)</code> for each active object with the callback</li>
 <li>Enable/disable events batched and fired -&gt; <code>onEnable</code>, <code>onDisable</code></li>
