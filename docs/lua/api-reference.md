@@ -355,9 +355,22 @@ if Input.GetDevice(1) == "mouse" then
 end
 ```
 
-The older `Input.IsPressedPlayer1(button)`, `Input.IsReleasedPlayer1(button)`,
-`Input.IsHeldPlayer1(button)`, `Input.GetAnalogPlayer1(stick)` and their `Player2`
-versions still work and read players 1 and 2.
+The older one-player functions still work. Each is the function above with `player`
+fixed to 1 or 2:
+
+```lua
+Input.IsPressedPlayer1(button)    -- same as Input.IsPressed(1, button)
+Input.IsReleasedPlayer1(button)   -- same as Input.IsReleased(1, button)
+Input.IsHeldPlayer1(button)       -- same as Input.IsHeld(1, button)
+Input.GetAnalogPlayer1(stick)     -- same as Input.GetAnalog(1, stick)
+
+Input.IsPressedPlayer2(button)    -- same as Input.IsPressed(2, button)
+Input.IsReleasedPlayer2(button)   -- same as Input.IsReleased(2, button)
+Input.IsHeldPlayer2(button)       -- same as Input.IsHeld(2, button)
+Input.GetAnalogPlayer2(stick)     -- same as Input.GetAnalog(2, stick)
+```
+A `button` that is not a number gives `false`. A `stick` of 1 reads the right stick;
+anything else, or none, reads the left one.
 
 !!! note "Button events carry the player"
     The `onButtonPress` / `onButtonRelease` object callbacks fire for presses on any of
@@ -673,6 +686,16 @@ UI.DrawTriangle(p1, p2, p3, c1, c2, c3)
 Draw a filled gouraud triangle. `p1`/`p2`/`p3` are `{x, y}` points; `c1`/`c2`/`c3` are per-vertex `{r, g, b}` colors (the fill is smoothly interpolated between them).
 
 ```lua
+UI.DrawTexturedTriangle(sheet, p1, p2, p3, uv1, uv2, uv3 [, c1, c2, c3] [, blend])
+```
+Draw a triangle textured from a [sprite sheet](../editor/sprites.md)'s texture. `sheet` is the sheet's name or its index (from [`Sprite.SheetIndex`](#sheets-and-animations)). `p1`/`p2`/`p3` are `{x, y}` points and `uv1`/`uv2`/`uv3` the matching `{u, v}` texel positions, counted from the top left of the sheet's texture.
+
+- `c1`/`c2`/`c3`: optional per-vertex `{r, g, b}` tints. Give all three or none; the default, `{128, 128, 128}`, draws the texture as it is.
+- `blend`: `"half"`, `"add"`, `"subtract"` or `"addQuarter"`, or the numbers `1` to `4`. Left out, `"opaque"`, `0` or any other value draws it opaque. Only the texture's semi-transparent texels blend; the others stay opaque.
+
+The call draws nothing when any of `p1` to `uv3` is not a table, and stops the script with an error when only one or two tints are given. An unknown sheet draws a flat magenta triangle and logs the name once.
+
+```lua
 function onUpdate(self, dt)
     -- A red line across the screen
     UI.DrawLine({10, 120}, {310, 120}, {255, 0, 0})
@@ -681,6 +704,11 @@ function onUpdate(self, dt)
     UI.DrawTriangle(
         {160, 40}, {120, 120}, {200, 120},
         {255, 0, 0}, {0, 255, 0}, {0, 0, 255})
+
+    -- The top-left 16x16 of the "hud" sheet, as one half of a square
+    UI.DrawTexturedTriangle("hud",
+        {10, 10}, {42, 10}, {10, 42},
+        {0, 0}, {16, 0}, {0, 16})
 end
 ```
 
@@ -714,9 +742,9 @@ Audio.StopAll()          -- Stop all channels
 Play music tracks burned onto the disc as CD-DA audio. CD-DA only works when running from a disc image, and the editor writes no CD-DA tracks into the images it makes (see [Audio](../editor/audio.md#cd-da)). Track numbers start at 2 because track 1 is the data track.
 
 ```lua
-Audio.PlayCDDA(trackNo)
+Audio.PlayCDDA(trackNo [, loop])
 ```
-Start playing a CD-DA audio track by track number.
+Start playing a CD-DA audio track by track number. With `loop` set to `true` the track starts again from its beginning each time it reaches its end. `Audio.PauseCDDA` and `Audio.StopCDDA` end the looping, and a track resumed with `Audio.ResumeCDDA` plays once to its end.
 
 ```lua
 Audio.PauseCDDA()
@@ -788,6 +816,29 @@ Light functions do nothing if the handle is not a valid light.
 
 ---
 
+## Background
+
+Switch the scene's baked backgrounds: pictures drawn ahead of time and shown from a fixed camera. At most one shows at a time.
+
+```lua
+Background.Show(name)   -- -> true, or false when there is no such background
+```
+Show the background with that name (an exact match: case counts). Its picture fills the screen behind the world, and the objects baked into it are no longer drawn; they still collide, trigger and carry navigation. The camera jumps to the background's position and rotation, takes its [H](#camera) when it has one, and stops following the player. Showing another background while one is up swaps them.
+
+```lua
+Background.Hide()
+```
+Back to the 3D scene: the background's objects are drawn again, and camera following and H go back to what they were before the first `Show`. The camera stays where it is. Does nothing when no background is showing.
+
+```lua
+Background.Current()    -- -> name or nil
+```
+The name of the background showing, or `nil` when none is.
+
+A background the scene starts on is already showing when the first script callback runs, so `onCreate` sees it in `Background.Current()`.
+
+---
+
 ## Scene
 
 Multi-scene management.
@@ -801,6 +852,51 @@ Request a scene transition. The load is **deferred to end-of-frame** - code afte
 Scene.GetIndex()
 ```
 Returns the current scene's index (0-based, the position in the [build list](../editor/scene-settings.md#build-scenes)).
+
+---
+
+## Room
+
+Show, hide and query the [rooms](../editor/navigation-rooms.md#rooms-and-portals) of an indoor scene. Rooms are numbered from 0 to `Room.Count() - 1`. The catch-all room that holds the triangles outside every Room box is not one of them, and is always drawn.
+
+```lua
+Room.Count()
+```
+The number of rooms in the scene, not counting the catch-all. 0 in a scene without rooms.
+
+```lua
+Room.SetVisible(room, visible, force)
+```
+- `visible` false: the room is never drawn, and the camera does not see into it through portals. Objects that moved at run time and skinned meshes are hidden too while their position is inside the room's box. `force` does nothing then.
+- `visible` true: the room is drawn as usual again, when the camera is in it or sees it through a portal.
+- `visible` and `force` true: the room is drawn whenever it is in view, whether or not a portal leads to it.
+
+`visible` and `force` count as `false` when left out, so `Room.SetVisible(room)` hides the room. A `room` that is not a room number does nothing. Every room is back to normal when a scene loads.
+
+```lua
+Room.IsVisible(room)    -- -> boolean or nil
+```
+`false` for a room hidden with `SetVisible`, `true` otherwise. It reports what `SetVisible` set, not whether the room is on screen. `nil` when `room` is not a room number.
+
+```lua
+Room.GetCurrent()       -- -> room or nil
+```
+The room the camera is in, or `nil` when it is in none (or only in the catch-all). It is `nil` in `onSceneCreationStart` and `onCreate`; from `onSceneCreationEnd` it is the room the player starts in, and from the first frame drawn on it follows the camera.
+
+When the current room changes, the scene script's [`onRoomChange(oldRoom, newRoom)`](events.md#scene-callbacks) runs.
+
+```lua
+-- Keep the cellar dark until the lever is pulled
+local CELLAR = 3   -- its number: print Room.GetCurrent() while standing in it
+
+function onSceneCreationEnd()
+    Room.SetVisible(CELLAR, false)
+end
+
+function openCellar()
+    Room.SetVisible(CELLAR, true)
+end
+```
 
 ---
 
@@ -917,6 +1013,77 @@ Cutscene.Play(name, {
 Cutscene.Stop()                -- Stop current cutscene
 Cutscene.IsPlaying()           -- Check if any cutscene is playing -> boolean
 ```
+
+---
+
+## Movie
+
+Play movies off the disc: full-screen, or into a texture while the game runs. A movie's `name` is its file name without the extension: 1 to 8 letters, digits or `_`, with lower case read as upper case. Any other name makes `Movie.Play` and `Movie.PlayOn` return `false`.
+
+Movies stream from the disc drive, so they only play from a disc. Under Play and Run on hardware, which load files over PCdrv, `Movie.PlayOn` returns `false` and a `Movie.Play` movie ends at once with the result `"failed"`.
+
+The editor builds the movie player into the engine only when a scene or a script uses `Movie`. In an engine built without it, every `Movie` function stops the script with an error that says so.
+
+### Full-screen movies
+
+```lua
+Movie.Play(name)                -- -> true if queued
+Movie.Play(name, {
+    skip = true,
+    onComplete = function(result, shown, dropped)
+        -- ...
+    end
+})
+```
+Plays `MOVIES/<NAME>.STR` from the disc. It returns `true` when the movie is queued, and `false` for a bad name, while another movie is queued or playing, or when `behind` is not a 16-bit image. The movie starts on the next frame, so code after the call still runs. A `Scene.Load` in the same frame waits for the movie.
+
+| Option | Meaning |
+|--------|---------|
+| `skip` | `true` lets the player end the movie with **Start** or **Cross** on controller 1. A button already held when it starts does not count. |
+| `loop` | `true` starts the movie again each time it ends. A looping movie without `onUpdate` (and not `behind`) can always be skipped, since nothing else would end it. |
+| `x`, `y` | The picture's top-left corner on the screen. Each one left out centres the picture that way. |
+| `overlay` | `true` plays a movie smaller than the screen over the game's last picture, frozen, instead of on black. Ignored with `thenScene`, `rgb24` or `behind`. |
+| `speed` | The drive speed the movie was made for: `2` reads it at double speed, any other number at single speed. Left out, the speed the disc is read at. |
+| `thenScene` | A scene index (as for `Scene.Load`). The current scene is freed before the movie starts, and this one loads when it ends. `onComplete` and `onUpdate` are ignored with it. |
+| `rgb24` | 24-bit colour instead of 15-bit. Only with `thenScene`, where it is on unless set to `false`; any other movie is 15-bit. |
+| `behind` | A UI image handle from [`UI.FindElement`](#element-lookup). The movie plays into that image, which is drawn behind the 3D scene from then on, and the game keeps running. The image needs a 16 bpp **Bit depth** and the movie must be its size, or the movie fails. |
+| `onUpdate` | `function(frame)`, called every frame the movie plays with the number of frames shown so far. The controllers are read before it, so `Input` works. |
+| `onComplete` | `function(result, shown, dropped)`, called when the movie is over. `result` is `"ended"`, `"skipped"`, `"stopped"` or `"failed"`; `shown` and `dropped` count frames. It may call `Movie.Play` again to chain the next movie. |
+
+Without `behind`, the game stops while the movie plays: no game logic and no Lua but the movie's `onUpdate`. It carries on from where it was when the movie ends. A movie without `thenScene` needs about 200 KB of free memory for 320x240 beside the scene; with `thenScene` the scene is freed first, so it fits beside a scene of any size. A movie that cannot start (not on the disc, no room for it) ends with `"failed"`. A scene load ends a `behind` movie without calling its `onComplete`.
+
+Sound effects and CD music stop when a movie starts; restart the music in `onComplete`. While a movie plays, the `Audio` CD-DA functions stop the script with an error.
+
+```lua
+Movie.Stop()          -- -> true if a movie was playing
+```
+End the playing movie at its next frame, its picture still up. `onComplete` gets `"stopped"`. Called from `onUpdate`, it ends the movie on the frame the script just saw.
+
+```lua
+Movie.IsPlaying()     -- -> true while a movie is queued or playing
+Movie.Frame()         -- frames shown so far by the playing movie, 0 when none plays
+Movie.ReadSpeed()     -- the drive's speed: 1 or 2, or 0 without a drive (PCdrv)
+```
+
+```lua
+-- An intro that the player can skip, then the title scene
+Movie.Play("INTRO", { skip = true, thenScene = 1 })
+```
+
+### Movies on a texture
+
+```lua
+Movie.PlayOn(target, name [, options])   -- -> true if it started
+Movie.StopOn()
+```
+Play `MOVIES/<NAME>.SBS` into a texture while the game runs around it, for a TV screen or a monitor. The file is read into memory when the call is made.
+
+- `target` is an object, whose triangles' 16 bpp texture gets the movie (the rectangle its UVs cover, on the first texture if it has several; every mesh sharing that texture shows the movie too), or a UI image handle from `UI.FindElement` of a 16 bpp image. Make the rectangle's sides multiples of 16 pixels.
+- `options` is a table: `fps` (default 15), `loop` (default `true`) and `onComplete`, a function called with `"ended"` when a movie that does not loop has shown its last frame.
+
+One plays at a time: starting another replaces it, without calling the first one's `onComplete`. `Movie.StopOn` stops it, also without `onComplete`. The texture keeps the last frame shown until the scene loads again.
+
+`Movie.PlayOn` returns `false` when the target has no 16 bpp texture, the file is not on the disc or does not fit in memory, a full-screen or `behind` movie is playing, or the drive is busy: start it before CD music.
 
 ---
 

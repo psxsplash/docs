@@ -26,7 +26,14 @@ end
 function onDisable(self)
     -- Called when Entity.SetActive(self, false) deactivates the object.
 end
+
+function onDestroy(self)
+    -- Registered, but the engine never calls it.
+end
 ```
+
+!!! warning "onDestroy never runs"
+    No Lua function destroys an object, and clearing a scene calls no callback. Use `onDisable` instead. See [Known Issues](../reference/known-issues.md#the-engine-never-calls-ondestroy).
 
 ### Per-Frame
 
@@ -69,8 +76,8 @@ function onButtonRelease(self, button, player)
 end
 ```
 
-!!! note "Two players"
-    These callbacks fire for presses on **either** controller and receive only the `button` id - not which player pressed it. To handle players separately, poll the [`Input.*Player1` / `Input.*Player2`](api-reference.md#input) functions directly (typically in `onUpdate`).
+!!! note "Several players"
+    These callbacks fire for presses on **any** controller. `player` says which one, so check it to handle players separately.
 
 ## Scene Callbacks
 
@@ -86,7 +93,30 @@ function onSceneCreationEnd()
     -- Called AFTER all objects are created and their onCreate() has fired.
     -- Good for: UI setup, starting ambient effects, initial game state.
 end
+
+function onRoomChange(oldRoom, newRoom)
+    -- Called when the camera moves from one room to another.
+    -- Either argument is nil for no room (outside every Room box).
+end
 ```
+
+`onRoomChange` only runs in a scene with [rooms](../editor/navigation-rooms.md#rooms-and-portals). It is called as the frame is drawn, once per change, with the room numbers [`Room`](api-reference.md#room) uses. On the first frame it runs if the camera is not in the room the player started in.
+
+### Multiplayer
+
+In a [multiplayer](../editor/multiplayer.md) session the scene script also receives the reliable messages the other consoles send with [`Net`](api-reference.md#messages):
+
+```lua
+function onNetEvent(id, arg)
+    -- Another console called Net.Send(id, arg): two integers.
+end
+
+function onNetData(str)
+    -- Another console called Net.SendData(str): the string as sent.
+end
+```
+
+Messages that arrived since the last frame are delivered at the start of the frame, before any game logic.
 
 ## Agent Callbacks
 
@@ -149,12 +179,14 @@ On scene load, callbacks fire in this order:
 
 During gameplay, per frame:
 
-1. Cutscenes, animations and skinned meshes tick -> `onComplete` callbacks
-2. Player movement and collision -> `onCollideWithPlayer`, `onTriggerEnter` / `onTriggerExit`
-3. `onUpdate(self, dt)` for each active object with the callback
-4. Enable/disable events batched and fired -> `onEnable`, `onDisable`
-5. Controller state updated -> `onInteract`, then `onButtonPress` / `onButtonRelease`
-6. Navigation mesh update
+1. Network messages received -> `onNetEvent`, `onNetData` (scene script, multiplayer only)
+2. Cutscenes, animations and skinned meshes tick -> `onComplete` callbacks
+3. The scene is drawn -> `onRoomChange` (scene script, scenes with rooms only)
+4. Player movement and collision -> `onCollideWithPlayer`, `onTriggerEnter` / `onTriggerExit`
+5. `onUpdate(self, dt)` for each active object with the callback
+6. Enable/disable events batched and fired -> `onEnable`, `onDisable`
+7. Controller state updated -> `onInteract`, then `onButtonPress` / `onButtonRelease`
+8. Navigation mesh update
 
 !!! note "Collision runs before onUpdate, not after"
     A position you write in `onUpdate` is not collision-checked until the *next*
