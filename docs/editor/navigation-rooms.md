@@ -47,3 +47,5 @@ The scene settings read **Culling: rooms and portals, N rooms** once one Room ex
 A scene holds at most 31 Rooms. A portal with a missing, duplicated or identical Room names shows what to fix under the component, and the export stops until you do.
 
 Press **Build > Room Debug Overlay** and then Play to see each room's wireframe in the game.
+
+Scripts can hide, force and query rooms with [`Room`](../lua/api-reference.md#room), and the scene script's [`onRoomChange`](../lua/events.md#scene-callbacks) runs when the camera changes room.
