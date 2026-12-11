@@ -47,6 +47,33 @@ The engine reserves fixed-size pools for these, which is also why the editor enf
 | Runtime lights | 16 per scene, 4 per mesh |
 | `Persist` entries | 16 numbers |
 
+## The profiler overlay
+
+A psxsplash built with `make PROFILER=1` draws a pie chart and a table in the corner of the screen. The engine times each part of a frame with the GPU timer and updates the overlay every frame.
+
+| Field | What it times |
+|-------|---------------|
+| **PF** | The whole game tick, in milliseconds: everything the CPU does for one frame, from the start of animation to the end of the frame's work. It does not include waiting for vblank. At 30 fps a frame has 33.3 ms, at 60 fps 16.7 ms, so a PF above that drops frames. |
+| **AN** | Animation: cutscenes, object animations, screen effects and skinned meshes. |
+| **RN** | Rendering: transforming, clipping and sorting the visible triangles, sprites and UI into the frame's draw list. |
+| **CL** | Collision: the player's box against the scene's colliders, `onCollideWithPlayer` events, trigger boxes and reverb zones. |
+| **LU** | Lua: every active object's `onUpdate`. |
+| **CT** | Controls: button events to scripts, interactions and the player's movement input. |
+| **NV** | Navigation: gravity, jumping and keeping the player on the nav regions. |
+| **OT** | Other: the rest of PF, such as agents, the camera, streaming, CD reads, networking and scene loads. |
+
+Each row shows milliseconds and its share of PF. The pie shows the same shares.
+
+To lower each one:
+
+- **RN** is usually the biggest. Draw fewer triangles at once: split indoor scenes into [rooms and portals](../editor/navigation-rooms.md#rooms-and-portals), use fog to shorten the view, and simplify meshes the camera sees from far away. The status bar's triangle meter counts what a frame can see.
+- **LU**: move work out of `onUpdate` into events, and remove `onUpdate` from objects that do not need it.
+- **CL**: fewer colliders and trigger boxes, or simpler boxes.
+- **AN**: fewer skinned meshes playing at once, and fewer bones.
+- **CT**: button callbacks run every time a button changes, so keep them short.
+- **NV**: fewer, larger nav regions.
+- **OT**: many agents, or a streamed world loading regions, show up here.
+
 ## Keeping to budget
 
 ### Textures (VRAM)
