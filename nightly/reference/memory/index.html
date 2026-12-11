@@ -1908,6 +1908,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-profiler-overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The profiler overlay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#keeping-to-budget" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2211,6 +2222,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-profiler-overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The profiler overlay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#keeping-to-budget" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2412,6 +2434,61 @@
 </tr>
 </tbody>
 </table>
+<h2 id="the-profiler-overlay">The profiler overlay<a class="headerlink" href="#the-profiler-overlay" title="Permanent link">&para;</a></h2>
+<p>A psxsplash built with <code>make PROFILER=1</code> draws a pie chart and a table in the corner of the screen. The engine times each part of a frame with the GPU timer and updates the overlay every frame.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it times</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PF</strong></td>
+<td>The whole game tick, in milliseconds: everything the CPU does for one frame, from the start of animation to the end of the frame's work. It does not include waiting for vblank. At 30 fps a frame has 33.3 ms, at 60 fps 16.7 ms, so a PF above that drops frames.</td>
+</tr>
+<tr>
+<td><strong>AN</strong></td>
+<td>Animation: cutscenes, object animations, screen effects and skinned meshes.</td>
+</tr>
+<tr>
+<td><strong>RN</strong></td>
+<td>Rendering: transforming, clipping and sorting the visible triangles, sprites and UI into the frame's draw list.</td>
+</tr>
+<tr>
+<td><strong>CL</strong></td>
+<td>Collision: the player's box against the scene's colliders, <code>onCollideWithPlayer</code> events, trigger boxes and reverb zones.</td>
+</tr>
+<tr>
+<td><strong>LU</strong></td>
+<td>Lua: every active object's <code>onUpdate</code>.</td>
+</tr>
+<tr>
+<td><strong>CT</strong></td>
+<td>Controls: button events to scripts, interactions and the player's movement input.</td>
+</tr>
+<tr>
+<td><strong>NV</strong></td>
+<td>Navigation: gravity, jumping and keeping the player on the nav regions.</td>
+</tr>
+<tr>
+<td><strong>OT</strong></td>
+<td>Other: the rest of PF, such as agents, the camera, streaming, CD reads, networking and scene loads.</td>
+</tr>
+</tbody>
+</table>
+<p>Each row shows milliseconds and its share of PF. The pie shows the same shares.</p>
+<p>To lower each one:</p>
+<ul>
+<li><strong>RN</strong> is usually the biggest. Draw fewer triangles at once: split indoor scenes into <a href="../../editor/navigation-rooms/#rooms-and-portals">rooms and portals</a>, use fog to shorten the view, and simplify meshes the camera sees from far away. The status bar's triangle meter counts what a frame can see.</li>
+<li><strong>LU</strong>: move work out of <code>onUpdate</code> into events, and remove <code>onUpdate</code> from objects that do not need it.</li>
+<li><strong>CL</strong>: fewer colliders and trigger boxes, or simpler boxes.</li>
+<li><strong>AN</strong>: fewer skinned meshes playing at once, and fewer bones.</li>
+<li><strong>CT</strong>: button callbacks run every time a button changes, so keep them short.</li>
+<li><strong>NV</strong>: fewer, larger nav regions.</li>
+<li><strong>OT</strong>: many agents, or a streamed world loading regions, show up here.</li>
+</ul>
 <h2 id="keeping-to-budget">Keeping to budget<a class="headerlink" href="#keeping-to-budget" title="Permanent link">&para;</a></h2>
 <h3 id="textures-vram">Textures (VRAM)<a class="headerlink" href="#textures-vram" title="Permanent link">&para;</a></h3>
 <ol>
