@@ -36,6 +36,7 @@ Below, the tracks run down the left and time runs across. The red line is the sc
 | UI | Canvas Visible, Element Visible, Progress, Position, Colour | A canvas, or `canvas/element` |
 | Light | Position, Colour, Intensity, Radius, Enabled | An object with a [runtime light](lighting.md#runtime-lights) |
 | Rumble | Small motor, Large motor | none |
+| Particles | Stop, Play, Burst, Clear on each key | An object with a [particle emitter](particles.md#from-the-timeline) |
 
 A sequence has at most 8 tracks, with 64 keys on each. The count shows as **TRACKS 5 / 8**. Object and light positions must stay within 8 x the scene's [GTE scaling](scene-settings.md#rendering) of the origin. A track's right-click menu has **Remove track** and **Drive instead**, which points the track at another target.
 
@@ -44,7 +45,7 @@ A sequence has at most 8 tracks, with 64 keys on each. The count shows as **TRAC
 - **Double-click a lane** to put a key at the scrub head.
 - Drag a key to move it. Drag across lanes to box-select; dragging one moves the selection. **Del** deletes it.
 - **Ctrl+C** and **Ctrl+V** copy keys and paste them at the scrub head.
-- Select a key and the row at the bottom of the panel shows its **VALUE** and its **CURVE**: the interpolation from the previous key into this one, **Linear**, **Step**, **In**, **Out** or **In-out**. On/off tracks hold each key until the next.
+- Select a key and the row at the bottom of the panel shows its **VALUE** and its **CURVE**: the interpolation from the previous key into this one, **Linear**, **Step**, **In**, **Out** or **In-out**. On/off tracks hold each key until the next. A **Particles** key has no curve: its row picks the action, and **COUNT** for a burst.
 
 ## Audio and skin events (cutscenes)
 
