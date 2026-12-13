@@ -48,4 +48,4 @@ A scene holds at most 31 Rooms. A portal with a missing, duplicated or identical
 
 Press **Build > Room Debug Overlay** and then Play to see each room's wireframe in the game.
 
-Scripts can hide, force and query rooms with [`Room`](../lua/api-reference.md#room), and the scene script's [`onRoomChange`](../lua/events.md#scene-callbacks) runs when the camera changes room.
+Scripts can hide, force and query rooms with [`Room`](../lua/api-reference.md#room), and the scene script's [`onRoomChange`](../lua/events.md#scene-callbacks) runs when the camera changes room. Cutscenes and animations can hide and show rooms at a frame with a [Room Visibility track](timeline.md#room-and-lua-event-tracks).

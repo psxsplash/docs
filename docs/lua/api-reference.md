@@ -885,6 +885,8 @@ The room the camera is in, or `nil` when it is in none (or only in the catch-all
 
 When the current room changes, the scene script's [`onRoomChange(oldRoom, newRoom)`](events.md#scene-callbacks) runs.
 
+A cutscene or animation can do what `Room.SetVisible` does at a frame, with a [Room Visibility track](../editor/timeline.md#room-and-lua-event-tracks).
+
 ```lua
 -- Keep the cellar dark until the lever is pulled
 local CELLAR = 3   -- its number: print Room.GetCurrent() while standing in it
