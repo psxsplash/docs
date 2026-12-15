@@ -120,7 +120,7 @@ Messages that arrived since the last frame are delivered at the start of the fra
 
 ## Agent Callbacks
 
-Defined in the script of an object with an **Agent (NPC)** component (see [Agents](../editor/agents.md)). States are the numbers `Agent.GetState` returns.
+Defined in the script of an object with an **Agent (NPC)** component (see [Agents](../editor/agents.md)). States are the numbers `Agent.GetState` returns, named `Agent.IDLE` to `Agent.CUSTOM`.
 
 ```lua
 function onStateEnter(self, newState, oldState)
@@ -141,8 +141,10 @@ function onTargetLost(self, target)
 end
 
 function onTargetReached(self)
-    -- Called when it arrives at a position in the Seek, Wander or Investigate state
-    -- (not while following an actor).
+    -- Called when it arrives at a position (Agent.MoveTo, Seek, Wander, Investigate),
+    -- or comes within its stop distance of the actor it follows (Agent.SetTarget):
+    -- once per catch, and again only after that actor got more than twice the stop
+    -- distance away. Never in Patrol (onPatrolPoint) or Flee.
 end
 
 function onPatrolPoint(self, index)

@@ -30,7 +30,7 @@ The inspector (and the build's problems list) warns about more than 8 waypoints 
 
 ## States
 
-An agent is always in one of eight states. `Agent.GetState` returns the number, `Agent.SetState` changes it.
+An agent is always in one of eight states. `Agent.GetState` returns the number, `Agent.SetState` changes it. The `Agent` table names them: `Agent.IDLE` (0) through `Agent.CUSTOM` (7).
 
 | # | State | What the engine does in it |
 |---|-------|---------------------------|
@@ -52,16 +52,16 @@ The `Agent.*` functions take an **actor** handle: `self` in the agent's own scri
 ```lua
 -- On the Guard's own script.
 function onTargetSeen(self, target)
-    Agent.SetState(self, 2)            -- Seek
+    Agent.SetState(self, Agent.SEEK)
     Agent.SetTarget(self, Actor.GetPlayer())
 end
 
 function onTargetLost(self, target)
-    Agent.SetState(self, 6)            -- Investigate the last known position
+    Agent.SetState(self, Agent.INVESTIGATE)  -- the last known position
 end
 
 function onTargetReached(self)
-    Agent.SetState(self, 1)            -- back to the patrol
+    Agent.SetState(self, Agent.PATROL)       -- caught the player, or found nobody: patrol again
 end
 
 function onPatrolPoint(self, index)
@@ -69,4 +69,4 @@ function onPatrolPoint(self, index)
 end
 ```
 
-The agent events are object callbacks on the agent's own script (see [Events](../lua/events.md#agent-callbacks)): `onStateEnter(self, newState, oldState)`, `onStateExit(self, state)`, `onTargetSeen(self, target)`, `onTargetLost(self, target)` (target is nil when it is the player), `onTargetReached(self)` (arrived at a position in Seek, Wander or Investigate; not while following an actor), `onPatrolPoint(self, index)` (0-based) and `onPathBlocked(self)`. The engine registers `onPathBlocked` but never calls it yet.
+The agent events are object callbacks on the agent's own script (see [Events](../lua/events.md#agent-callbacks)): `onStateEnter(self, newState, oldState)`, `onStateExit(self, state)`, `onTargetSeen(self, target)`, `onTargetLost(self, target)` (target is nil when it is the player), `onTargetReached(self)` (arrived at a position, or caught up with the actor it follows: once per catch, again only after that actor got more than twice the stop distance away; never in Patrol or Flee), `onPatrolPoint(self, index)` (0-based) and `onPathBlocked(self)`. The engine registers `onPathBlocked` but never calls it yet.

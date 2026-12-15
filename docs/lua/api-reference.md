@@ -1517,7 +1517,7 @@ Walking speed per frame as a whole number of engine units: see the warning below
 ```lua
 Agent.GetState(actor)  -- -> state
 ```
-The state number: 0 Idle, 1 Patrol, 2 Seek, 3 Flee, 4 Attack, 5 Wander, 6 Investigate, 7 Custom.
+The state number: 0 Idle, 1 Patrol, 2 Seek, 3 Flee, 4 Attack, 5 Wander, 6 Investigate, 7 Custom. The same numbers are `Agent.IDLE`, `Agent.PATROL`, `Agent.SEEK`, `Agent.FLEE`, `Agent.ATTACK`, `Agent.WANDER`, `Agent.INVESTIGATE` and `Agent.CUSTOM`.
 
 ```lua
 Agent.SetState(actor, state)
