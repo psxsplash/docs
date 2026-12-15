@@ -5391,7 +5391,7 @@ Walking speed per frame as a whole number of engine units: see the warning below
 <h3 id="state-machine">State machine<a class="headerlink" href="#state-machine" title="Permanent link">&para;</a></h3>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-165-1" name="__codelineno-165-1" href="#__codelineno-165-1"></a><span class="nv">Agent</span><span class="p">.</span><span class="nf">GetState</span><span class="p">(</span><span class="nv">actor</span><span class="p">)</span><span class="w">  </span><span class="c1">-- -&gt; state</span>
 </code></pre></div>
-The state number: 0 Idle, 1 Patrol, 2 Seek, 3 Flee, 4 Attack, 5 Wander, 6 Investigate, 7 Custom.</p>
+The state number: 0 Idle, 1 Patrol, 2 Seek, 3 Flee, 4 Attack, 5 Wander, 6 Investigate, 7 Custom. The same numbers are <code>Agent.IDLE</code>, <code>Agent.PATROL</code>, <code>Agent.SEEK</code>, <code>Agent.FLEE</code>, <code>Agent.ATTACK</code>, <code>Agent.WANDER</code>, <code>Agent.INVESTIGATE</code> and <code>Agent.CUSTOM</code>.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-166-1" name="__codelineno-166-1" href="#__codelineno-166-1"></a><span class="nv">Agent</span><span class="p">.</span><span class="nf">SetState</span><span class="p">(</span><span class="nv">actor</span><span class="p">,</span><span class="w"> </span><span class="nv">state</span><span class="p">)</span>
 </code></pre></div>
 Changes the state: runs <code>onStateExit</code> and <code>onStateEnter</code> on the agent's script and plays the state's skin clip when one is set.</p>
