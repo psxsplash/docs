@@ -1020,7 +1020,7 @@ Cutscene.IsPlaying()           -- Check if any cutscene is playing -> boolean
 
 Play movies off the disc: full-screen, or into a texture while the game runs. A movie's `name` is its file name without the extension: 1 to 8 letters, digits or `_`, with lower case read as upper case. Any other name makes `Movie.Play` and `Movie.PlayOn` return `false`.
 
-Movies stream from the disc drive, so they only play from a disc. Under Play and Run on hardware, which load files over PCdrv, `Movie.PlayOn` returns `false` and a `Movie.Play` movie ends at once with the result `"failed"`.
+Movies stream from the disc drive. Play loads the scenes over PCdrv and puts the movies listed under Project settings > Movies on a disc in the drive, so they play there too. Run on hardware has no such disc: there `Movie.PlayOn` returns `false` and a `Movie.Play` movie ends at once with the result `"failed"`.
 
 The editor builds the movie player into the engine only when a scene or a script uses `Movie`. In an engine built without it, every `Movie` function stops the script with an error that says so.
 
