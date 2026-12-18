@@ -28,6 +28,22 @@ Audio.Stop(channel)
 
 See the [`Audio` API](../lua/api-reference.md#audio).
 
+## Sound banks
+
+A scene's own clips all sit in sound RAM for as long as the scene runs. A sound bank is a set of clips that is only there while it is loaded, so a level can swap its ambience, or a dialogue scene its voice lines, inside the 512 KB.
+
+Make banks in **Project Settings > Sound banks**: **Add bank**, name it, then **Add clip** from the project's audio files. Each clip has the name Lua plays it by, a sample rate and a loop switch. Names are letters, digits, `_` and `-`, up to 15. The bank's size shows beside its name.
+
+A scene loads banks with it from its own **Sound banks** section in the scene inspector: switch on the banks it should start with. Lua loads and unloads the rest:
+
+```lua
+Audio.LoadBank("forest")
+Audio.Play("forest/bird")
+Audio.UnloadBank("forest")
+```
+
+Up to 8 banks are loaded at once, in the sound RAM the scene's clips and reverb leave. The export warns when a scene preloads a bank that is missing or does not fit. See the [`Audio` API](../lua/api-reference.md#sound-banks).
+
 ## CD-DA
 
 `Audio.PlayCDDA` plays audio tracks burned on a disc. The editor's disc images hold one data track, and Play and Run on hardware load files over PCdrv, so these calls have nothing to play. A scene with [world streaming](world-streaming.md) on ignores them as well. Use audio clips for music.
