@@ -4914,6 +4914,7 @@ The number of rooms in the scene, not counting the catch-all. 0 in a scene witho
 </code></pre></div>
 The room the camera is in, or <code>nil</code> when it is in none (or only in the catch-all). It is <code>nil</code> in <code>onSceneCreationStart</code> and <code>onCreate</code>; from <code>onSceneCreationEnd</code> it is the room the player starts in, and from the first frame drawn on it follows the camera.</p>
 <p>When the current room changes, the scene script's <a href="../events/#scene-callbacks"><code>onRoomChange(oldRoom, newRoom)</code></a> runs.</p>
+<p>A cutscene or animation can do what <code>Room.SetVisible</code> does at a frame, with a <a href="../../editor/timeline/#room-and-lua-event-tracks">Room Visibility track</a>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-104-1" name="__codelineno-104-1" href="#__codelineno-104-1"></a><span class="c1">-- Keep the cellar dark until the lever is pulled</span>
 <a id="__codelineno-104-2" name="__codelineno-104-2" href="#__codelineno-104-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">CELLAR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w">   </span><span class="c1">-- its number: print Room.GetCurrent() while standing in it</span>
 <a id="__codelineno-104-3" name="__codelineno-104-3" href="#__codelineno-104-3"></a>

@@ -1172,6 +1172,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#room-and-lua-event-tracks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room and Lua event tracks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Room and Lua event tracks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#timeline-events-in-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeline events in scripts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#audio-and-skin-events-cutscenes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2149,6 +2177,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#room-and-lua-event-tracks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room and Lua event tracks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Room and Lua event tracks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#timeline-events-in-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeline events in scripts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#audio-and-skin-events-cutscenes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2272,6 +2328,16 @@
 <td>Stop, Play, Burst, Clear on each key</td>
 <td>An object with a <a href="../particles/#from-the-timeline">particle emitter</a></td>
 </tr>
+<tr>
+<td>Room Visibility</td>
+<td>A room, Visible and Force on each key</td>
+<td>none: each key picks its <a href="#room-and-lua-event-tracks">room</a></td>
+</tr>
+<tr>
+<td>Lua Event</td>
+<td>An event and an Arg on each key</td>
+<td>none: each key calls the scene script's <a href="#room-and-lua-event-tracks"><code>onTimelineEvent</code></a></td>
+</tr>
 </tbody>
 </table>
 <p>A sequence has at most 8 tracks, with 64 keys on each. The count shows as <strong>TRACKS 5 / 8</strong>. Object and light positions must stay within 8 x the scene's <a href="../scene-settings/#rendering">GTE scaling</a> of the origin. A track's right-click menu has <strong>Remove track</strong> and <strong>Drive instead</strong>, which points the track at another target.</p>
@@ -2280,23 +2346,43 @@
 <li><strong>Double-click a lane</strong> to put a key at the scrub head.</li>
 <li>Drag a key to move it. Drag across lanes to box-select; dragging one moves the selection. <strong>Del</strong> deletes it.</li>
 <li><strong>Ctrl+C</strong> and <strong>Ctrl+V</strong> copy keys and paste them at the scrub head.</li>
-<li>Select a key and the row at the bottom of the panel shows its <strong>VALUE</strong> and its <strong>CURVE</strong>: the interpolation from the previous key into this one, <strong>Linear</strong>, <strong>Step</strong>, <strong>In</strong>, <strong>Out</strong> or <strong>In-out</strong>. On/off tracks hold each key until the next. A <strong>Particles</strong> key has no curve: its row picks the action, and <strong>COUNT</strong> for a burst.</li>
+<li>Select a key and the row at the bottom of the panel shows its <strong>VALUE</strong> and its <strong>CURVE</strong>: the interpolation from the previous key into this one, <strong>Linear</strong>, <strong>Step</strong>, <strong>In</strong>, <strong>Out</strong> or <strong>In-out</strong>. On/off tracks hold each key until the next. A <strong>Particles</strong> key has no curve: its row picks the action, and <strong>COUNT</strong> for a burst. <strong>Room Visibility</strong> and <strong>Lua Event</strong> keys have no curve either; their rows are described <a href="#room-and-lua-event-tracks">below</a>.</li>
 </ul>
+<h2 id="room-and-lua-event-tracks">Room and Lua event tracks<a class="headerlink" href="#room-and-lua-event-tracks" title="Permanent link">&para;</a></h2>
+<p>Particles, Room Visibility and Lua Event keys are commands, not values: each one fires once, when playback reaches its frame. A slow frame that steps over several frames still fires every key it passed. Both kinds of track work in cutscenes and animations, and need no target, so one track can carry keys for several rooms or events.</p>
+<ul>
+<li><strong>Room Visibility</strong>: a key's <strong>ROOM</strong> dropdown lists the scene's rooms by number and name (the Room objects in scene order, from 0, as <a href="../../lua/api-reference/#room"><code>Room</code></a> numbers them). <strong>VISIBLE</strong> and <strong>FORCE</strong> do what <code>Room.SetVisible(room, visible, force)</code> does: hide the room, show it again, or with both on draw it whenever it is in view. The room stays as the key left it after the sequence ends or is stopped.</li>
+<li><strong>Lua Event</strong>: a key's <strong>EVENT</strong> dropdown lists the scene's named events; typing a new name in it adds one. <strong>ARG</strong> is a number passed along, -32768 to 32767. When playback reaches the key, the scene script's <code>onTimelineEvent(id, arg)</code> runs.</li>
+</ul>
+<h3 id="timeline-events-in-scripts">Timeline events in scripts<a class="headerlink" href="#timeline-events-in-scripts" title="Permanent link">&para;</a></h3>
+<p>Each named event has a number, its id, which is what the key stores. The export gives scripts the names: a table <code>TimelineEvents</code> that every script can read, built before any script runs, so compare <code>id</code> with <code>TimelineEvents.Door</code> rather than with a number.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- Scene script: a cutscene with Lua Event keys Door (arg 1) and Alarm.</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onTimelineEvent</span><span class="p">(</span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">arg</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nv">TimelineEvents</span><span class="p">.</span><span class="py">Door</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">        </span><span class="nv">Audio</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="s2">"creak"</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">        </span><span class="nv">Room</span><span class="p">.</span><span class="nf">SetVisible</span><span class="p">(</span><span class="nv">arg</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">   </span><span class="c1">-- the arg is the room to open</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="kr">elseif</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nv">TimelineEvents</span><span class="p">.</span><span class="py">Alarm</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="nv">Cutscene</span><span class="p">.</span><span class="nf">Stop</span><span class="p">()</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="nv">Cutscene</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="s2">"alarm"</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="kr">end</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="kr">end</span>
+</code></pre></div>
+<p><code>onTimelineEvent</code> runs after the cutscene or animation has moved on for the frame, and before its <code>onComplete</code> when that frame ends it. It may play or stop cutscenes and animations; keys already reached on that frame still fire. Room keys on the same frame have already been applied, so <code>Room.IsVisible</code> sees them.</p>
 <h2 id="audio-and-skin-events-cutscenes">Audio and skin events (cutscenes)<a class="headerlink" href="#audio-and-skin-events-cutscenes" title="Permanent link">&para;</a></h2>
 <p>Cutscenes also have an <strong>EVENTS</strong> lane. <strong>Audio event</strong> plays an <a href="../audio/">audio clip</a> by name at a frame, with a volume and a pan. <strong>Skin clip event</strong> starts a clip on a <a href="../skinned-animation/">skinned object</a> at a frame, looping or not. Animations take skin clip events but no audio.</p>
 <p>A cutscene holds at most 64 audio events and 16 skin events, and a scene at most 16 cutscenes.</p>
 <h2 id="from-a-script">From a script<a class="headerlink" href="#from-a-script" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">Cutscene</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="s2">"intro"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nv">onComplete</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">        </span><span class="nv">Scene</span><span class="p">.</span><span class="nf">Load</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kr">end</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">})</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nv">Animation</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="s2">"lift"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">Cutscene</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="s2">"intro"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nv">onComplete</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="nv">Scene</span><span class="p">.</span><span class="nf">Load</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="kr">end</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">})</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nv">Animation</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="s2">"lift"</span><span class="p">)</span>
 </code></pre></div>
 <p>In the <a href="../block-editor/">block editor</a>, <strong>play cutscene</strong> does the same. See the <a href="../../lua/api-reference/#cutscene"><code>Cutscene</code></a> and <a href="../../lua/api-reference/#animation"><code>Animation</code></a> APIs.</p>
 <div class="admonition note">
 <p class="admonition-title">Export checks</p>
-<p>An export stops with an error when a track targets an object, canvas, element or clip that does not exist, or when an animation holds a camera track or an audio event.</p>
+<p>An export stops with an error when a track targets an object, canvas, element or clip that does not exist, or when an animation holds a camera track or an audio event. It also stops on a Room Visibility key for a room the scene does not have, a Lua Event key whose event is not one of the scene's named events, an id or arg outside -32768 to 32767, and an event name that is not a Lua name (letters, digits and <code>_</code>, not starting with a digit) or is used twice.</p>
 </div>
 
 
