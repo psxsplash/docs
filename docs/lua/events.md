@@ -102,6 +102,22 @@ end
 
 `onRoomChange` only runs in a scene with [rooms](../editor/navigation-rooms.md#rooms-and-portals). It is called as the frame is drawn, once per change, with the room numbers [`Room`](api-reference.md#room) uses. On the first frame it runs if the camera is not in the room the player started in.
 
+### Timeline events
+
+A [Lua Event track](../editor/timeline.md#room-and-lua-event-tracks) in a cutscene or animation calls the scene script when playback reaches each of its keys:
+
+```lua
+function onTimelineEvent(id, arg)
+    -- id: the key's event; compare it with TimelineEvents.<name>.
+    -- arg: the key's number, -32768 to 32767.
+    if id == TimelineEvents.Door then
+        Debug.Log("door " .. arg)
+    end
+end
+```
+
+`TimelineEvents` is a table of the scene's event names and their ids, made by the export and set before any script runs. It runs after the sequence has moved on for the frame and before its `onComplete`; see [Timeline events in scripts](../editor/timeline.md#timeline-events-in-scripts).
+
 ### Multiplayer
 
 In a [multiplayer](../editor/multiplayer.md) session the scene script also receives the reliable messages the other consoles send with [`Net`](api-reference.md#messages):
@@ -182,7 +198,7 @@ On scene load, callbacks fire in this order:
 During gameplay, per frame:
 
 1. Network messages received -> `onNetEvent`, `onNetData` (scene script, multiplayer only)
-2. Cutscenes, animations and skinned meshes tick -> `onComplete` callbacks
+2. Cutscenes, animations and skinned meshes tick -> `onTimelineEvent` (scene script), then `onComplete` callbacks
 3. The scene is drawn -> `onRoomChange` (scene script, scenes with rooms only)
 4. Player movement and collision -> `onCollideWithPlayer`, `onTriggerEnter` / `onTriggerExit`
 5. `onUpdate(self, dt)` for each active object with the callback
