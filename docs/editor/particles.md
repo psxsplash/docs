@@ -96,3 +96,9 @@ end
 ### In Blocks
 
 The **Objects** category of the [Block Editor](block-editor.md) has three blocks with an **Emitter** field that lists the scene's objects with an emitter: **start particles**, **stop particles** and **burst *n* particles from**. They produce `Particles.Play`, `Particles.Stop` and `Particles.Burst` with the object's name.
+
+## From the Timeline
+
+A cutscene or an animation can drive an emitter too: in the [Timeline](timeline.md), **Add track > Particles** and pick the emitter's object. Each key is one command, run once when playback reaches its frame: **Stop**, **Play**, **Burst** with a **COUNT**, or **Clear**. A looping sequence runs its keys again on every loop. The Scene view preview keeps its own clock and does not follow the scrub head.
+
+The build fails when a particle track names an object with no emitter, or an emitter that is switched off.
