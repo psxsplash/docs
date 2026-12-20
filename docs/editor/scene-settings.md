@@ -77,7 +77,3 @@ For `MemCard.Save` and friends. **Enable saves** packs the settings into this sc
 | **Icon** | One to three 16 x 16 images. Two or three animate. |
 
 A save's filename is region + product code + the key you pass to `MemCard.Save`, cut at 20 characters. With a 10-character product code only the first 8 characters of a key count; the settings warn when region and product fill all 20 and every key would save to the same file. A save made under one product code is not found under another.
-
-## Controllers
-
-**Stick buttons** is how far a stick must be pushed, 0 to 1, before its directions count as buttons (`Input.LSUP` and the rest, see [Input](../lua/api-reference.md#input)). Default 0.5. It is exported with the scene; `Input.SetAnalogDeadZone` changes it while the game runs. The multitap and Player rows below it only set what Play plugs into the emulator.

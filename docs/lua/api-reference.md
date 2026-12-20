@@ -309,9 +309,8 @@ Input.SetAnalogDeadZone(x)
 Input.GetAnalogDeadZone()
 ```
 The threshold for every player, from 0 to 1 (1 is the stick at its edge; fractions are
-FixedPoint, such as `FixedPoint.new(1) / 2`). The scene's default is **Stick buttons** in
-the scene's Controllers settings, 0.5 unless changed; `SetAnalogDeadZone(nil)` goes back to
-0.5.
+FixedPoint, such as `FixedPoint.new(1) / 2`). The scene's default is **Stick buttons** on
+its Player component, 0.5 unless changed; `SetAnalogDeadZone(nil)` goes back to 0.5.
 
 ### Players
 
