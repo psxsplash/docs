@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1123,6 +1123,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-the-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the Timeline
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2204,6 +2215,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#from-the-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the Timeline
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2356,6 +2378,9 @@
 <p><code>Play</code> restarts emission and starts the random spread again from the emitter's seed, so every <code>Play</code> looks the same. <code>Stop</code> lets the live particles finish their lives.</p>
 <h3 id="in-blocks">In Blocks<a class="headerlink" href="#in-blocks" title="Permanent link">&para;</a></h3>
 <p>The <strong>Objects</strong> category of the <a href="../block-editor/">Block Editor</a> has three blocks with an <strong>Emitter</strong> field that lists the scene's objects with an emitter: <strong>start particles</strong>, <strong>stop particles</strong> and <strong>burst <em>n</em> particles from</strong>. They produce <code>Particles.Play</code>, <code>Particles.Stop</code> and <code>Particles.Burst</code> with the object's name.</p>
+<h2 id="from-the-timeline">From the Timeline<a class="headerlink" href="#from-the-timeline" title="Permanent link">&para;</a></h2>
+<p>A cutscene or an animation can drive an emitter too: in the <a href="../timeline/">Timeline</a>, <strong>Add track &gt; Particles</strong> and pick the emitter's object. Each key is one command, run once when playback reaches its frame: <strong>Stop</strong>, <strong>Play</strong>, <strong>Burst</strong> with a <strong>COUNT</strong>, or <strong>Clear</strong>. A looping sequence runs its keys again on every loop. The Scene view preview keeps its own clock and does not follow the scrub head.</p>
+<p>The build fails when a particle track names an object with no emitter, or an emitter that is switched off.</p>
 
 
 
