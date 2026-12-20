@@ -65,7 +65,9 @@ Where the player starts and how it moves. One per scene.
 | **Height** | Eye height |
 | **Radius** | How wide the player is, for walls and the nav bake |
 | **Move speed** | Walking speed |
-| **Sprint speed** | Speed while the sprint button is held |
+| **Sprint speed** | Speed while sprinting |
+| **Turn speed** | How fast the player turns and looks at full stick, in degrees per second; buttons turn at 70% of it |
+| **Toggle sprint** | On, a press of the sprint button starts sprinting and a second press, or stopping, ends it; off, the player sprints while it is held |
 | **Jump height** | How high a jump goes |
 | **Gravity** | How fast the player falls; about 9.8 is Earth |
 | **Step height**, **Max slope** | What the nav bake treats as walkable |
