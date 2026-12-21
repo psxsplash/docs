@@ -82,11 +82,11 @@ Bakes walkable ground without a player, or overrides the player's bake settings:
 
 ### Trigger box
 
-An axis-aligned box (**Size**, in metres, centred on the object) that calls a script when the player walks in or out. **Script** is the trigger's own script, separate from the object's Script component; it gets `onTriggerEnter` and `onTriggerExit`. **New blocks** and **New Lua** make a `<name>_trigger` file.
+An axis-aligned box (**Size**, in metres, centred on the object) that calls a script when the player walks in or out. **Script** is the trigger's own script, separate from the object's Script component; it gets `onTriggerEnter` and `onTriggerExit`. **New blocks** and **New Lua** make a `<name>_trigger` file. **In scripts** is how other scripts name the box, from the object's name: `TriggerBoxes.Door`, for [`Trigger`](../lua/api-reference.md#trigger) to ask if the player is inside or turn the box off.
 
 ### Interactable
 
-Calls the object's script (`onInteract`) when the player presses a button nearby.
+Calls the object's script (`onInteract`) when the player presses a button nearby, and `onInteractEnter` and `onInteractExit` as they come within **Radius** and leave it.
 
 | Field | Meaning |
 |-------|---------|

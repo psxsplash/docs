@@ -60,6 +60,14 @@ function onInteract(self)
     -- Called when the player presses the interact button while near this object.
     -- Needs an Interactable component on the same object.
 end
+
+function onInteractEnter(self)
+    -- Called when the player comes within the Interactable's radius, whichever way they face.
+end
+
+function onInteractExit(self)
+    -- Called when the player leaves the radius, or the object is switched off with them in it.
+end
 ```
 
 ### Input
@@ -174,7 +182,7 @@ end
 
 ## Trigger Callbacks
 
-Defined in the script of a **Trigger box** component. **No `self` argument**: the one argument is `index`, the trigger's index in the scene.
+Defined in the script of a **Trigger box** component. **No `self` argument**: the one argument is `index`, the trigger's index in the scene. Compare it with [`TriggerBoxes.<object name>`](api-reference.md#trigger) when several boxes share a script.
 
 ```lua
 function onTriggerEnter(index)
@@ -185,6 +193,8 @@ function onTriggerExit(index)
     -- Called when the player leaves the trigger volume.
 end
 ```
+
+[`Trigger.SetEnabled`](api-reference.md#trigger) turns a box off and on, and can call these as it does.
 
 ## Callback Execution Order
 
