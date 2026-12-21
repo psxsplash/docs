@@ -616,8 +616,8 @@ Set players rotation. Accepts Vec3
 Player.SetAction(action, inputs)
 ```
 Choose what drives one of the player's actions. `action` is one of `PlayerAction.Forward`,
-`Back`, `StrafeLeft`, `StrafeRight`, `TurnLeft`, `TurnRight`, `LookUp`, `LookDown`, `Jump`
-and `Sprint`. `inputs` is a list of `Input` constants, one constant, or `nil` to switch the
+`Back`, `StrafeLeft`, `StrafeRight`, `TurnLeft`, `TurnRight`, `LookUp`, `LookDown`, `Jump`,
+`Sprint` and `Interact`. `inputs` is a list of `Input` constants, one constant, or `nil` to switch the
 action off:
 
 ```lua
@@ -634,10 +634,13 @@ moves at half speed. A button moves at full speed and turns at 70% of the turn s
 
 Until a script sets an action, it keeps its usual binding for the pad that is plugged in:
 the D-pad and left stick move, the right stick turns and looks (L1/R1 turn on a digital
-pad), Cross jumps, and L3 sprints (Square on a digital pad).
+pad), Cross jumps, and L3 sprints (Square on a digital pad). `Interact` has no usual
+binding: until a script sets it, each interactable object answers to the button chosen for it
+in the editor. Once set, the listed inputs use whichever object is in range, and `nil` turns
+interaction off. See [Interact](#interact).
 
 ```lua
-Player.GetAction(action)     -- the inputs it reads now, as a list
+Player.GetAction(action)     -- the inputs it reads now, as a list (nil for Interact while unset)
 Player.ResetActions()        -- every action back to its usual binding
 ```
 
@@ -1303,6 +1306,15 @@ Interact.SetRadius(object, radius)      -- How close the player must be, in worl
 Interact.GetRadius(object)              -- -> radius
 Interact.SetFacingAngle(object, angle)  -- How far off-centre the player may face it
 Interact.GetFacingAngle(object)         -- -> angle (1 when the facing check is off)
+```
+
+The button that uses an object is set per object in the editor. A script can replace it for
+every object at once with `Player.SetAction(PlayerAction.Interact, inputs)`, stick directions
+included, or turn interaction off with `nil`; `Player.ResetActions()` goes back to the editor's
+buttons:
+
+```lua
+Player.SetAction(PlayerAction.Interact, {Input.TRIANGLE, Input.LSUP})
 ```
 
 Radius and facing angle start at the values set in the editor and take effect on the next interaction check, so they can change while the game runs (a weapon swap changing its reach, for example). Radii above about 724 units are clamped.
