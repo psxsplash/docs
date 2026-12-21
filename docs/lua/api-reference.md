@@ -293,6 +293,25 @@ Input.MOUSE_LEFT     Input.MOUSE_RIGHT
 values with `R1` and `L1`, so check `Input.GetDevice(player)` when a script has to tell
 a mouse click from a shoulder button.
 
+```lua
+Input.LSUP           Input.LSDOWN         Input.LSLEFT         Input.LSRIGHT
+Input.RSUP           Input.RSDOWN         Input.RSLEFT         Input.RSRIGHT
+```
+
+The stick directions work like buttons: `onButtonPress` fires when a stick is pushed past
+the threshold and `onButtonRelease` when it comes back below three quarters of it, and
+`IsPressed`, `IsHeld` and `IsReleased` take them too. Only a real stick presses them; the
+D-pad stays `UP`, `DOWN`, `LEFT` and `RIGHT`, so a menu can handle both without stepping
+twice.
+
+```lua
+Input.SetAnalogDeadZone(x)
+Input.GetAnalogDeadZone()
+```
+The threshold for every player, from 0 to 1 (1 is the stick at its edge; fractions are
+FixedPoint, such as `FixedPoint.new(1) / 2`). The scene's default is **Stick buttons** on
+its Player component, 0.5 unless changed; `SetAnalogDeadZone(nil)` goes back to 0.5.
+
 ### Players
 
 Up to eight players. Player 1 is the controller in **port 1** and player 2 the one in
@@ -590,6 +609,57 @@ Set players rotation. Accepts Vec3
 
 !!! tip "Check out the example script"
     "Player Position and Rotation" in [Patterns](patterns.md).
+
+### Actions
+
+```lua
+Player.SetAction(action, inputs)
+```
+Choose what drives one of the player's actions. `action` is one of `PlayerAction.Forward`,
+`Back`, `StrafeLeft`, `StrafeRight`, `TurnLeft`, `TurnRight`, `LookUp`, `LookDown`, `Jump`
+and `Sprint`. `inputs` is a list of `Input` constants, one constant, or `nil` to switch the
+action off:
+
+```lua
+Player.SetAction(PlayerAction.StrafeLeft, {Input.L1})
+Player.SetAction(PlayerAction.StrafeRight, {Input.R1})
+Player.SetAction(PlayerAction.Jump, nil)                 -- no jumping
+Player.SetAction(PlayerAction.TurnLeft, nil)             -- turning off, walking still works
+Player.SetAction(PlayerAction.TurnRight, nil)
+Player.SetAction(PlayerAction.Forward, {Input.UP, Input.RSUP})
+```
+
+A stick direction bound to a movement or turning action stays analog: pushed halfway, it
+moves at half speed. A button moves at full speed and turns at 70% of the turn speed.
+
+Until a script sets an action, it keeps its usual binding for the pad that is plugged in:
+the D-pad and left stick move, the right stick turns and looks (L1/R1 turn on a digital
+pad), Cross jumps, and L3 sprints (Square on a digital pad).
+
+```lua
+Player.GetAction(action)     -- the inputs it reads now, as a list
+Player.ResetActions()        -- every action back to its usual binding
+```
+
+Actions reset when a scene loads.
+
+### Properties
+
+```lua
+Player.SetProperty(property, value)
+Player.GetProperty(property)
+```
+
+| `PlayerProperty` | Value |
+|------------------|-------|
+| `MoveSpeed` | Walking speed per frame (at 30 fps), in engine units, a FixedPoint (same unit as `Actor.SetMoveSpeed`) |
+| `SprintSpeed` | Sprinting speed, same unit |
+| `TurnSpeed` | Turning and looking speed at full stick, per frame, in the units of `SetRotation` (1 is 180 degrees) |
+| `SprintMode` | `PlayerSprint.Hold`: sprint while the button is held. `PlayerSprint.Toggle`: a press starts it, and a second press or stopping ends it |
+| `JumpVelocity` | Launch speed of a jump, engine units per second |
+| `Gravity` | Engine units per second squared |
+
+The scene sets them all from the Player component when it loads.
 
 ---
 
