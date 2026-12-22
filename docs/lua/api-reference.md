@@ -1413,7 +1413,7 @@ PSXMath.Cos(degrees)               -- Cosine, angle in DEGREES (0-360)
 PSXMath.Sin(degrees)               -- Sine, angle in DEGREES (0-360)
 ```
 
-These take the angle in **degrees** (a whole number, not pi-units and not a FixedPoint) and return a fixed-point value using the PS1's hardware trig tables. Convenient for circular/oscillating motion:
+These take the angle in **degrees** (a whole number or a FixedPoint, not pi-units) and return a fixed-point value using the PS1's hardware trig tables. Convenient for circular/oscillating motion:
 
 ```lua
 -- Bob an object up and down
@@ -1698,12 +1698,12 @@ Hearing range as a whole number of engine units: see the warning below.
 ```lua
 Agent.SetAlertTimeout(actor, frames)
 ```
-Frames after it last sensed the target before `onTargetLost` runs.
+Frames after it last sensed the target before `onTargetLost` runs. An agent made by a script starts with 90.
 
 ```lua
 Agent.GetLastKnownPos(actor)  -- -> {x, y, z} or nil
 ```
-Where it last saw or heard its target, or nil.
+Where it last saw or heard its target, or nil when it never did. A new target from `Agent.SetTarget` starts at nil again.
 
 !!! warning "The getters return whole numbers"
     `GetSpeed`, `GetVisionRange` and `GetHearingRange` return a plain number, the engine value with its fraction dropped: at the default GTE scaling an 8 m vision range (0.08 engine units) reads back as 0. Keep your own copy of a value you set.

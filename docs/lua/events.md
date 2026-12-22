@@ -157,7 +157,7 @@ end
 
 function onTargetSeen(self, target)
     -- Called when it starts seeing its target (the player unless Agent.SetTarget set another).
-    -- target is nil for the player.
+    -- target is nil for the player. When it heard the target first, this runs once it sees it.
 end
 
 function onTargetLost(self, target)
