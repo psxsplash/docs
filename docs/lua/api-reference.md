@@ -931,6 +931,50 @@ Scene.GetIndex()
 ```
 Returns the current scene's index (0-based, the position in the [build list](../editor/scene-settings.md#build-scenes)).
 
+### Spawn pools
+
+Objects cannot be created while the game runs. A [spawn pool](../editor/objects.md#spawn-pools) is the way to make bullets, pickups or enemies appear: the scene is exported with a number of hidden copies of an object, and these functions take one out and put it back.
+
+```lua
+Scene.Spawn(poolName, x, y, z [, rotationY])  -- -> object, or nil
+```
+Take a copy out of the pool: it moves to the position, turns to `rotationY` (pi-units, as in `Entity.SetRotationY`) when given, and switches on, which runs its `onEnable`. `nil` when all copies are out, or when no pool has that name. The object works with every `Entity` function.
+
+```lua
+Scene.Despawn(object)  -- -> bool
+```
+Put a copy back: it switches off, which runs its `onDisable`, and the next `Scene.Spawn` can hand it out again. `false`, and nothing happens, for anything that is not a copy that is out. `Entity.SetActive(object, false)` puts it back as well.
+
+```lua
+Scene.PoolCount(poolName)  -- -> active, capacity
+```
+How many copies are out, and how many the pool has. Both are 0 for a name no pool has.
+
+```lua
+-- A script on any object: Square drops a rock where the player stands. "rocks" is a pool of 8.
+function onButtonPress(self, button)
+    if button ~= Input.SQUARE then return end
+    local p = Player.GetPosition()
+    if not Scene.Spawn("rocks", p.x, p.y, p.z) then
+        Debug.Log("all 8 rocks are out")
+    end
+end
+
+-- The rock's own script. Every copy runs it, with its own `life`.
+local life = 0
+
+function onEnable(self)
+    life = 60                       -- a copy keeps its old values: set them here
+end
+
+function onUpdate(self, dt)
+    life = life - 1
+    if life <= 0 then Scene.Despawn(self) end
+end
+```
+
+`onCreate` runs once for every copy when the scene loads, not at each spawn. A copy keeps its rotation from the last time it was out when `rotationY` is left out.
+
 ---
 
 ## Room
