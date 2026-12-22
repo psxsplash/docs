@@ -60,14 +60,14 @@ An object's rotation works from the angles it has in the scene, whatever a scrip
 
 ## Room and Lua event tracks
 
-Particles, Room Visibility and Lua Event keys are commands, not values: each one fires once, when playback reaches its frame. A slow frame that steps over several frames still fires every key it passed. Both kinds of track work in cutscenes and animations, and need no target, so one track can carry keys for several rooms or events.
+Particles, Room Visibility and Lua Event keys are commands, not values: each one fires once, when playback reaches its frame. A slow frame that steps over several frames still fires every key it passed. Room and Lua Event tracks work in cutscenes and animations, and need no target, so one track can carry keys for several rooms or events. The Scene view shows what a Particles track's keys have done to its emitter by the scrub head; room and Lua event keys show nothing there.
 
 - **Room Visibility**: a key's **ROOM** dropdown lists the scene's rooms by number and name (the Room objects in scene order, from 0, as [`Room`](../lua/api-reference.md#room) numbers them). **VISIBLE** and **FORCE** do what `Room.SetVisible(room, visible, force)` does: hide the room, show it again, or with both on draw it whenever it is in view. The room stays as the key left it after the sequence ends or is stopped.
-- **Lua Event**: a key's **EVENT** dropdown lists the scene's named events; typing a new name in it adds one. **ARG** is a number passed along, -32768 to 32767. When playback reaches the key, the scene script's `onTimelineEvent(id, arg)` runs.
+- **Lua Event**: a key's **EVENT** dropdown lists the scene's named events; typing a new name in it adds one. The pencil on a row renames that event, in the scene's scripts too, and the trash can removes an event no key fires. **ARG** is a number passed along, -32768 to 32767. When playback reaches the key, the scene script's `onTimelineEvent(id, arg)` runs.
 
 ### Timeline events in scripts
 
-Each named event has a number, its id, which is what the key stores. The export gives scripts the names: a table `TimelineEvents` that every script can read, built before any script runs, so compare `id` with `TimelineEvents.Door` rather than with a number.
+Each named event has a number, its id, which is what the key stores. The export gives scripts the names: a table `TimelineEvents` that every script can read, built before any script runs, so compare `id` with `TimelineEvents.Door` rather than with a number. The export warns, with the line, when a script uses a name the scene does not have. In a [block script](block-editor.md) on the scene, **when timeline event Door fires** does the comparison, and **event's number** is the key's ARG.
 
 ```lua
 -- Scene script: a cutscene with Lua Event keys Door (arg 1) and Alarm.

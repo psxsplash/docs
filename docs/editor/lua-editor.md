@@ -10,7 +10,7 @@ You can write every script in Lua, build every script from [blocks](block-editor
 
 - **Highlighting** for Lua 5.2 and the psxsplash API.
 - **Compile check.** A moment after you stop typing, the script is compiled the way the exporter will compile it. The bar at the bottom reads **Compiles for the PS1**, or shows the first error with its line; click it to jump there, and a squiggle marks the spot.
-- **Autocomplete.** Type `Entity.` and the list shows every function in the table, with its signature. **Ctrl+Space** opens the list on demand. **Enter** or **Tab** accepts. Your own functions and variables are listed too.
+- **Autocomplete.** Type `Entity.` and the list shows every function in the table, with its signature. **Ctrl+Space** opens the list on demand. **Enter** or **Tab** accepts. Your own functions and variables are listed too, and after `TimelineEvents.` and `TriggerBoxes.` the open scene's names.
 - **Signature hints** while you type the arguments of a call.
 - **Go to definition.** **Ctrl+click** a name, or press **F12**, to jump to where your script defines it. Hovering an API function shows what it does.
 - **Find and replace.** **Ctrl+F** finds, **Ctrl+H** replaces. Options: **Match case**, **Whole word**, regular expression (with `$1` in the replacement) and **Preserve case**, plus **Find in selection**. **F3** and **Shift+F3** step through matches; **Ctrl+Alt+Enter** replaces all in one undo step.
