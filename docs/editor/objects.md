@@ -10,6 +10,7 @@ Everything in a scene is an object: a name, a transform, a **Start active** swit
 |--------|-------------|
 | Empty | Only a transform |
 | Mesh | A Mesh component; pick its file in the inspector |
+| Terrain | [Ground to sculpt and paint](terrain.md), with a static collider |
 | Point light | A Light |
 | Player | A Player |
 | Trigger box | A Trigger box |
