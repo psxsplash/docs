@@ -68,7 +68,7 @@ Renaming a sprite sheet or an animation does **not** update the emitters that us
 
 ## How it is drawn
 
-Particles are drawn after the 3D geometry and the blob shadows, each at its own depth, so geometry in front of a particle hides it and the other way round. A particle is left out when it is nearer than the camera's near plane, farther than the scene's draw distance or fog wall, or off screen. Its size on screen is its **Size** scaled by distance, between 1 and 256 pixels wide.
+Particles are drawn after the 3D geometry and the shadows, each at its own depth, so geometry in front of a particle hides it and the other way round. A particle is left out when it is nearer than the camera's near plane, farther than the scene's draw distance or fog wall, or off screen. Its size on screen is its **Size** scaled by distance, between 1 and 256 pixels wide.
 
 Known limits:
 
