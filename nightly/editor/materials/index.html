@@ -876,6 +876,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#blending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blending
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mesh-colours-and-lighting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2117,6 +2128,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#blending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blending
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mesh-colours-and-lighting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2201,6 +2223,46 @@
 </blockquote>
 <p><strong>Convert to 4 bpp</strong> applies it in one undo step. The scene tree marks the object with a warning sign until you do. The suggestion never appears for textures with more than 16 colours; those would lose colour at 4 bpp, and the PS1 preview under the texture field shows exactly how much.</p>
 <p>To change the depth the other way, set <strong>Bit depth for new objects</strong> in the model's <a href="../importing/#import-settings">import settings</a> and re-place the model.</p>
+<h2 id="blending">Blending<a class="headerlink" href="#blending" title="Permanent link">&para;</a></h2>
+<p><strong>Blend</strong> sets how a material mixes with what is behind it, for glass, water, smoke or light. It is per material, so a bottle can blend while the label on it stays opaque.</p>
+<table>
+<thead>
+<tr>
+<th>Blend</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Opaque</strong></td>
+<td>The material covers what is behind it. The default.</td>
+</tr>
+<tr>
+<td><strong>50% (half)</strong></td>
+<td>The average of the two.</td>
+</tr>
+<tr>
+<td><strong>Add</strong></td>
+<td>Both added: brightens what is behind it. Black is invisible.</td>
+</tr>
+<tr>
+<td><strong>Subtract</strong></td>
+<td>Takes the material's colour away from what is behind it: darkens.</td>
+</tr>
+<tr>
+<td><strong>Add 25%</strong></td>
+<td>A quarter of the material's colour added.</td>
+</tr>
+</tbody>
+</table>
+<p>These are the four modes of the PS1's GPU; there is no opacity slider. A darker texture or colour gives a weaker Add or Subtract.</p>
+<ul>
+<li>A textured material blends wherever the texture is drawn. If you turned <strong>STP</strong> on for some colours of its palette, only those blend on the console. The Scene view blends the whole texture then.</li>
+<li>In fog, a 50% material takes on half of the fog; one that adds or subtracts fades away.</li>
+<li>A triangle blends with what was drawn before it, and the PS1 draws far triangles first. Two blended surfaces that cross each other, or a large one standing in small ones, can mix in the wrong order. Cut large blended faces into smaller ones.</li>
+<li>A blended triangle costs one or two small commands more. The GPU also has to read the picture behind it, so large blended areas are slow to fill.</li>
+<li>A background baked at Full quality draws them opaque.</li>
+</ul>
 <h2 id="mesh-colours-and-lighting">Mesh colours and lighting<a class="headerlink" href="#mesh-colours-and-lighting" title="Permanent link">&para;</a></h2>
 <p><strong>Lighting</strong> on a mesh picks where its vertex colours come from:</p>
 <table>
