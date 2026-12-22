@@ -47,7 +47,7 @@ A cutscene has at most 16 tracks and an animation 8, with 64 keys on each. The c
 The menu of a camera or object Position or Rotation track (**...** on its lane, or right-click) has two more settings:
 
 - **Animate X**, **Y**, **Z**: turn an axis off and the track leaves it alone. The camera or the object keeps what it has there, so a script or the player can go on moving it. The lane shows the axes left, `Position (Y)`.
-- **Keys are offsets from the start**: the keys are added to where the target is when playback starts. A cutscene can lift the camera 2 m from wherever the player is looking, and an animation played twice moves its object twice. Switching it converts the keys, so the motion in the preview stays the same.
+- **Offset keys**: the keys are added to where the target is when playback starts. A cutscene can lift the camera 2 m from wherever the player is looking, and an animation played twice moves its object twice. Switching it converts the keys, so the motion in the preview stays the same.
 
 An object's rotation works from the angles it has in the scene, whatever a script turned it to since.
 
