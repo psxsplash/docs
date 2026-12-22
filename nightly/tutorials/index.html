@@ -1546,6 +1546,8 @@
       
         
       
+        
+      
     
     
     
@@ -1702,6 +1704,34 @@
     
   
     Health & Damage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="npc-dialogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NPC Dialogue
   
 
     
@@ -2069,6 +2099,10 @@
 <td><a href="health-damage/">Health &amp; Damage</a></td>
 <td>Hazard and healing zones and a colour-changing health bar</td>
 </tr>
+<tr>
+<td><a href="npc-dialogue/">NPC Dialogue</a></td>
+<td>A character to talk to, with a prompt and a text box</td>
+</tr>
 </tbody>
 </table>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
@@ -2078,7 +2112,7 @@
 </ul>
 <h2 id="conventions">Conventions<a class="headerlink" href="#conventions" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Event-driven.</strong> Everything responds to events; nothing polls in <code>onUpdate</code>.</li>
+<li><strong>Event-driven.</strong> Everything responds to events. Only the dialogue uses <code>onUpdate</code>, to act on a press one frame later.</li>
 <li><strong>The scene script as controller.</strong> Shared functions live in the scene script and are published to <code>_G</code>, so object scripts can call them. See <a href="../lua/#script-environments">Lua scripting</a>.</li>
 <li><strong>One-time flags.</strong> A local boolean stops an action from repeating.</li>
 </ul>
