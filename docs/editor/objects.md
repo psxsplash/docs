@@ -38,6 +38,8 @@ New objects appear in front of the camera, after the selected object. Dropping a
 - Each copy costs its own triangles and object record in RAM, so set the number you need at once. The RAM meter counts them.
 - The object you see in the editor is the template. It is not in the scene when the game starts, and its light is baked where it stands.
 - A pooled object can have a Mesh, a Collider, a Script and a Skinned animation. Components the copies would have to share (Trigger box, Interactable, Agent, Light and others) stop the build with a message. Its children are not copied.
+- To block the player a pooled object needs a **Dynamic** collider: a Static one only shapes the navigation, and the copies are not in it. The PS1 engine keeps 64 dynamic colliders and 16 skinned meshes in a scene, copies included.
+- A cutscene or animation track with a pooled object's name moves the first copy only.
 
 ## Components
 

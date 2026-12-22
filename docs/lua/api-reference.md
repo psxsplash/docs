@@ -1234,13 +1234,13 @@ Animation.IsPlaying(name)     -- True if any instance is active -> boolean
 
 Control bone-based skinned mesh animations. See [Skinned Animation](../editor/skinned-animation.md).
 
-Each skinned object can play one clip at a time. Clips are referenced by the **object name** (the object with the Skinned animation component) and the **clip name** (the `name` inside the `.anim` file, which is the animation's name in the model file).
+Each skinned object can play one clip at a time. `object` is the object with the Skinned animation component: its handle (`self`, `Entity.Find`, `Scene.Spawn`) or its name. A name stands for the first object that has it, so use the handle for the copies of a [spawn pool](#spawn-pools). The **clip name** is the `name` inside the `.anim` file, which is the animation's name in the model file.
 
 ### SkinnedAnim.Play
 
 ```lua
-SkinnedAnim.Play(objectName, clipName)
-SkinnedAnim.Play(objectName, clipName, {
+SkinnedAnim.Play(object, clipName)
+SkinnedAnim.Play(object, clipName, {
     loop = true,                -- Loop the animation (default: false)
     fade = 8,                   -- Crossfade frames at 30 fps from the current pose (default: 0, snap)
     onComplete = function()     -- Called when a non-looping clip finishes
@@ -1266,7 +1266,7 @@ SkinnedAnim.Play("MyCharacter", "attack", {
 ### SkinnedAnim.Stop
 
 ```lua
-SkinnedAnim.Stop(objectName)
+SkinnedAnim.Stop(object)
 ```
 
 Stop the skinned animation on the given object. The mesh freezes at its current pose. Also releases any `onComplete` callback.
@@ -1274,7 +1274,7 @@ Stop the skinned animation on the given object. The mesh freezes at its current 
 ### SkinnedAnim.IsPlaying
 
 ```lua
-SkinnedAnim.IsPlaying(objectName) -- -> boolean
+SkinnedAnim.IsPlaying(object) -- -> boolean
 ```
 
 Returns `true` if the named skinned object is currently playing an animation.
@@ -1282,7 +1282,7 @@ Returns `true` if the named skinned object is currently playing an animation.
 ### SkinnedAnim.GetClip
 
 ```lua
-SkinnedAnim.GetClip(objectName) -- -> string or nil
+SkinnedAnim.GetClip(object) -- -> string or nil
 ```
 
 Returns the name of the clip the object plays or played last, or `nil` if there is no such skinned object. Before anything has played it is the object's first clip. Ask [`SkinnedAnim.IsPlaying`](#skinnedanimisplaying) whether it is still playing.
@@ -1297,8 +1297,8 @@ end
 ### SkinnedAnim.GetBone
 
 ```lua
-local pos, rot = SkinnedAnim.GetBone(objectName, bone)  -- bone: name or index
-local pos, rot = SkinnedAnim.GetBone(objectName, bone, offset, rotation)
+local pos, rot = SkinnedAnim.GetBone(object, bone)  -- bone: name or index
+local pos, rot = SkinnedAnim.GetBone(object, bone, offset, rotation)
 ```
 
 Returns where a bone is right now: its world position as a Vec3, and its world rotation as a Vec3 (the same convention as `Entity.GetRotation`). Returns `nil` if the object is not skinned or the bone does not exist. Use it to attach a weapon or an effect to a hand.
