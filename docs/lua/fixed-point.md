@@ -90,14 +90,14 @@ Entity.SetRotationY(self, rot + one / 64)
 
 ## Math Functions
 
-Math functions work with fixed-point numbers. Remember to use `FixedPoint.new()` for fractional arguments:
+Math functions work with whole numbers and with FixedPoints. Remember to use `FixedPoint.new()` for fractional arguments:
 
 ```lua
 local one = FixedPoint.new(1)
 
 -- PSXMath utilities
 local clamped = PSXMath.Clamp(value, 0, 100)
-local lerped = PSXMath.Lerp(0, 10, one / 2)   -- Interpolate halfway: result is 5
+local lerped = PSXMath.Lerp(0, 10, one / 2)   -- Interpolate halfway: a FixedPoint of 5
 local sign = PSXMath.Sign(-42)                  -- Result: -1
 local abs = PSXMath.Abs(-7)                     -- Result: 7
 ```
