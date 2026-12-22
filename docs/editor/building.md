@@ -31,6 +31,17 @@ The right of the status bar reads **No problems**, or the number of errors and w
 - **Errors** stop the export. Play and Export tell you what to fix: a missing file, a track that targets an object that is not there, a portal with no Room, a script that does not compile.
 - **Warnings** do not stop anything. They flag things like a texture that could be 4 bpp, a model with no vertex colours or a long skinned clip.
 
+### Objects drawn in the wrong order
+
+The PS1 has no depth buffer. psxsplash sorts whole triangles by their farthest corner and draws them back to front, so a triangle that reaches far away can be covered by something behind its near end. The export looks at the scene from places the player can stand, and from the keys of cutscene cameras, and compares that order with the true one. Two warnings come from it:
+
+- **A and B cut through each other.** No drawing order is right for two surfaces that cross: the buried part of a pillar pushed into the floor draws over the floor. Move them apart, or delete the part that is inside.
+- **A draws over B, which is nearer.** B has a triangle too long for one depth to place it. Cut B into smaller triangles, or move A back if it is meant to be hidden behind B.
+
+**Show where** under the warning moves the Scene view's camera to the spot where the game gets the most of the screen wrong. The Scene view itself has a depth buffer and draws it right: run the scene to see the problem.
+
+The check knows the scene as it starts, from the player's own eye. It does not see what scripts move, or a camera that a script places somewhere else. Scenes with Fixed cameras are checked from cutscene cameras only.
+
 ## Budgets
 
 The meters are the console's limits:
