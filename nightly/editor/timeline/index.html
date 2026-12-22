@@ -1158,6 +1158,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Tracks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#some-axes-only-or-from-the-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Some axes only, or from the start
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2163,6 +2180,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Tracks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#some-axes-only-or-from-the-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Some axes only, or from the start
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2340,7 +2374,14 @@
 </tr>
 </tbody>
 </table>
-<p>A sequence has at most 8 tracks, with 64 keys on each. The count shows as <strong>TRACKS 5 / 8</strong>. Object and light positions must stay within 8 x the scene's <a href="../scene-settings/#rendering">GTE scaling</a> of the origin. A track's right-click menu has <strong>Remove track</strong> and <strong>Drive instead</strong>, which points the track at another target.</p>
+<p>A cutscene has at most 16 tracks and an animation 8, with 64 keys on each. The count shows as <strong>TRACKS 5 / 16</strong>. Object and light positions must stay within 8 x the scene's <a href="../scene-settings/#rendering">GTE scaling</a> of the origin. A track's right-click menu has <strong>Remove track</strong> and <strong>Drive instead</strong>, which points the track at another target.</p>
+<h3 id="some-axes-only-or-from-the-start">Some axes only, or from the start<a class="headerlink" href="#some-axes-only-or-from-the-start" title="Permanent link">&para;</a></h3>
+<p>The menu of a camera or object Position or Rotation track (<strong>...</strong> on its lane, or right-click) has two more settings:</p>
+<ul>
+<li><strong>Animate X</strong>, <strong>Y</strong>, <strong>Z</strong>: turn an axis off and the track leaves it alone. The camera or the object keeps what it has there, so a script or the player can go on moving it. The lane shows the axes left, <code>Position (Y)</code>.</li>
+<li><strong>Offset keys</strong>: the keys are added to where the target is when playback starts. A cutscene can lift the camera 2 m from wherever the player is looking, and an animation played twice moves its object twice. Switching it converts the keys, so the motion in the preview stays the same.</li>
+</ul>
+<p>An object's rotation works from the angles it has in the scene, whatever a script turned it to since.</p>
 <h2 id="keys">Keys<a class="headerlink" href="#keys" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Double-click a lane</strong> to put a key at the scrub head.</li>
