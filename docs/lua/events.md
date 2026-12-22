@@ -157,7 +157,7 @@ end
 
 function onTargetSeen(self, target)
     -- Called when it starts seeing its target (the player unless Agent.SetTarget set another).
-    -- target is nil for the player.
+    -- target is nil for the player. When it heard the target first, this runs once it sees it.
 end
 
 function onTargetLost(self, target)
@@ -200,8 +200,8 @@ end
 
 On scene load, callbacks fire in this order:
 
-1. `onSceneCreationStart()` (scene script)
-2. Scene Lua file executes (top-level code runs)
+1. Scene Lua file executes (top-level code runs)
+2. `onSceneCreationStart()` (scene script)
 3. `onCreate(self)` for all objects (after ALL objects are registered, so `Entity.Find` works)
 4. `onSceneCreationEnd()` (scene script)
 
