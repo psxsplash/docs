@@ -28,6 +28,8 @@ The Scene view shows each shadow under the object.
 - Lights that are only baked do not move it.
 - A very low light casts as if it stood higher, so a shadow is never longer than two to three times the height of the object.
 - It lies on the floor under the object only: it does not climb walls or drop off steps.
+- A floor with a shiny or semi-transparent material does not show it on the console. Use a blob there.
+- Where two silhouettes cross, the ground darkens once.
 
 ## On the console
 
