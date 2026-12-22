@@ -945,6 +945,8 @@ Scene.Despawn(object)  -- -> bool
 ```
 Put a copy back: it switches off, which runs its `onDisable`, and the next `Scene.Spawn` can hand it out again. `false`, and nothing happens, for anything that is not a copy that is out. `Entity.SetActive(object, false)` puts it back as well.
 
+A copy comes out as it went back, but for its position: what scripts changed on it (`Entity.SetVisible`, its textures, its script's variables) stays changed until its `onEnable` sets it again.
+
 ```lua
 Scene.PoolCount(poolName)  -- -> active, capacity
 ```
