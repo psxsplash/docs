@@ -113,6 +113,7 @@ nav:
     - Animated Doors: tutorials/animated-doors.md
     - Scene Transitions: tutorials/scene-transitions.md
     - Health & Damage: tutorials/health-damage.md
+    - NPC Dialogue: tutorials/npc-dialogue.md
   - Reference:
     - reference/index.md
     - Memory & Performance: reference/memory.md

@@ -124,102 +124,70 @@ end
 
 ## Pattern: Dialogue System
 
-Build a dialogue system in the scene script, then call it from NPC scripts:
+The scene script owns the dialogue box, and each NPC script owns its lines. The [NPC Dialogue tutorial](../tutorials/npc-dialogue.md) builds the canvases for it.
 
-### Scene Script (Dialogue System)
+### Scene Script (Dialogue Box)
 
 ```lua
--- the scene script
-local dialogueCanvas = -1
-local dialogueText = -1
-local inDialogue = false
-local dialogueLines = {}
-local dialogueLine = 0
+local dialogue = -1
+local line = -1
 
 function onSceneCreationEnd()
-    dialogueCanvas = UI.FindCanvas("Dialogue")
-    if dialogueCanvas >= 0 then
-        dialogueText = UI.FindElement(dialogueCanvas, "DialogueText")
-        UI.SetCanvasVisible(dialogueCanvas, false)
-    end
+    dialogue = UI.FindCanvas("dialogue")
+    line = UI.FindElement(dialogue, "line")
 end
 
-function startDialogue(lines)
-    if inDialogue then return end
-    inDialogue = true
-    dialogueLines = lines
-    dialogueLine = 1
-    Controls.SetEnabledPlayer1(false)
-    UI.SetCanvasVisible(dialogueCanvas, true)
-    UI.SetText(dialogueText, dialogueLines[1])
+function showDialogue(text)
+    UI.SetText(line, text)
+    UI.SetCanvasVisible(dialogue, true)
 end
 
-function advanceDialogue()
-    if not inDialogue then return end
-    dialogueLine = dialogueLine + 1
-    if dialogueLine > #dialogueLines then
-        endDialogue()
-    else
-        UI.SetText(dialogueText, dialogueLines[dialogueLine])
-    end
+function hideDialogue()
+    UI.SetCanvasVisible(dialogue, false)
 end
 
-function endDialogue()
-    inDialogue = false
-    Controls.SetEnabledPlayer1(true)
-    UI.SetCanvasVisible(dialogueCanvas, false)
-end
-
-function isInDialogue()
-    return inDialogue
-end
-
--- Publish all
-_G.startDialogue = startDialogue
-_G.advanceDialogue = advanceDialogue
-_G.endDialogue = endDialogue
-_G.isInDialogue = isInDialogue
+_G.showDialogue = showDialogue
+_G.hideDialogue = hideDialogue
 ```
 
 ### NPC Script
 
 ```lua
--- an NPC object script
-local talked = false
-
-function onCreate(self)
-    talked = false
-end
+local lines = {
+    "Hello, traveler!",
+    "The gate is locked.",
+    "Look behind the crates."
+}
+local current = 0       -- the line on screen, 0 when not talking
+local pressed = false   -- a press waiting for onUpdate
 
 function onInteract(self)
-    if isInDialogue() then return end
-    Interact.SetEnabled(self, false)
-
-    if not talked then
-        talked = true
-        startDialogue({
-            "Hello, traveler!",
-            "Welcome to the world.",
-            "Press CROSS to continue."
-        })
-    else
-        startDialogue({
-            "Hello again!",
-            "Nothing new to say."
-        })
-    end
+    Interact.SetEnabled(self, false)       -- hides the prompt too
+    Controls.SetEnabledPlayer1(false)
+    pressed = true
 end
 
 function onButtonPress(self, button)
-    if not isInDialogue() then return end
-    if button == Input.CROSS then
-        advanceDialogue()
-        if not isInDialogue() then
-            Interact.SetEnabled(self, true)
-        end
+    if current > 0 and button == Input.CROSS then pressed = true end
+end
+
+function onUpdate(self, dt)
+    if not pressed then return end
+    pressed = false
+    current = current + 1
+    if current <= #lines then
+        showDialogue(lines[current])
+        return
     end
+    current = 0
+    lines = {"Still here? Behind the crates."}
+    hideDialogue()
+    Controls.SetEnabledPlayer1(true)
+    Interact.SetEnabled(self, true)
 end
 ```
+
+`onInteract` and `onButtonPress` both run on the press that starts the talk, so neither moves to the next line itself. They set a flag and `onUpdate` takes one step.
 
 ---
 

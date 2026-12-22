@@ -12,6 +12,7 @@ Step-by-step builds for common game mechanics. Each starts from the courtyard ex
 | [Animated Doors](animated-doors.md) | A door that opens and closes on a button press, with an animation from the timeline |
 | [Scene Transitions](scene-transitions.md) | A trigger that moves the player to another scene |
 | [Health & Damage](health-damage.md) | Hazard and healing zones and a colour-changing health bar |
+| [NPC Dialogue](npc-dialogue.md) | A character to talk to, with a prompt and a text box |
 
 ## Before you start
 
@@ -20,6 +21,6 @@ Step-by-step builds for common game mechanics. Each starts from the courtyard ex
 
 ## Conventions
 
-- **Event-driven.** Everything responds to events; nothing polls in `onUpdate`.
+- **Event-driven.** Everything responds to events. Only the dialogue uses `onUpdate`, to act on a press one frame later.
 - **The scene script as controller.** Shared functions live in the scene script and are published to `_G`, so object scripts can call them. See [Lua scripting](../lua/index.md#script-environments).
 - **One-time flags.** A local boolean stops an action from repeating.
