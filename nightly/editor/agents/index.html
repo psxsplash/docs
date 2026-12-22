@@ -2174,7 +2174,7 @@
 </tr>
 <tr>
 <td><strong>Alert timeout</strong></td>
-<td>Frames after it last sensed the target before <code>onTargetLost</code> runs. Default 90.</td>
+<td>Frames after it last sensed the target before <code>onTargetLost</code> runs. Default 90. It looks and listens every 4th frame, so 0 loses the target at the next look.</td>
 </tr>
 <tr>
 <td><strong>Waypoints</strong></td>
@@ -2236,7 +2236,7 @@
 <tr>
 <td>6</td>
 <td>Investigate</td>
-<td>Walks to where it last saw or heard the target.</td>
+<td>Walks once to where it last saw or heard the target. Stays put when it never did.</td>
 </tr>
 <tr>
 <td>7</td>
