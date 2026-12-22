@@ -657,6 +657,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-console-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Console panel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#setting-up-the-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2105,6 +2116,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-console-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Console panel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#setting-up-the-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2233,6 +2255,40 @@
 <p>A connected gamepad always drives controller 1, focused or not.</p>
 <p><strong>Live edits.</strong> The scene stays editable while the game runs. A moment after you stop editing, the editor exports again and the game reloads the scene in place, so you can move a light or retune a player value without restarting.</p>
 <p><strong>Output.</strong> While the game runs, the status bar shows its state. Click it to see what the game printed, including <code>Debug.Log</code> lines, with a <strong>Stop</strong> button. Press <strong>Play</strong> again (it reads <strong>Stop</strong> now) or <span class="keys"><kbd class="key-f5">F5</kbd></span> to end the game.</p>
+<h2 id="the-console-panel">The Console panel<a class="headerlink" href="#the-console-panel" title="Permanent link">&para;</a></h2>
+<p><strong>View &gt; Panels &gt; Console</strong> keeps the output on screen in a tab beside the Project panel, or in a window of its own. The list at its right holds one console per source:</p>
+<table>
+<thead>
+<tr>
+<th>Console</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Play</strong></td>
+<td>What the game prints</td>
+</tr>
+<tr>
+<td><strong>Hardware</strong></td>
+<td>What a <a href="#run-on-hardware">run on hardware</a> prints</td>
+</tr>
+<tr>
+<td><strong>Build</strong></td>
+<td>The warnings and errors of each build</td>
+</tr>
+<tr>
+<td><strong>Terminal 1</strong>, <strong>2</strong>, ...</td>
+<td>A command shell you opened</td>
+</tr>
+</tbody>
+</table>
+<p>A green dot means it is running, and a coloured dot means it printed something since you last looked. What starts comes to the front, and so does a build that failed. The trash can removes a console you are done with; Hardware and Build come back when something new prints there.</p>
+<p><strong>+ Terminal</strong> opens a command shell (<code>sh</code>, or <code>cmd.exe</code> on Windows) in the project's folder. Type a command and press <span class="keys"><kbd class="key-enter">Enter</kbd></span>; <span class="keys"><kbd class="key-arrow-up">Up</kbd></span> brings back earlier ones. The shell keeps running between commands, so <code>cd</code> and variables stay. Its trash can stops the shell and everything it started, and so does closing the editor.</p>
+<div class="admonition note">
+<p class="admonition-title">Not a full terminal</p>
+<p>Commands run line by line. Programs that draw their own screen (<code>vim</code>, <code>top</code>) or ask for a password do not work in it.</p>
+</div>
 <h2 id="setting-up-the-tools">Setting up the tools<a class="headerlink" href="#setting-up-the-tools" title="Permanent link">&para;</a></h2>
 <p>The archive ships everything Play needs, and the editor finds it on its own. If something is missing, the editor opens <strong>Set up Play</strong> instead of playing:</p>
 <ul>
