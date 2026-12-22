@@ -41,6 +41,27 @@ New objects appear in front of the camera, after the selected object. Dropping a
 
 Draws a model. **Model** is the `.mesh` file (or pick a `.glb`, `.gltf`, `.fbx`, `.obj` or `.blend` to import one); then one **Texture** and colour per material, **Lighting** and **Smooth normals**. See [Materials & Bit Depth](materials.md) and [Lighting](lighting.md).
 
+#### Face camera
+
+**Face camera** draws the mesh turned to the camera at all times, so two triangles with a picture of a tree can stand in for the tree.
+
+| Setting | Effect |
+|---------|--------|
+| **Off** | The mesh is drawn the way you placed it. |
+| **Upright** | It turns left and right only. For trees, posts, characters and anything else that stands on the ground. |
+| **Full** | It also follows the camera's tilt, so it looks the same from above and below. For coins, glows, round fruit and smoke. |
+
+The Scene view turns the mesh too, so what you see is what the game draws.
+
+- **The front is the mesh's +Z side.** That is the side a glTF model faces. If you see the back, or nothing at all, turn the object 180° around X or fix the model.
+- **The object turns around its origin.** Put the origin at the bottom centre of a tree.
+- **Tilt and roll stay.** Rotating the object around X or Z still leans the picture. Its rotation around Y does not show.
+- Scripts, agents and colliders still use the object's own rotation: `Entity.GetForward` and `Entity.GetRotationY` return the way it was placed or last turned, not the way it is drawn.
+- Every mesh turns to match the direction the camera looks, not to point at the camera. A flat mesh is then always square to the screen, and its texture does not warp.
+- **Baked vertex** lighting is averaged over all the directions the mesh can face. For the same brightness as the ground around it, or for a picture that has its shading painted in, use **Flat**.
+- Facing the camera costs almost no frame time, but the picture's transparent texels are still drawn by the GPU. Crop the texture close to its content.
+- A skinned mesh, a terrain or an object with a decal cannot turn. Export warns and draws it as placed.
+
 ### Collider
 
 | Shape | Effect |
