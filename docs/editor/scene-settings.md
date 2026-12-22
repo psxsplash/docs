@@ -46,6 +46,14 @@ A map of the 1024 x 512 VRAM: the two framebuffers, the font column (x 960) and 
 
 **Volume label** and **Licence** for exported disc images. See [Play, Hardware and Discs](../getting-started/play-and-export.md#export-a-disc-image).
 
+## Fonts and the project file
+
+A project made with a current SplashEdit has one file at its top, `<folder>.psxsplashproj`, that holds the build list, the VRAM areas, the disc and player settings, and the fonts scenes share. Open it with **File > Open...**, drop it on the window, or double-click it: on Linux once `install-desktop-entry.sh` has run, on macOS once SplashEdit has been started, on Windows after picking `splashedit.exe` in **Open with** once.
+
+An older project keeps the same settings in `scenes.list`, `disc.json`, `vram.json` and `player.json`, and goes on working. **Make a project file**, at the bottom of the Project settings tab, moves them into one file. Everyone who works on the project then needs a SplashEdit from after that change.
+
+**Fonts** lists the fonts scenes share. A scene shares one with the link button in its [Scene fonts](ui-canvas.md), and another scene adds it there with **From project**. A change to a shared font reaches every scene that has it once the scene you made it in is saved. The **x** stops sharing a font, and each scene that has it keeps a copy.
+
 ## Render buffers
 
 Two sizes the console allocates for drawing. Both start at **auto**, sized from the scene; type a number to override, and the undo arrow goes back to auto.
