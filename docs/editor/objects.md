@@ -31,6 +31,8 @@ New objects appear in front of the camera, after the selected object. Dropping a
 
 **Start active** off ships the object switched off. Its meshes are not drawn until a script calls `Entity.SetActive(object, true)`; its lights still bake.
 
+**Hidden**, on an object with a mesh, leaves it out of the picture only. It still collides, triggers and runs its script: an invisible wall. A script shows it with `Entity.SetVisible(object, true)`. The Scene view draws its box.
+
 ## Components
 
 ### Mesh

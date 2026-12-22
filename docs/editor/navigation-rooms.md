@@ -39,7 +39,7 @@ Indoor scenes draw faster if only the rooms the camera can see are drawn. Add **
 
 ![Rooms in the viewport](../assets/images/viewport.webp)
 
-- **Room**: **Size** and **Offset** are the box in metres. Each static triangle goes to the room whose box holds most of its corners; triangles that fit none go to a catch-all room that is always drawn. The component shows what the last export made of it: triangles, cells and portals.
+- **Room**: **Size** and **Offset** are the box in metres. Each static triangle goes to the room whose box holds most of its corners; triangles that fit none go to a catch-all room that is always drawn. The component shows what the last export made of it: triangles, cells and portals. **At start** is what the game draws of the room when the scene loads: **Through portals** (when the camera is in it or sees it through a portal), **Hidden** (never) or **Always** (whenever it is in view, for rooms without portals).
 - **Portal**: **Room A** and **Room B** pick the two rooms (by name, so keep Room names unique) and **Width** and **Height** size the opening on the object's X and Y axes. The viewport's arrow points from A into B. From either room, the camera sees into the other through the portal.
 
 The scene settings read **Culling: rooms and portals, N rooms** once one Room exists; with none it reads **Culling: frustum (BVH)**. The **Scene type** dropdown is stored but not read by the engine: culling follows the Rooms.

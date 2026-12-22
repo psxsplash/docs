@@ -106,6 +106,16 @@ Entity.IsActive(object)
 ```
 Returns `true` if the object is active.
 
+```lua
+Entity.SetVisible(object, bool)
+```
+With `false` the object is no longer drawn and has no shadow, but it stays active: it still collides, triggers and runs its script. An object whose mesh is marked [Hidden](../editor/objects.md#transform) starts that way.
+
+```lua
+Entity.IsVisible(object)
+```
+Returns `false` for an object hidden with `SetVisible` or marked Hidden, `true` otherwise. It says nothing about being active or on the screen.
+
 ### Position
 
 ```lua
@@ -949,7 +959,7 @@ Room.SetVisible(room, visible, force)
 - `visible` true: the room is drawn as usual again, when the camera is in it or sees it through a portal.
 - `visible` and `force` true: the room is drawn whenever it is in view, whether or not a portal leads to it.
 
-`visible` and `force` count as `false` when left out, so `Room.SetVisible(room)` hides the room. A `room` that is not a room number does nothing. Every room is back to normal when a scene loads.
+`visible` and `force` count as `false` when left out, so `Room.SetVisible(room)` hides the room. A `room` that is not a room number does nothing. When a scene loads, every room is as its **At start** says.
 
 ```lua
 Room.IsVisible(room)    -- -> boolean or nil
