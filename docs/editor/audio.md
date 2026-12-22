@@ -1,5 +1,5 @@
 ---
-description: "How to add sound effects and music to a psxsplash game: WAV clips converted to PS1 SPU-ADPCM, playback from scripts, CD-DA and saving sound RAM."
+description: "How to add sound effects and music to a psxsplash game: WAV clips converted to PS1 SPU-ADPCM, playback from scripts, and saving sound RAM."
 ---
 
 # Audio

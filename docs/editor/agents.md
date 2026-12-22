@@ -1,5 +1,5 @@
 ---
-description: "How to add NPCs to a PS1 game in psxsplash that patrol waypoints, see and hear the player, and run Lua events along the nav regions."
+description: "How to add NPCs to a PS1 game in psxsplash that walk the nav regions, patrol waypoints, and run Lua events when they see or hear the player."
 ---
 
 # Agents (NPCs)
