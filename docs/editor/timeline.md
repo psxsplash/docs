@@ -40,7 +40,16 @@ Below, the tracks run down the left and time runs across. The red line is the sc
 | Room Visibility | A room, Visible and Force on each key | none: each key picks its [room](#room-and-lua-event-tracks) |
 | Lua Event | An event and an Arg on each key | none: each key calls the scene script's [`onTimelineEvent`](#room-and-lua-event-tracks) |
 
-A sequence has at most 8 tracks, with 64 keys on each. The count shows as **TRACKS 5 / 8**. Object and light positions must stay within 8 x the scene's [GTE scaling](scene-settings.md#rendering) of the origin. A track's right-click menu has **Remove track** and **Drive instead**, which points the track at another target.
+A cutscene has at most 16 tracks and an animation 8, with 64 keys on each. The count shows as **TRACKS 5 / 16**. Object and light positions must stay within 8 x the scene's [GTE scaling](scene-settings.md#rendering) of the origin. A track's right-click menu has **Remove track** and **Drive instead**, which points the track at another target.
+
+### Some axes only, or from the start
+
+The menu of a camera or object Position or Rotation track (**...** on its lane, or right-click) has two more settings:
+
+- **Animate X**, **Y**, **Z**: turn an axis off and the track leaves it alone. The camera or the object keeps what it has there, so a script or the player can go on moving it. The lane shows the axes left, `Position (Y)`.
+- **Keys are offsets from the start**: the keys are added to where the target is when playback starts. A cutscene can lift the camera 2 m from wherever the player is looking, and an animation played twice moves its object twice. Switching it converts the keys, so the motion in the preview stays the same.
+
+An object's rotation works from the angles it has in the scene, whatever a script turned it to since.
 
 ## Keys
 
