@@ -26,6 +26,26 @@ When every texture on a mesh has 16 colours or fewer, and 4 bpp would use less V
 
 To change the depth the other way, set **Bit depth for new objects** in the model's [import settings](importing.md#import-settings) and re-place the model.
 
+## Blending
+
+**Blend** sets how a material mixes with what is behind it, for glass, water, smoke or light. It is per material, so a bottle can blend while the label on it stays opaque.
+
+| Blend | Result |
+|-------|--------|
+| **Opaque** | The material covers what is behind it. The default. |
+| **50% (half)** | The average of the two. |
+| **Add** | Both added: brightens what is behind it. Black is invisible. |
+| **Subtract** | Takes the material's colour away from what is behind it: darkens. |
+| **Add 25%** | A quarter of the material's colour added. |
+
+These are the four modes of the PS1's GPU; there is no opacity slider. A darker texture or colour gives a weaker Add or Subtract.
+
+- A textured material blends wherever the texture is drawn. If you turned **STP** on for some colours of its palette, only those blend on the console. The Scene view blends the whole texture then.
+- In fog, a 50% material takes on half of the fog; one that adds or subtracts fades away.
+- A triangle blends with what was drawn before it, and the PS1 draws far triangles first. Two blended surfaces that cross each other, or a large one standing in small ones, can mix in the wrong order. Cut large blended faces into smaller ones.
+- A blended triangle costs one or two small commands more. The GPU also has to read the picture behind it, so large blended areas are slow to fill.
+- A background baked at Full quality draws them opaque.
+
 ## Mesh colours and lighting
 
 **Lighting** on a mesh picks where its vertex colours come from:
