@@ -1,3 +1,7 @@
+---
+description: "Set up the player in a psxsplash PS1 scene, bake a navigation mesh from colliders, add triggers, and divide levels into rooms and portals."
+---
+
 # Player, Navigation & Rooms
 
 ## The player

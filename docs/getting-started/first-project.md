@@ -1,3 +1,7 @@
+---
+description: "Your first PlayStation game project in psxsplash: open the courtyard example, move around, change it, add a script and press Play."
+---
+
 # Your First Project
 
 The editor opens the **courtyard** example on first launch: a walled yard with crates, a platform, three lights and a player start. It is a complete scene, so Play works straight away.

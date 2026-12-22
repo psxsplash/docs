@@ -1,3 +1,7 @@
+---
+description: "What changed in the psxsplash nightly PS1 game editor, and where to find the changelog for SplashEdit 2.4.0 and earlier."
+---
+
 # Changelog
 
 ## Nightly editor

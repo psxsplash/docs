@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% if page and page.is_homepage %}
+  {% set window_title = "psxsplash documentation: make PlayStation 1 games" %}
+{% elif page and page.title %}
+  {% set section = (page.ancestors[0].title if page.ancestors else "") | replace("The ", "") %}
+  {% set window_title = (page.title | striptags) ~ (" - " ~ section if section and section not in page.title else "") ~ " - psxsplash docs (PS1 game maker)" %}
+{% else %}
+  {% set window_title = config.site_name %}
+{% endif %}
+
+{% block htmltitle %}
+<title>{{ window_title }}</title>
+{% endblock %}
+
+{% block extrahead %}
+{% if page and page.canonical_url %}
+<meta property="og:type" content="{{ 'website' if page.is_homepage else 'article' }}">
+<meta property="og:site_name" content="{{ config.site_name }}">
+<meta property="og:title" content="{{ window_title }}">
+<meta property="og:description" content="{{ page.meta.description or config.site_description }}">
+<meta property="og:url" content="{{ page.canonical_url }}">
+<meta property="og:image" content="https://psxsplash.github.io/img/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
+{% endblock %}
+
+{% block footer %}
+{% include "partials/sites.html" %}
+{{ super() }}
+{% endblock %}

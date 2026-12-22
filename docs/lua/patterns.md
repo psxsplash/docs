@@ -1,3 +1,7 @@
+---
+description: "Lua code patterns from psxsplash for PS1 games, including dialogue, persistent data, health, cutscene triggers, scene portals and a free camera."
+---
+
 # Patterns & Best Practices
 
 Working code patterns for common game mechanics, with tested examples.

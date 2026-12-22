@@ -1,3 +1,7 @@
+---
+description: "How to make 2D sprites in a psxsplash PS1 game: cut sheets into cells, build animations, spawn them from Lua and draw HUD sprites."
+---
+
 # Sprite Sheets
 
 A **sprite sheet** is a texture cut into a grid of equal cells, plus named **animations**: runs of cells the engine plays one after another. Lua makes sprites from a sheet and plays its animations by name. Use them for 2D characters, effects, pickups and anything else drawn as a flat picture over the scene.

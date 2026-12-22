@@ -1,3 +1,7 @@
+---
+description: "Visual scripting for PS1 games in psxsplash: snap blocks into stacks, use variables, and turn them into the Lua that runs on the console."
+---
+
 # The Block Editor
 
 ![The block editor: palette, canvas, variables and the generated Lua](../assets/images/blocks.png)

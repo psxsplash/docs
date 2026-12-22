@@ -1,3 +1,7 @@
+---
+description: "Build HUDs, menus and prompts for a PS1 game on psxsplash UI canvases, edited at 320 x 240 and driven from scripts."
+---
+
 # UI Canvases
 
 ![The UI tab with the courtyard HUD](../assets/images/ui.png)

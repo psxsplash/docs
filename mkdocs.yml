@@ -11,6 +11,7 @@ validation:
 
 theme:
   name: material
+  custom_dir: overrides
   palette:
     - scheme: slate
       primary: deep purple
@@ -39,6 +40,9 @@ theme:
     - toc.follow
   icon:
     repo: fontawesome/brands/github
+
+extra_css:
+  - css/extra.css
 
 plugins:
   - search

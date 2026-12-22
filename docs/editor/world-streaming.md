@@ -1,3 +1,7 @@
+---
+description: "How psxsplash streams level geometry from disc so a scene can be bigger than PS1 RAM, and which objects stay loaded."
+---
+
 # World Streaming
 
 A scene can be bigger than the PS1's RAM. With **Stream world** on, the static level geometry is split into regions that load from the disc as the camera moves and drop again when it moves away. Textures, collision, navigation, scripts and sounds always stay loaded; only triangles stream.

@@ -1,3 +1,7 @@
+---
+description: "How to add NPCs to a PS1 game in psxsplash that patrol waypoints, see and hear the player, and run Lua events along the nav regions."
+---
+
 # Agents (NPCs)
 
 An **agent** is an object the engine walks along the nav regions on its own: it patrols waypoints, sees and hears the player, and runs Lua events when that changes. Guards, wandering villagers and anything that chases the player are agents.
