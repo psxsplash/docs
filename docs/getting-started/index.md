@@ -1,3 +1,7 @@
+---
+description: "Getting started with psxsplash, the PlayStation game maker: install it, open a first project, run it on a real PS1 and learn the editor."
+---
+
 # Getting Started
 
 Four steps from download to a disc image:

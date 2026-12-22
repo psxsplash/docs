@@ -1,3 +1,7 @@
+---
+description: "How to link up to 10 PlayStation consoles over the serial port in a psxsplash game, test with several in the editor, and script it with Net."
+---
+
 # Multiplayer
 
 psxsplash games can link up to 10 consoles. The engine talks over the PlayStation's second serial port (SIO1, the link-cable port), and the scene's Lua sends and receives with the [`Net` table](../lua/api-reference.md#net). In the editor you set the scene's network id, and **Play** can boot up to 10 linked consoles at once.

@@ -1,3 +1,7 @@
+---
+description: "Fixed-point math in psxsplash Lua: the PS1 has no floating point, so here is how to write fractions, rotations and vector math."
+---
+
 # Fixed-Point Math
 
 This is the most important page if you are writing Lua for psxsplash. **The PS1 has no floating-point unit**, so all math uses fixed-point integers.

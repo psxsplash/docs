@@ -1,3 +1,7 @@
+---
+description: "Known issues in psxsplash: what does not work yet or behaves unexpectedly in PS1 scripting, the editor, the engine and the platform."
+---
+
 # Known Issues
 
 What does not work yet, or works differently than you would guess. Each item was checked against the current editor and engine source.

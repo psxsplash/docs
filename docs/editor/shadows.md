@@ -1,3 +1,7 @@
+---
+description: "How to give characters and objects a blob shadow in a psxsplash PS1 game, what it costs per frame, and which warnings to expect."
+---
+
 # Shadows
 
 A **blob shadow** is a soft dark disc on the ground under an object, the shadow most PS1 games used to show where a character is and how high it jumps.

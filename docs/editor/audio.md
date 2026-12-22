@@ -1,3 +1,7 @@
+---
+description: "How to add sound effects and music to a psxsplash game: WAV clips converted to PS1 SPU-ADPCM, playback from scripts, and saving sound RAM."
+---
+
 # Audio
 
 Sound effects and music are **audio clips**: WAV files the editor converts to the PS1's SPU format, **SPU-ADPCM**, at export. All clips share the SPU's **512 KB** of sound RAM; the **SPU RAM** meter in the status bar shows how much a scene uses.

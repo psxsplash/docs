@@ -1,3 +1,7 @@
+---
+description: "How to make prefabs in psxsplash, place many instances across PlayStation scenes, edit them all at once, and unpack a copy."
+---
+
 # Prefabs
 
 A **prefab** is a group of objects saved in its own file so you can place it many times: a door, a pickup, a lamp post, a stack of crates. Every copy placed in a scene is an **instance**. Change the prefab once and all its instances, in all scenes, follow.

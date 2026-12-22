@@ -1,3 +1,7 @@
+---
+description: "Run a psxsplash game in the pcsx-redux emulator, send it to a real PS1, or export it as a bin and cue disc image."
+---
+
 # Play, Hardware and Discs
 
 The title bar has the three ways to run a scene: **Play**, **Run on hardware** and **Export**. The **Build** menu holds the same commands with their shortcuts.

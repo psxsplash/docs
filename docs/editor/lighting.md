@@ -1,3 +1,7 @@
+---
+description: "PlayStation lighting in psxsplash: add point lights, bake them into vertex colours, or light meshes at runtime on the console."
+---
+
 # Lighting
 
 The PS1 has no per-pixel lighting. psxsplash lights a mesh in one of two ways: colours **baked** into its vertices at export, or a few **runtime** point lights added per triangle on the console.

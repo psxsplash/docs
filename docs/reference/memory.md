@@ -1,3 +1,7 @@
+---
+description: "PS1 memory and performance limits in psxsplash: status bar meters, fixed pools, the profiler overlay and how to stay within budget."
+---
+
 # Memory & Performance
 
 The PS1 has little of everything, and psxsplash games run into the same walls. The editor shows where you stand against each wall while you work.

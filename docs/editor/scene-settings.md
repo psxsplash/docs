@@ -1,3 +1,7 @@
+---
+description: "The psxsplash scene settings for a PS1 game: scene script, loading screen, build list, VRAM layout, disc, render buffers and memory card."
+---
+
 # Scene Settings
 
 Select nothing (**Edit > Select None**, or click empty space in the viewport) and the inspector shows the scene's settings, one section after another.

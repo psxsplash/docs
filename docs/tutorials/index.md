@@ -1,3 +1,7 @@
+---
+description: "Step-by-step psxsplash tutorials for common PlayStation game mechanics: pickups, doors, scene transitions, health and damage."
+---
+
 # Tutorials
 
 Step-by-step builds for common game mechanics. Each starts from the courtyard example (see [Your First Project](../getting-started/first-project.md)) or any scene with a floor and a Player, and each gives the logic as Lua you can paste into the [Lua editor](../editor/lua-editor.md). The same logic can be built from [blocks](../editor/block-editor.md).
