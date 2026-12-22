@@ -2296,9 +2296,15 @@
 <p><strong>View &gt; Set up external editor (VS Code)</strong> writes two files into the project folder:</p>
 <ul>
 <li><code>psxsplash.d.lua</code>, the psxsplash API as <a href="https://luals.github.io/">lua-language-server</a> definitions: completion and signatures for every table and function, with hover docs where the API reference has them, made from the same list the editor's autocomplete uses.</li>
-<li><code>.luarc.json</code>, which sets Lua 5.2 and turns off the libraries the PS1 does not have (<code>math</code>, <code>io</code>, <code>os</code>, <code>require</code>). It is only written when the project has none, so your own settings are kept.</li>
+<li><code>.luarc.json</code>, which sets Lua 5.2 and turns off the libraries the PS1 does not have (<code>math</code>, <code>io</code>, <code>os</code>, <code>package</code>, <code>utf8</code>, <code>bit</code>). It also relaxes two checks (<code>type.weakNilCheck</code>, <code>type.weakUnionCheck</code>) so a vector's <code>x</code> (a number or a FixedPoint) can go straight into a function that takes either, and the result of <code>Entity.Find</code> into one expecting an object; a field read off a local that might be <code>nil</code> still warns. It is only written when the project has none, so your own settings are kept.</li>
 </ul>
 <p>Open the project folder in VS Code with the <strong>Lua</strong> extension (sumneko) installed. When a newer editor opens the project, it brings <code>psxsplash.d.lua</code> up to date on its own.</p>
+<p>The engine calls your object scripts with the object as the first argument, but <code>self</code> in <code>function onUpdate(self, dt)</code> has no type the stubs can reach, so completion on it is blank. Write <code>---@param self EntityObject</code> on the line above the callback (<code>AgentObject</code> in an agent's script) and <code>self.</code> completes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">---@param self EntityObject</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onUpdate</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">dt</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Entity</span><span class="p">.</span><span class="nf">GetPosition</span><span class="p">(</span><span class="nv">self</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kr">end</span>
+</code></pre></div>
 <h2 id="fixed-point-numbers">Fixed-point numbers<a class="headerlink" href="#fixed-point-numbers" title="Permanent link">&para;</a></h2>
 <p>The PS1 has no floating-point unit, so a decimal like <code>0.5</code> is not a number in these scripts. Read <a href="../../lua/fixed-point/">Fixed-Point Math</a> first. The compile check accepts what the compiler accepts, so it will not flag a script that does the wrong arithmetic.</p>
 
