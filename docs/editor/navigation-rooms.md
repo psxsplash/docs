@@ -29,7 +29,7 @@ Finer bake settings (cell size, region merging) are in the scene file and keep t
 | **Collider: Static** | Walkable and solid scenery. Part of the nav bake. |
 | **Collider: Dynamic** | A box tested against the player every frame. Fires `onCollideWithPlayer`. Scripts can move it. |
 | **Trigger box** | A volume that calls `onTriggerEnter(index)` and `onTriggerExit(index)` on its own script. |
-| **Interactable** | Calls `onInteract` when the player presses a button within **Radius**. |
+| **Interactable** | Calls `onInteract` when the player presses a button within **Radius**, `onInteractEnter` and `onInteractExit` as they enter and leave it. |
 
 A dynamic collider's box does not turn when you rotate the object.
 
