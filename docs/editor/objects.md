@@ -82,14 +82,23 @@ Bakes walkable ground without a player, or overrides the player's bake settings:
 
 ### Trigger box
 
-An axis-aligned box (**Size**, in metres, centred on the object) that calls a script when the player walks in or out. **Script** is the trigger's own script, separate from the object's Script component; it gets `onTriggerEnter` and `onTriggerExit`. **New blocks** and **New Lua** make a `<name>_trigger` file.
+A volume centred on the object that calls a script when the player walks in or out. **Script** is the trigger's own script, separate from the object's Script component; it gets `onTriggerEnter` and `onTriggerExit`. **New blocks** and **New Lua** make a `<name>_trigger` file. **In scripts** is how other scripts name the box, from the object's name: `TriggerBoxes.Door`, for [`Trigger`](../lua/api-reference.md#trigger) to ask if the player is inside or turn the box off.
+
+| Shape | What it covers |
+|-------|----------------|
+| **Box** | **Size** in metres. It stays aligned with the world's axes: rotating the object grows it to hold the turned box. |
+| **Sphere** | **Radius** around the object, the same from every side. |
+| **Cylinder** | **Radius** around the object and **Height**. It always stands upright, so it suits a character or a pickup on the floor. |
+
+The object's scale applies to all three. A **Reverb** zone follows the shape too.
 
 ### Interactable
 
-Calls the object's script (`onInteract`) when the player presses a button nearby.
+Calls the object's script (`onInteract`) when the player presses a button nearby, and `onInteractEnter` and `onInteractExit` as they come within **Radius** and leave it.
 
 | Field | Meaning |
 |-------|---------|
+| **Shape** | **Sphere** measures **Radius** from the middle of the object. **Box** measures it from the sides of the mesh, for something long like a counter or a wide door. |
 | **Radius** | How close the player has to be |
 | **Button** | The pad button that uses it (Cross by default) |
 | **Repeatable** | On: usable again after **Cooldown**. Off: works once. |

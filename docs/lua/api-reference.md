@@ -1297,7 +1297,7 @@ Controls.SetEnabledPlayer2(false)
 
 ## Interact
 
-Enable/disable interaction on specific objects.
+Interactable objects: enable or disable them, change their reach, ask if the player is near.
 
 ```lua
 Interact.SetEnabled(object, bool)       -- Enable/disable + hide prompt
@@ -1306,6 +1306,16 @@ Interact.SetRadius(object, radius)      -- How close the player must be, in worl
 Interact.GetRadius(object)              -- -> radius
 Interact.SetFacingAngle(object, angle)  -- How far off-centre the player may face it
 Interact.GetFacingAngle(object)         -- -> angle (1 when the facing check is off)
+Interact.IsInside(object)               -- Is the player within the radius? -> boolean
+Interact.GetTarget()                    -- The object a press would use now -> object or nil
+```
+
+`IsInside` only looks at the radius; [`onInteractEnter` and `onInteractExit`](events.md#player-interaction) run when it changes. `GetTarget` is the object the interact button uses this frame: the closest one in range, faced if it asks for that, with its cooldown over. Between them a script can draw any prompt it likes:
+
+```lua
+function onUpdate(self, dt)
+    UI.SetVisible(prompt, Interact.GetTarget() == self)
+end
 ```
 
 The button that uses an object is set per object in the editor. A script can replace it for
@@ -1328,6 +1338,39 @@ function equipSpear(target)
     Interact.SetFacingAngle(target, 0.25) -- must be aimed: 45 degrees either side
 end
 ```
+
+---
+
+## Trigger
+
+Trigger boxes. A box is its index in the scene, the number `onTriggerEnter` gets; `TriggerBoxes.<object name>` is that index by name.
+
+```lua
+Trigger.IsInside(index)                         -- Is the player in the box? -> boolean
+Trigger.GetInside()                             -- The index of every box the player is in, or nothing
+Trigger.SetEnabled(index, bool)                 -- Turn the box off or on
+Trigger.SetEnabled(index, bool, fireEvents)     -- false: without calling the box's script
+Trigger.IsEnabled(index)                        -- Check state -> boolean
+```
+
+`TriggerBoxes` is a table the export makes for scenes whose scripts use it, from the names of the objects the Trigger boxes are on. Use it rather than a number: indexes change when a Trigger is added or removed. A name that is not one word goes in brackets. Two boxes on objects of one name: it has the first, and the export says so.
+
+```lua
+if Trigger.IsInside(TriggerBoxes.Lava) and not Trigger.IsInside(TriggerBoxes["Stone bridge"]) then
+    applyDamage(1)
+end
+```
+
+A box that is off calls nothing, never has the player inside, and its reverb is off too. Turning it off with the player in it calls its `onTriggerExit`, and turning it on with the player in it calls `onTriggerEnter`, on the next check; pass `false` as `fireEvents` for a change without the call. A box that works once:
+
+```lua
+function onTriggerEnter(index)
+    Trigger.SetEnabled(index, false, false)
+    Audio.Play("ambush")
+end
+```
+
+`GetInside` returns the indexes as separate values, lowest first, so `local first = Trigger.GetInside()` is one of them or `nil`, and `{Trigger.GetInside()}` is all of them.
 
 ---
 
