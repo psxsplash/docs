@@ -2509,8 +2509,8 @@
 <h2 id="callback-execution-order">Callback Execution Order<a class="headerlink" href="#callback-execution-order" title="Permanent link">&para;</a></h2>
 <p>On scene load, callbacks fire in this order:</p>
 <ol>
-<li><code>onSceneCreationStart()</code> (scene script)</li>
 <li>Scene Lua file executes (top-level code runs)</li>
+<li><code>onSceneCreationStart()</code> (scene script)</li>
 <li><code>onCreate(self)</code> for all objects (after ALL objects are registered, so <code>Entity.Find</code> works)</li>
 <li><code>onSceneCreationEnd()</code> (scene script)</li>
 </ol>

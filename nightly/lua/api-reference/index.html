@@ -4379,23 +4379,25 @@
 <h2 id="net">Net<a class="headerlink" href="#net" title="Permanent link">&para;</a></h2>
 <p>Linking consoles over the serial port (SIO1). See <a href="../../editor/multiplayer/">Multiplayer</a> for how sessions, slots and the host work, and for running several consoles from the editor.</p>
 <h3 id="session">Session<a class="headerlink" href="#session" title="Permanent link">&para;</a></h3>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">Connect</span><span class="p">([</span><span class="nv">baud</span><span class="w"> </span><span class="p">[,</span><span class="w"> </span><span class="nv">rxMode</span><span class="p">]])</span><span class="w">  </span><span class="c1">-- start a session -&gt; true</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">Disconnect</span><span class="p">()</span><span class="w">                </span><span class="c1">-- leave it (tells the others if connected)</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">IsConnected</span><span class="p">()</span><span class="w">               </span><span class="c1">-- -&gt; true once connected</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">State</span><span class="p">()</span><span class="w">                     </span><span class="c1">-- -&gt; 0 not connected, 1 connecting, 2 connected,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">                                </span><span class="c1">--    3 version mismatch, 4 scene mismatch</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">IsHost</span><span class="p">()</span><span class="w">                    </span><span class="c1">-- -&gt; true on the console that owns world objects</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">LocalSlot</span><span class="p">()</span><span class="w">                 </span><span class="c1">-- -&gt; this console's slot (255: none yet)</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">PlayerCount</span><span class="p">()</span><span class="w">               </span><span class="c1">-- -&gt; players in the session</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">Stats</span><span class="p">()</span><span class="w">                     </span><span class="c1">-- -&gt; table of link counters</span>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">Connect</span><span class="p">([</span><span class="nv">baud</span><span class="w"> </span><span class="p">[,</span><span class="w"> </span><span class="nv">rxMode</span><span class="w"> </span><span class="p">[,</span><span class="w"> </span><span class="nv">server</span><span class="p">]]])</span><span class="w">  </span><span class="c1">-- start a session -&gt; true</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">Connect</span><span class="p">(</span><span class="nv">server</span><span class="p">)</span><span class="w">             </span><span class="c1">-- the same, with the server alone</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">Disconnect</span><span class="p">()</span><span class="w">                </span><span class="c1">-- leave it (tells the others if connected)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">IsConnected</span><span class="p">()</span><span class="w">               </span><span class="c1">-- -&gt; true once connected</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">State</span><span class="p">()</span><span class="w">                     </span><span class="c1">-- -&gt; 0 not connected, 1 connecting, 2 connected,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">                                </span><span class="c1">--    3 version mismatch, 4 scene mismatch</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">IsHost</span><span class="p">()</span><span class="w">                    </span><span class="c1">-- -&gt; true on the console that owns world objects</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">LocalSlot</span><span class="p">()</span><span class="w">                 </span><span class="c1">-- -&gt; this console's slot (255: none yet)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">PlayerCount</span><span class="p">()</span><span class="w">               </span><span class="c1">-- -&gt; players in the session</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">Stats</span><span class="p">()</span><span class="w">                     </span><span class="c1">-- -&gt; table of link counters</span>
 </code></pre></div>
-<code>Net.Connect</code> uses the scene's Network id to check that every console runs the same scene. <code>baud</code> defaults to 57600. <code>rxMode</code> is <code>0</code> Auto (the default), <code>1</code> Polled or <code>2</code> Interrupt.</p>
+<code>Net.Connect</code> uses the scene's Network id to check that every console runs the same scene. <code>baud</code> defaults to 57600. <code>rxMode</code> is <code>0</code> Auto (the default), <code>1</code> Polled or <code>2</code> Interrupt. <code>server</code> is a <code>"host:port"</code> string, <code>"127.0.0.1:6699"</code> when left out. It is used when the game runs over PCdrv with networking; <code>baud</code> and <code>rxMode</code> are for the serial cable used otherwise.</p>
+<p><code>true</code> only says the call was made: ask <code>Net.IsConnected</code> or <code>Net.State</code> for the connection. An open link is kept, so call <code>Net.Disconnect</code> before changing the <code>server</code>.</p>
 <p><code>Net.Stats</code> fields include <code>bytesRx</code>, <code>bytesTx</code>, <code>frames</code>, <code>crcErrors</code>, <code>resyncs</code>, <code>serialErrors</code>, <code>rttMillis</code>, <code>goodput</code>, <code>queueDepth</code>, <code>baud</code>, <code>rxMode</code> and <code>heapKB</code>.</p>
 <h3 id="avatars-and-world-objects">Avatars and world objects<a class="headerlink" href="#avatars-and-world-objects" title="Permanent link">&para;</a></h3>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">SetLocalAvatar</span><span class="p">(</span><span class="nv">actor</span><span class="p">)</span><span class="w">           </span><span class="c1">-- the actor this console sends as its player</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">SetRemoteAvatar</span><span class="p">(</span><span class="nv">slot</span><span class="p">,</span><span class="w"> </span><span class="nv">actor</span><span class="p">)</span><span class="w">    </span><span class="c1">-- the local actor that shows slot's player</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">SetReplicationEnabled</span><span class="p">(</span><span class="nv">enabled</span><span class="p">)</span><span class="w">  </span><span class="c1">-- send this console's avatar at all (default true)</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">RegisterActor</span><span class="p">(</span><span class="nv">actor</span><span class="p">)</span><span class="w">            </span><span class="c1">-- host owns this actor -&gt; false if 48 are registered</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">RegisterActor</span><span class="p">(</span><span class="nv">actor</span><span class="p">)</span><span class="w">            </span><span class="c1">-- host owns this actor -&gt; false if 48 are registered, or it is no actor</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">UnregisterActor</span><span class="p">(</span><span class="nv">actor</span><span class="p">)</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nv">Net</span><span class="p">.</span><span class="nf">SyncActor</span><span class="p">(</span><span class="nv">actor</span><span class="p">)</span><span class="w">                </span><span class="c1">-- send the object's self.sync table -&gt; bool</span>
 </code></pre></div>
@@ -4498,10 +4500,10 @@ Set the full rotation from a Vec3 of Euler angles <code>{x, y, z}</code> in pi-u
 Set an <strong>absolute</strong> UV offset (0-255 each) applied non-destructively at render time. The source polygon UVs are left untouched, so you can animate this freely every frame. This is the same value driven by the <strong>UV Offset</strong> <a href="../../editor/timeline/#tracks">timeline track</a>.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nv">Entity</span><span class="p">.</span><span class="nf">SetUVs</span><span class="p">(</span><span class="nv">object</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="p">})</span>
 </code></pre></div>
-<strong>Additively</strong> shift the UVs of every polygon on the object by <code>(u, v)</code>. Unlike <code>SetUVOffset</code>, this mutates the stored polygon UVs, so repeated calls accumulate.</p>
+<strong>Additively</strong> shift the UVs of every polygon on the object by <code>(u, v)</code>. The two whole numbers go in by position: a table with <code>x</code> and <code>y</code> fields, such as a Vec3, stops the script with an error. Unlike <code>SetUVOffset</code>, this mutates the stored polygon UVs, so repeated calls accumulate.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nv">Entity</span><span class="p">.</span><span class="nf">SetTPage</span><span class="p">(</span><span class="nv">object</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">})</span>
 </code></pre></div>
-Set the texture page (VRAM page coordinates) for every polygon on the object - effectively swapping which region of VRAM it samples from.</p>
+Set the texture page for every polygon on the object - effectively swapping which region of VRAM it samples from. <code>x</code> is the page's column, 0 to 15, and <code>y</code> its row, 0 or 1, given by position as in <code>SetUVs</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1">-- Scroll a texture horizontally (e.g. a waterfall or conveyor belt)</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">scroll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 <a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onUpdate</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">dt</span><span class="p">)</span>
@@ -4676,28 +4678,27 @@ Sets if the camera should be controlled by the Player. Set false if you want to 
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">GetPosition</span><span class="p">()</span>
 </code></pre></div>
 Returns the camera's world position as vec3 <code>{x, y, z}</code>.</p>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">SetPosition</span><span class="p">(</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">)</span>
-<a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">SetPosition</span><span class="p">(</span><span class="nv">vec3</span><span class="p">)</span><span class="w"> </span><span class="c1">-- {x, y, z}</span>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">SetPosition</span><span class="p">(</span><span class="nv">vec3</span><span class="p">)</span><span class="w"> </span><span class="c1">-- {x, y, z}</span>
 </code></pre></div>
-Set camera position. Accepts three numbers or a vec3 table.</p>
+Set camera position. It takes a table only: three separate numbers do nothing.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">GetRotation</span><span class="p">()</span>
 </code></pre></div>
 Returns the camera's world rotation as Vec3 <code>{x, y, z}</code></p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">SetRotation</span><span class="p">(</span><span class="nv">vec3</span><span class="p">)</span>
 </code></pre></div>
-Set camera rotation in pi-units. Applied as Y * X * Z rotation matrix. Accepts Vec3</p>
+Set camera rotation in pi-units. Applied as Y * X * Z rotation matrix. Accepts a Vec3 only, as <code>SetPosition</code> does.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">MoveForward</span><span class="p">(</span><span class="nv">stepAmount</span><span class="p">)</span>
 </code></pre></div>
-Moves the camera forward based on it's rotation and a fixed point number stepAmount</p>
+Moves the camera forward along its rotation by <code>stepAmount</code> units, a whole number or a FixedPoint. The three below take the same.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">MoveBackward</span><span class="p">(</span><span class="nv">stepAmount</span><span class="p">)</span>
 </code></pre></div>
-Moves the camera backward based on it's rotation and a fixed point number stepAmount</p>
+Moves the camera backward along its rotation.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">MoveLeft</span><span class="p">(</span><span class="nv">stepAmount</span><span class="p">)</span>
 </code></pre></div>
-Moves the camera left based on it's rotation and a fixed point number stepAmount</p>
+Moves the camera left along its rotation.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">MoveRight</span><span class="p">(</span><span class="nv">stepAmount</span><span class="p">)</span>
 </code></pre></div>
-Moves the camera right based on it's rotation and a fixed point number stepAmount</p>
+Moves the camera right along its rotation.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">GetForward</span><span class="p">()</span>
 </code></pre></div>
 Returns the camera's forward vector as Vec3 <code>{x, y, z}</code></p>
@@ -4739,10 +4740,10 @@ Set the projection H register. Clamped to 1-1024. Use this to change the field o
 </code></pre></div>
 Point the follow camera at any <a href="#actor">actor</a> instead of the player. The camera
 keeps its usual orbit behaviour; only the thing it orbits changes.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">GetFollowTarget</span><span class="p">()</span><span class="w">   </span><span class="c1">-- -&gt; actor handle, or nil if following nothing</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">GetFollowTarget</span><span class="p">()</span><span class="w">   </span><span class="c1">-- -&gt; actor handle: the player, or the last target set</span>
 <a id="__codelineno-58-2" name="__codelineno-58-2" href="#__codelineno-58-2"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">ClearFollowTarget</span><span class="p">()</span><span class="w"> </span><span class="c1">-- stop following; the camera holds its last transform</span>
 </code></pre></div>
-<p>This is how you hand the camera to a vehicle or a spectator target.</p>
+<p>This is how you hand the camera to a vehicle or a spectator target. <code>GetFollowTarget</code> keeps giving the last target after <code>ClearFollowTarget</code>; <code>Camera.FollowPsxPlayer(true)</code> makes it the player again.</p>
 <div class="admonition warning">
 <p class="admonition-title">Navigation controller override</p>
 <p>In scenes with a Player and navigation regions, the navigation controller continuously overrides camera position and rotation. Manual camera changes via these functions will be overwritten on the next frame. The Camera API is primarily useful during cutscenes, which temporarily suspend the navigation controller.</p>
@@ -4750,7 +4751,7 @@ keeps its usual orbit behaviour; only the thing it orbits changes.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">LookAt</span><span class="p">(</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">)</span>
 <a id="__codelineno-59-2" name="__codelineno-59-2" href="#__codelineno-59-2"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">LookAt</span><span class="p">(</span><span class="nv">vec3</span><span class="p">)</span>
 </code></pre></div>
-Turn the camera toward a world point. It sets the camera's rotation once; call it each frame to keep tracking.</p>
+Turn the camera toward a world point, in whole numbers or FixedPoints. It sets the camera's rotation once; call it each frame to keep tracking.</p>
 <div class="admonition tip">
 <p class="admonition-title">Check out the example script</p>
 <p>"Lua Free Cam" in the patterns section uses these camera functions.</p>
@@ -4801,7 +4802,11 @@ Returns the player's position as Vec3 <code>{x, y, z}</code>.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="nv">Player</span><span class="p">.</span><span class="nf">SetPosition</span><span class="p">(</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">)</span>
 <a id="__codelineno-69-2" name="__codelineno-69-2" href="#__codelineno-69-2"></a><span class="nv">Player</span><span class="p">.</span><span class="nf">SetPosition</span><span class="p">(</span><span class="nv">Vec3</span><span class="p">)</span><span class="w"> </span><span class="c1">-- {x, y, z}</span>
 </code></pre></div>
-Set player position. Accepts three numbers or a Vec3 table.</p>
+Set player position. Accepts a Vec3 table or three values.</p>
+<div class="admonition warning">
+<p class="admonition-title">Three whole numbers are 1/4096ths of a unit</p>
+<p><code>Player.SetPosition(1, 2, 3)</code> puts the player almost at 0, 0, 0: a whole number in the three-value form counts 1/4096ths of a unit, the same as the <code>_raw</code> of a FixedPoint. A FixedPoint there, and any number in a Vec3, is in units. Use <code>Player.SetPosition(Vec3.new(1, 2, 3))</code>.</p>
+</div>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="nv">Player</span><span class="p">.</span><span class="nf">GetRotation</span><span class="p">()</span>
 </code></pre></div>
 Returns the player's rotation as Vec3 <code>{x, y, z}</code></p>
@@ -4852,7 +4857,7 @@ interaction off. See <a href="#interact">Interact</a>.</p>
 <tbody>
 <tr>
 <td><code>MoveSpeed</code></td>
-<td>Walking speed per frame (at 30 fps), in engine units, a FixedPoint (same unit as <code>Actor.SetMoveSpeed</code>)</td>
+<td>Walking speed per frame (at 30 fps), in engine units, a FixedPoint (same unit as <code>Agent.SetSpeed</code>)</td>
 </tr>
 <tr>
 <td><code>SprintSpeed</code></td>
@@ -4920,15 +4925,13 @@ interaction off. See <a href="#interact">Interact</a>.</p>
 <a id="__codelineno-83-3" name="__codelineno-83-3" href="#__codelineno-83-3"></a><span class="nv">UI</span><span class="p">.</span><span class="nf">SetSize</span><span class="p">(</span><span class="nv">handle</span><span class="p">,</span><span class="w"> </span><span class="nv">w</span><span class="p">,</span><span class="w"> </span><span class="nv">h</span><span class="p">)</span>
 <a id="__codelineno-83-4" name="__codelineno-83-4" href="#__codelineno-83-4"></a><span class="nv">UI</span><span class="p">.</span><span class="nf">GetSize</span><span class="p">(</span><span class="nv">handle</span><span class="p">)</span><span class="w">                       </span><span class="c1">-- Returns w, h</span>
 </code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">These are ANCHOR-relative, not screen coordinates</p>
-<p><code>x</code> and <code>y</code> are the element's offset from its anchor, which is what the
-splashpack stores; the runtime adds the anchor's own position when it draws.
-For a centre-anchored canvas on a 320x240 display that is a (160, 120)
-difference. <code>GetPosition</code> and <code>SetPosition</code> speak the same space, so reading
-a position and writing it back is exact - but passing a screen coordinate to
-<code>SetPosition</code> is not.</p>
-</div>
+<p>Positions are screen pixels from the top left corner, also for an element with
+an anchor set in the editor: <code>SetPosition</code> takes the element off its anchor.
+<code>GetPosition</code> and <code>GetSize</code> give what is drawn, with the anchor added and the
+part outside the screen cut away, so do not write back what you read from an
+element that is partly off the screen. A Line element is drawn between its own
+two end points and does not move with <code>SetPosition</code>. <code>SetPosition</code> on an element stretched between two anchors
+also ends the stretch, so give it a size with <code>SetSize</code> afterwards.</p>
 <h3 id="immediate-mode-drawing">Immediate-Mode Drawing<a class="headerlink" href="#immediate-mode-drawing" title="Permanent link">&para;</a></h3>
 <p>Draw primitives straight to the GPU this frame, without any pre-authored element. Coordinates are PS1 screen pixels (320x240); colors are RGB 0-255. Call these from <code>onUpdate</code> to keep them on screen - they are <strong>not</strong> persistent and must be re-issued every frame.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a><span class="nv">UI</span><span class="p">.</span><span class="nf">DrawLine</span><span class="p">(</span><span class="nv">p1</span><span class="p">,</span><span class="w"> </span><span class="nv">p2</span><span class="p">,</span><span class="w"> </span><span class="nv">color</span><span class="p">)</span>
@@ -4977,7 +4980,7 @@ Play a clip. Returns channel number (0-23) or -1 if all voices busy.</p>
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-89-1" name="__codelineno-89-1" href="#__codelineno-89-1"></a><span class="nv">Audio</span><span class="p">.</span><span class="nf">Find</span><span class="p">(</span><span class="nv">name</span><span class="p">)</span><span class="w">         </span><span class="c1">-- Find clip by name -&gt; index or nil</span>
 <a id="__codelineno-89-2" name="__codelineno-89-2" href="#__codelineno-89-2"></a><span class="nv">Audio</span><span class="p">.</span><span class="nf">Stop</span><span class="p">(</span><span class="nv">channel</span><span class="p">)</span><span class="w">      </span><span class="c1">-- Stop a specific channel</span>
-<a id="__codelineno-89-3" name="__codelineno-89-3" href="#__codelineno-89-3"></a><span class="nv">Audio</span><span class="p">.</span><span class="nf">SetVolume</span><span class="p">(</span><span class="nv">channel</span><span class="p">,</span><span class="w"> </span><span class="nv">volume</span><span class="p">,</span><span class="w"> </span><span class="nv">pan</span><span class="p">)</span><span class="w">  </span><span class="c1">-- Adjust mid-playback</span>
+<a id="__codelineno-89-3" name="__codelineno-89-3" href="#__codelineno-89-3"></a><span class="nv">Audio</span><span class="p">.</span><span class="nf">SetVolume</span><span class="p">(</span><span class="nv">channel</span><span class="p">,</span><span class="w"> </span><span class="nv">volume</span><span class="p">,</span><span class="w"> </span><span class="nv">pan</span><span class="p">)</span><span class="w">  </span><span class="c1">-- Adjust mid-playback; without pan it goes back to the center</span>
 <a id="__codelineno-89-4" name="__codelineno-89-4" href="#__codelineno-89-4"></a><span class="nv">Audio</span><span class="p">.</span><span class="nf">StopAll</span><span class="p">()</span><span class="w">          </span><span class="c1">-- Stop all channels</span>
 </code></pre></div>
 <h3 id="cd-da-playback">CD-DA Playback<a class="headerlink" href="#cd-da-playback" title="Permanent link">&para;</a></h3>
@@ -4996,14 +4999,14 @@ Resume a paused CD-DA track.</p>
 Stop CD-DA playback entirely.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-94-1" name="__codelineno-94-1" href="#__codelineno-94-1"></a><span class="nv">Audio</span><span class="p">.</span><span class="nf">TellCDDA</span><span class="p">(</span><span class="nv">callback</span><span class="p">)</span>
 </code></pre></div>
-Query the current playback position. The result is returned asynchronously through a callback function. The callback receives a single fixed-point value representing the playback position in seconds.</p>
+Query the current playback position. The result is returned asynchronously through a callback function. The callback receives a single fixed-point value representing the playback position in seconds. It is not called when no track is playing.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-95-1" name="__codelineno-95-1" href="#__codelineno-95-1"></a><span class="nv">Audio</span><span class="p">.</span><span class="nf">TellCDDA</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">position</span><span class="p">)</span>
 <a id="__codelineno-95-2" name="__codelineno-95-2" href="#__codelineno-95-2"></a><span class="w">    </span><span class="nv">Debug</span><span class="p">.</span><span class="nf">Log</span><span class="p">(</span><span class="s2">"CD-DA position: "</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">position</span><span class="p">)</span>
 <a id="__codelineno-95-3" name="__codelineno-95-3" href="#__codelineno-95-3"></a><span class="kr">end</span><span class="p">)</span>
 </code></pre></div>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-96-1" name="__codelineno-96-1" href="#__codelineno-96-1"></a><span class="nv">Audio</span><span class="p">.</span><span class="nf">SetCDDAVolume</span><span class="p">(</span><span class="nv">left</span><span class="p">,</span><span class="w"> </span><span class="nv">right</span><span class="p">)</span>
 </code></pre></div>
-Set the CD-DA output volume for left and right channels independently.</p>
+Set the CD-DA output volume for left and right channels independently. Give both.</p>
 <div class="admonition warning">
 <p class="admonition-title">No CD-DA from the editor</p>
 <p>CD-DA needs audio tracks on the disc. Play and Run on hardware load files over PCdrv, and the disc image the editor writes has one data track. Use <a href="../../editor/audio/">audio clips</a> for music. A scene with <a href="../../editor/world-streaming/">world streaming</a> on ignores <code>Audio.PlayCDDA</code> as well.</p>
@@ -5086,12 +5089,12 @@ The room the camera is in, or <code>nil</code> when it is in none (or only in th
 <hr />
 <h2 id="persist">Persist<a class="headerlink" href="#persist" title="Permanent link">&para;</a></h2>
 <p>Cross-scene persistent data storage. Survives scene loads but is lost on power-off.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-111-1" name="__codelineno-111-1" href="#__codelineno-111-1"></a><span class="nv">Persist</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nv">key</span><span class="p">,</span><span class="w"> </span><span class="nv">value</span><span class="p">)</span><span class="w">   </span><span class="c1">-- Store a number with a string key</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-111-1" name="__codelineno-111-1" href="#__codelineno-111-1"></a><span class="nv">Persist</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nv">key</span><span class="p">,</span><span class="w"> </span><span class="nv">value</span><span class="p">)</span><span class="w">   </span><span class="c1">-- Store a whole number with a string key; nil removes it</span>
 <a id="__codelineno-111-2" name="__codelineno-111-2" href="#__codelineno-111-2"></a><span class="nv">Persist</span><span class="p">.</span><span class="nf">Get</span><span class="p">(</span><span class="nv">key</span><span class="p">)</span><span class="w">          </span><span class="c1">-- Retrieve -&gt; number or nil if not set</span>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Limits</p>
-<p>Maximum <strong>16 key-value pairs</strong>. Values are numbers only. Silently fails if the table is full.</p>
+<p>Maximum <strong>16 key-value pairs</strong>, with keys of up to 31 characters. Values are whole numbers: store a FixedPoint as its raw value (<code>Convert.FpToInt</code>) and turn it back with <code>Convert.IntToFp</code>. <code>true</code> is kept as <code>1</code>; <code>false</code> removes the key, as <code>nil</code> does, so <code>if Persist.Get("door") then</code> works. When a value cannot be kept, the console names its key and the old value stays.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">RAM vs. memory card</p>
@@ -5300,7 +5303,7 @@ Play <code>MOVIES/&lt;NAME&gt;.SBS</code> into a texture while the game runs aro
 <h3 id="skinnedanimgetclip">SkinnedAnim.GetClip<a class="headerlink" href="#skinnedanimgetclip" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-132-1" name="__codelineno-132-1" href="#__codelineno-132-1"></a><span class="nv">SkinnedAnim</span><span class="p">.</span><span class="nf">GetClip</span><span class="p">(</span><span class="nv">objectName</span><span class="p">)</span><span class="w"> </span><span class="c1">-- -&gt; string or nil</span>
 </code></pre></div>
-<p>Returns the name of the currently active clip, or <code>nil</code> if the object is not playing or not found.</p>
+<p>Returns the name of the clip the object plays or played last, or <code>nil</code> if there is no such skinned object. Before anything has played it is the object's first clip. Ask <a href="#skinnedanimisplaying"><code>SkinnedAnim.IsPlaying</code></a> whether it is still playing.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-133-1" name="__codelineno-133-1" href="#__codelineno-133-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">clip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">SkinnedAnim</span><span class="p">.</span><span class="nf">GetClip</span><span class="p">(</span><span class="s2">"MyCharacter"</span><span class="p">)</span>
 <a id="__codelineno-133-2" name="__codelineno-133-2" href="#__codelineno-133-2"></a><span class="kr">if</span><span class="w"> </span><span class="nv">clip</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"idle"</span><span class="w"> </span><span class="kr">then</span>
 <a id="__codelineno-133-3" name="__codelineno-133-3" href="#__codelineno-133-3"></a><span class="w">    </span><span class="nv">SkinnedAnim</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="s2">"MyCharacter"</span><span class="p">,</span><span class="w"> </span><span class="s2">"walk"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">loop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
@@ -5316,7 +5319,8 @@ Play <code>MOVIES/&lt;NAME&gt;.SBS</code> into a texture while the game runs aro
 <a id="__codelineno-135-2" name="__codelineno-135-2" href="#__codelineno-135-2"></a><span class="kr">if</span><span class="w"> </span><span class="nv">hand</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="nv">Entity</span><span class="p">.</span><span class="nf">SetPosition</span><span class="p">(</span><span class="nv">Entity</span><span class="p">.</span><span class="nf">Find</span><span class="p">(</span><span class="s2">"Sword"</span><span class="p">),</span><span class="w"> </span><span class="nv">hand</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
 <a id="__codelineno-135-3" name="__codelineno-135-3" href="#__codelineno-135-3"></a>
 <a id="__codelineno-135-4" name="__codelineno-135-4" href="#__codelineno-135-4"></a><span class="c1">-- A muzzle point 0.1 units along the hand bone's Y axis, and the gun held at a quarter turn.</span>
-<a id="__codelineno-135-5" name="__codelineno-135-5" href="#__codelineno-135-5"></a><span class="kd">local</span><span class="w"> </span><span class="nv">muzzle</span><span class="p">,</span><span class="w"> </span><span class="nv">rot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">SkinnedAnim</span><span class="p">.</span><span class="nf">GetBone</span><span class="p">(</span><span class="s2">"Hero"</span><span class="p">,</span><span class="w"> </span><span class="s2">"hand_r"</span><span class="p">,</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">))</span>
+<a id="__codelineno-135-5" name="__codelineno-135-5" href="#__codelineno-135-5"></a><span class="kd">local</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FixedPoint</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-135-6" name="__codelineno-135-6" href="#__codelineno-135-6"></a><span class="kd">local</span><span class="w"> </span><span class="nv">muzzle</span><span class="p">,</span><span class="w"> </span><span class="nv">rot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">SkinnedAnim</span><span class="p">.</span><span class="nf">GetBone</span><span class="p">(</span><span class="s2">"Hero"</span><span class="p">,</span><span class="w"> </span><span class="s2">"hand_r"</span><span class="p">,</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span>
 </code></pre></div>
 <p>Objects placed from <code>GetBone</code> in <code>onUpdate</code> draw one frame behind the skinned mesh, because the skin pose is computed before <code>onUpdate</code> runs.</p>
 <hr />
@@ -5400,7 +5404,7 @@ buttons:</p>
 Returns the number of frames since the current scene loaded. Resets to 0 on each scene load.</p>
 <hr />
 <h2 id="psxmath">PSXMath<a class="headerlink" href="#psxmath" title="Permanent link">&para;</a></h2>
-<p>Integer math utilities.</p>
+<p>Math on whole numbers and FixedPoints.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-146-1" name="__codelineno-146-1" href="#__codelineno-146-1"></a><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Clamp</span><span class="p">(</span><span class="nv">value</span><span class="p">,</span><span class="w"> </span><span class="nv">min</span><span class="p">,</span><span class="w"> </span><span class="nv">max</span><span class="p">)</span><span class="w">     </span><span class="c1">-- Clamp to range</span>
 <a id="__codelineno-146-2" name="__codelineno-146-2" href="#__codelineno-146-2"></a><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Lerp</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)</span><span class="w">             </span><span class="c1">-- Linear interpolation: a + (b-a)*t</span>
 <a id="__codelineno-146-3" name="__codelineno-146-3" href="#__codelineno-146-3"></a><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Sign</span><span class="p">(</span><span class="nv">value</span><span class="p">)</span><span class="w">                </span><span class="c1">-- Returns -1, 0, or 1</span>
@@ -5408,12 +5412,12 @@ Returns the number of frames since the current scene loaded. Resets to 0 on each
 <a id="__codelineno-146-5" name="__codelineno-146-5" href="#__codelineno-146-5"></a><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Min</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w">                  </span><span class="c1">-- Minimum</span>
 <a id="__codelineno-146-6" name="__codelineno-146-6" href="#__codelineno-146-6"></a><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Max</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w">                  </span><span class="c1">-- Maximum</span>
 </code></pre></div>
-<p>All operate on fixed-point numbers. Use <code>FixedPoint.new(1) / 2</code> for fractional arguments like <code>t</code> in Lerp.</p>
+<p>With whole numbers only, the result is a whole number. With a FixedPoint among the arguments the result is a FixedPoint, except for <code>Sign</code>, which always gives a whole number. A fraction such as <code>t</code> in Lerp must be a FixedPoint: <code>PSXMath.Lerp(0, 10, FixedPoint.new(1) / 2)</code> is 5.</p>
 <h3 id="trigonometry">Trigonometry<a class="headerlink" href="#trigonometry" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-147-1" name="__codelineno-147-1" href="#__codelineno-147-1"></a><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Cos</span><span class="p">(</span><span class="nv">degrees</span><span class="p">)</span><span class="w">               </span><span class="c1">-- Cosine, angle in DEGREES (0-360)</span>
 <a id="__codelineno-147-2" name="__codelineno-147-2" href="#__codelineno-147-2"></a><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Sin</span><span class="p">(</span><span class="nv">degrees</span><span class="p">)</span><span class="w">               </span><span class="c1">-- Sine, angle in DEGREES (0-360)</span>
 </code></pre></div>
-<p>These take the angle in <strong>degrees</strong> (a plain integer, not pi-units) and return a fixed-point value using the PS1's hardware trig tables. Convenient for circular/oscillating motion:</p>
+<p>These take the angle in <strong>degrees</strong> (a whole number, not pi-units and not a FixedPoint) and return a fixed-point value using the PS1's hardware trig tables. Convenient for circular/oscillating motion:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-148-1" name="__codelineno-148-1" href="#__codelineno-148-1"></a><span class="c1">-- Bob an object up and down</span>
 <a id="__codelineno-148-2" name="__codelineno-148-2" href="#__codelineno-148-2"></a><span class="kr">function</span><span class="w"> </span><span class="nf">onUpdate</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">dt</span><span class="p">)</span>
 <a id="__codelineno-148-3" name="__codelineno-148-3" href="#__codelineno-148-3"></a><span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Timer</span><span class="p">.</span><span class="nf">GetFrameCount</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w">   </span><span class="c1">-- degrees per frame</span>
@@ -5422,13 +5426,13 @@ Returns the number of frames since the current scene loaded. Resets to 0 on each
 <a id="__codelineno-148-6" name="__codelineno-148-6" href="#__codelineno-148-6"></a><span class="kr">end</span>
 </code></pre></div>
 <h3 id="projection">Projection<a class="headerlink" href="#projection" title="Permanent link">&para;</a></h3>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-149-1" name="__codelineno-149-1" href="#__codelineno-149-1"></a><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Convert3DTo2D</span><span class="p">(</span><span class="nv">vec3</span><span class="p">)</span><span class="w">        </span><span class="c1">-- Returns screenX, screenY (two numbers)</span>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-149-1" name="__codelineno-149-1" href="#__codelineno-149-1"></a><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Convert3DTo2D</span><span class="p">(</span><span class="nv">vec3</span><span class="p">)</span><span class="w">        </span><span class="c1">-- Returns screenX, screenY, visible</span>
 </code></pre></div>
-Project a 3D world position through the <strong>current camera</strong> to 2D screen coordinates (320x240 space). Returns two numbers. Useful for pinning UI or <a href="#ui">immediate-mode lines</a> onto a moving 3D object - for example, drawing a marker over an enemy's head.</p>
+Project a 3D world position through the <strong>current camera</strong> to 2D screen coordinates, in pixels of the scene's video mode. <code>visible</code> is <code>false</code> when the point is behind the camera, and both numbers are 0 then; a point in front of the camera can still be outside the screen. Useful for pinning UI or <a href="#ui">immediate-mode lines</a> onto a moving 3D object - for example, drawing a marker over an enemy's head.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-150-1" name="__codelineno-150-1" href="#__codelineno-150-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">enemy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Entity</span><span class="p">.</span><span class="nf">Find</span><span class="p">(</span><span class="s2">"Enemy"</span><span class="p">)</span>
 <a id="__codelineno-150-2" name="__codelineno-150-2" href="#__codelineno-150-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Entity</span><span class="p">.</span><span class="nf">GetPosition</span><span class="p">(</span><span class="nv">enemy</span><span class="p">)</span>
-<a id="__codelineno-150-3" name="__codelineno-150-3" href="#__codelineno-150-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">sx</span><span class="p">,</span><span class="w"> </span><span class="nv">sy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Convert3DTo2D</span><span class="p">(</span><span class="nv">p</span><span class="p">)</span>
-<a id="__codelineno-150-4" name="__codelineno-150-4" href="#__codelineno-150-4"></a><span class="nv">UI</span><span class="p">.</span><span class="nf">DrawLine</span><span class="p">({</span><span class="nv">sx</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">sy</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nv">sx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">sy</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">255</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">})</span>
+<a id="__codelineno-150-3" name="__codelineno-150-3" href="#__codelineno-150-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">sx</span><span class="p">,</span><span class="w"> </span><span class="nv">sy</span><span class="p">,</span><span class="w"> </span><span class="nv">visible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Convert3DTo2D</span><span class="p">(</span><span class="nv">p</span><span class="p">)</span>
+<a id="__codelineno-150-4" name="__codelineno-150-4" href="#__codelineno-150-4"></a><span class="kr">if</span><span class="w"> </span><span class="nv">visible</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="nv">UI</span><span class="p">.</span><span class="nf">DrawLine</span><span class="p">({</span><span class="nv">sx</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">sy</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nv">sx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nv">sy</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">255</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">})</span><span class="w"> </span><span class="kr">end</span>
 </code></pre></div>
 <hr />
 <h2 id="random">Random<a class="headerlink" href="#random" title="Permanent link">&para;</a></h2>
@@ -5495,14 +5499,13 @@ Creates a fixed-point value from an integer. <code>FixedPoint.new(1)</code> = 1.
 <p>Development tools.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-160-1" name="__codelineno-160-1" href="#__codelineno-160-1"></a><span class="nv">Debug</span><span class="p">.</span><span class="nf">Log</span><span class="p">(</span><span class="nv">message</span><span class="p">)</span>
 </code></pre></div>
-Print to the console. Visible in PCSX-Redux stdout when running on emulator.</p>
+Print any value to the console. Visible in PCSX-Redux stdout when running on emulator.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-161-1" name="__codelineno-161-1" href="#__codelineno-161-1"></a><span class="nv">Debug</span><span class="p">.</span><span class="nf">DrawLine</span><span class="p">(</span><span class="nv">fromVec3</span><span class="p">,</span><span class="w"> </span><span class="nv">toVec3</span><span class="w"> </span><span class="p">[,</span><span class="w"> </span><span class="nv">colorVec3</span><span class="p">])</span>
 <a id="__codelineno-161-2" name="__codelineno-161-2" href="#__codelineno-161-2"></a><span class="nv">Debug</span><span class="p">.</span><span class="nf">DrawBox</span><span class="p">(</span><span class="nv">centerVec3</span><span class="p">,</span><span class="w"> </span><span class="nv">sizeVec3</span><span class="w"> </span><span class="p">[,</span><span class="w"> </span><span class="nv">colorVec3</span><span class="p">])</span>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">The draw calls are accepted but nothing is drawn</p>
-<p>Both functions validate their arguments and return without queueing anything.
-They are safe to leave in a script - they simply have no visible effect yet.
+<p>Both functions return without queueing anything. They are safe to leave in a script - they simply have no visible effect yet.
 See <a href="../../reference/known-issues/">Known Issues</a>.</p>
 </div>
 <hr />
@@ -5544,8 +5547,9 @@ short-lived tables a second for the collector to deal with on a 33MHz CPU.
 </div>
 <h3 id="navigation">Navigation<a class="headerlink" href="#navigation" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-165-1" name="__codelineno-165-1" href="#__codelineno-165-1"></a><span class="nv">Actor</span><span class="p">.</span><span class="nf">GetNavRegion</span><span class="p">(</span><span class="nv">actor</span><span class="p">)</span><span class="w">         </span><span class="c1">-- current nav region index, or nil</span>
-<a id="__codelineno-165-2" name="__codelineno-165-2" href="#__codelineno-165-2"></a><span class="nv">Actor</span><span class="p">.</span><span class="nf">FindPath</span><span class="p">(</span><span class="nv">actor</span><span class="p">,</span><span class="w"> </span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">)</span><span class="w">    </span><span class="c1">-- path to a point</span>
+<a id="__codelineno-165-2" name="__codelineno-165-2" href="#__codelineno-165-2"></a><span class="nv">Actor</span><span class="p">.</span><span class="nf">FindPath</span><span class="p">(</span><span class="nv">actor</span><span class="p">,</span><span class="w"> </span><span class="nv">target</span><span class="p">)</span><span class="w">     </span><span class="c1">-- path to a point or an actor, or nil</span>
 </code></pre></div>
+<p><code>target</code> is one table: a Vec3 or an actor handle. The path is a list of <code>{x, y, z}</code> points: the centre of each region the actor has to enter, then the target. It is <code>nil</code> when no way leads there, when the path crosses more than 32 regions, or when the scene has no navigation regions or more than 256.</p>
 <hr />
 <h2 id="agent">Agent<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h2>
 <p>Agents are objects with an <strong>Agent (NPC)</strong> component (see <a href="../../editor/agents/">Agents</a>): the engine walks them along the nav regions, patrols their waypoints and checks what they see and hear. Every function takes an <strong>actor</strong> handle: <code>self</code> in the agent's own script, or <code>Actor.Find(name)</code>. Positions are <code>{x, y, z}</code> tables in engine units (scene metres divided by the GTE scaling), Y down, like <code>Actor.GetPosition</code>. The engine runs agents only in a scene with nav regions.</p>
@@ -5754,7 +5758,7 @@ Whether the cell under pixel x, z is walkable. False off the map and on empty or
 Whether the straight line between two pixels crosses only walkable cells, for line of sight. The first pixel's own cell is not tested; the last one's is, so a point inside a wall is not visible. The line is sampled every half tile (half the smaller tile side) and gives up after 128 samples: a longer line returns false. True without a tilemap.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-220-1" name="__codelineno-220-1" href="#__codelineno-220-1"></a><span class="nv">Tile</span><span class="p">.</span><span class="nf">MoveActor</span><span class="p">(</span><span class="nv">actor</span><span class="p">,</span><span class="w"> </span><span class="nv">dx</span><span class="p">,</span><span class="w"> </span><span class="nv">dz</span><span class="p">,</span><span class="w"> </span><span class="nv">ignoreWalls</span><span class="p">)</span><span class="w">  </span><span class="c1">-- -&gt; x, z</span>
 </code></pre></div>
-Moves an actor (an <code>Actor.Find</code> or <code>Actor.GetPlayer</code> handle) by <code>dx</code>, <code>dz</code> pixels on its world X and Z, and returns where it ends up, in whole units. X is tried first, then Z, each on its own: a wall stops the move on that axis, so the actor slides along it. The actor's height is left alone. Pass <code>true</code> as <code>ignoreWalls</code> to move without looking at the map; without a tilemap the whole move is always made. Given something that is not an actor it returns a single null userdata, which is not <code>nil</code>.</p>
+Moves an actor (an <code>Actor.Find</code> or <code>Actor.GetPlayer</code> handle) by <code>dx</code>, <code>dz</code> pixels on its world X and Z, and returns where it ends up, in whole units. X is tried first, then Z, each on its own: a wall stops the move on that axis, so the actor slides along it. The actor's height is left alone. Pass <code>true</code> as <code>ignoreWalls</code> to move without looking at the map; without a tilemap the whole move is always made. Given something that is not an actor it returns <code>nil</code>.</p>
 <h3 id="objects">Objects<a class="headerlink" href="#objects" title="Permanent link">&para;</a></h3>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-221-1" name="__codelineno-221-1" href="#__codelineno-221-1"></a><span class="nv">Tile</span><span class="p">.</span><span class="nf">ObjectCount</span><span class="p">()</span><span class="w">  </span><span class="c1">-- -&gt; number</span>
 </code></pre></div>
@@ -5762,10 +5766,7 @@ How many objects the map has, at most 128: one for each cell painted with a brus
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-222-1" name="__codelineno-222-1" href="#__codelineno-222-1"></a><span class="nv">Tile</span><span class="p">.</span><span class="nf">ObjectAt</span><span class="p">(</span><span class="nv">i</span><span class="p">)</span><span class="w">  </span><span class="c1">-- -&gt; kind, id, x, z</span>
 </code></pre></div>
 Object <code>i</code>, counted <strong>from 1</strong>: its kind, its id and the centre of its tile in pixels. Kinds and ids are the numbers set on the brush in the editor; the engine gives them no meaning.</p>
-<div class="admonition warning">
-<p class="admonition-title">Do not ask past the count</p>
-<p>For an index outside 1 to <code>Tile.ObjectCount()</code>, <code>ObjectAt</code> returns a single value that is <strong>not</strong> <code>nil</code> (a null userdata), so <code>if Tile.ObjectAt(i) then</code> does not find the end. Loop with <code>for i = 1, Tile.ObjectCount() do</code>.</p>
-</div>
+<p>It is <code>nil</code> for an index outside 1 to <code>Tile.ObjectCount()</code>.</p>
 
 
 
