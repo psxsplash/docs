@@ -1091,6 +1091,37 @@ Cutscene.IsPlaying()           -- Check if any cutscene is playing -> boolean
 
 ---
 
+## Music
+
+[Songs](../editor/audio.md#songs) on the sound chip. A song's `name` is its file name without the extension: 1 to 8 letters, digits or `_`, with lower case read as upper case.
+
+```lua
+Music.Play(name)            -- -> true, or false for a name no song can have
+```
+Play the song from its start, once this frame is over. It repeats until `Music.Stop` or another song, and plays on through `Scene.Load`. If it is already playing, nothing changes. A song that is not on the disc, or does not fit in sound RAM beside the scene's clips, leaves silence and a line in the log. A CD audio track stops for a song.
+
+```lua
+Music.Stop()
+Music.SetVolume(volume)     -- 0 to 128 (the start value), kept from song to song
+Music.IsPlaying()           -- -> true while a song plays
+Music.IsPlaying(name)       -- -> true while that song plays
+```
+
+```lua
+local order, row = Music.Position()
+```
+Where the song is: the position in its order list, from 0, and the row of the pattern there. Nothing when no song plays. Use it to time things to the music:
+
+```lua
+function onUpdate()
+    local order, row = Music.Position()
+    if row and row % 8 == 0 and row ~= last then flash() end
+    last = row
+end
+```
+
+---
+
 ## Movie
 
 Play movies off the disc: full-screen, or into a texture while the game runs. A movie's `name` is its file name without the extension: 1 to 8 letters, digits or `_`, with lower case read as upper case. Any other name makes `Movie.Play` and `Movie.PlayOn` return `false`.

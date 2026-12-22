@@ -28,9 +28,29 @@ Audio.Stop(channel)
 
 See the [`Audio` API](../lua/api-reference.md#audio).
 
+## Songs
+
+A song is a **FastTracker 2 module** (`.xm`), or a ProTracker one (`.mod`), written in any tracker. It plays on the sound chip from its own small samples, so it takes far less than a recording: a few KB of patterns in main RAM, and its samples in sound RAM.
+
+Add it under **Project settings > Disc > Songs (XM)**. The row shows the voices and the sound RAM it takes, or why it cannot be converted. The file name is what scripts call it by: 1 to 8 letters, digits or `_`.
+
+```lua
+function onSceneCreationEnd()
+    Music.Play("NIGHT")     -- night.xm
+end
+```
+
+The song plays on through `Scene.Load`, and asking for the one that already plays changes nothing, so every scene can ask for its own.
+
+- A song takes one voice per channel, from voice 0. `Audio.Play` uses the others: an 8-channel song leaves 16.
+- Its samples sit below the sound RAM kept for reverb, and share the rest with the scene's clips. A song that would land on the scene's clips does not play, and a clip that would land on the song is not loaded; the log says so for both.
+- Changing song reads the disc for a moment. Do it as a scene starts.
+
+See the [`Music` API](../lua/api-reference.md#music).
+
 ## CD-DA
 
-`Audio.PlayCDDA` plays audio tracks burned on a disc. The editor's disc images hold one data track, and Play and Run on hardware load files over PCdrv, so these calls have nothing to play. A scene with [world streaming](world-streaming.md) on ignores them as well. Use audio clips for music.
+`Audio.PlayCDDA` plays audio tracks burned on a disc. The editor's disc images hold one data track, and Play and Run on hardware load files over PCdrv, so these calls have nothing to play. A scene with [world streaming](world-streaming.md) on ignores them as well. Use a [song](#songs) for music.
 
 ## Keeping it small
 
