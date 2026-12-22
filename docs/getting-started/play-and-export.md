@@ -30,6 +30,24 @@ A connected gamepad always drives controller 1, focused or not.
 
 **Output.** While the game runs, the status bar shows its state. Click it to see what the game printed, including `Debug.Log` lines, with a **Stop** button. Press **Play** again (it reads **Stop** now) or ++f5++ to end the game.
 
+## The Console panel
+
+**View > Panels > Console** keeps the output on screen in a tab beside the Project panel, or in a window of its own. The list at its right holds one console per source:
+
+| Console | Shows |
+|---------|-------|
+| **Play** | What the game prints |
+| **Hardware** | What a [run on hardware](#run-on-hardware) prints |
+| **Build** | The warnings and errors of each build |
+| **Terminal 1**, **2**, ... | A command shell you opened |
+
+A green dot means it is running, and a coloured dot means it printed something since you last looked. What starts comes to the front, and so does a build that failed. The trash can removes a console you are done with; Hardware and Build come back when something new prints there.
+
+**+ Terminal** opens a command shell (`sh`, or `cmd.exe` on Windows) in the project's folder. Type a command and press ++enter++; ++up++ brings back earlier ones. The shell keeps running between commands, so `cd` and variables stay. Its trash can stops the shell and everything it started, and so does closing the editor.
+
+!!! note "Not a full terminal"
+    Commands run line by line. Programs that draw their own screen (`vim`, `top`) or ask for a password do not work in it.
+
 ## Setting up the tools
 
 The archive ships everything Play needs, and the editor finds it on its own. If something is missing, the editor opens **Set up Play** instead of playing:
