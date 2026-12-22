@@ -200,8 +200,8 @@ end
 
 On scene load, callbacks fire in this order:
 
-1. `onSceneCreationStart()` (scene script)
-2. Scene Lua file executes (top-level code runs)
+1. Scene Lua file executes (top-level code runs)
+2. `onSceneCreationStart()` (scene script)
 3. `onCreate(self)` for all objects (after ALL objects are registered, so `Entity.Find` works)
 4. `onSceneCreationEnd()` (scene script)
 
