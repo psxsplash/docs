@@ -14,7 +14,7 @@ You will use an **Interactable**, `onInteract`, `onButtonPress`, `UI.SetText`, `
 
 1. Open the **UI** tab. In the canvas picker choose **New canvas** and name it `dialogue`. Turn its **Visible** off.
 2. **+** a **Box** and place it along the bottom of the screen, in a dark colour.
-3. **+** a **Text**, name it `line` and place it on the box. It has to be below the box in the element list: lower rows draw in front.
+3. **+** a **Text**, name it `line` and place it on the box. With a font of your own, keep it below the box in the element list: lower rows draw in front.
 
 ## 2. The prompt
 
