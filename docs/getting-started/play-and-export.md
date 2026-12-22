@@ -28,6 +28,8 @@ A connected gamepad always drives controller 1, focused or not.
 
 **Live edits.** The scene stays editable while the game runs. A moment after you stop editing, the editor exports again and the game reloads the scene in place, so you can move a light or retune a player value without restarting.
 
+**In the game.** While the game runs, the Inspector shows a section named **In the game** for the selected object: where it is now, which way it is turned and whether it is active. Change its position or switch it there to move it in the game only; its collision box stays where the scene has it. **Copy position to the scene** puts the object there in the scene too. With the Player Start selected it shows where the player stands, and **Start the player here** moves the start.
+
 **Output.** While the game runs, the status bar shows its state. Click it to see what the game printed, including `Debug.Log` lines, with a **Stop** button. Press **Play** again (it reads **Stop** now) or ++f5++ to end the game.
 
 ## The Console panel
