@@ -30,6 +30,7 @@ The Scene view shows each shadow under the object.
 - It lies on the floor under the object only: it does not climb walls or drop off steps.
 - A floor with a shiny or semi-transparent material does not show it on the console. Use a blob there.
 - Where two silhouettes cross, the ground darkens once.
+- The transparent parts of a texture are not seen: a flat card with a picture of a tree casts the shape of the card. Use a blob for those.
 
 ## On the console
 
@@ -41,7 +42,7 @@ The Scene view shows each shadow under the object.
 - A blob is an eight-sided fan. Very large blobs show their corners.
 - At most **32** shadows per scene. Export lists the extra ones in a warning and skips them.
 
-A blob costs a little frame time. A silhouette draws every triangle of the object a second time, flat and without its texture, so keep it for the player and a few characters or props with few triangles. With no shadows in a scene the frame time is the same as without the feature.
+A blob takes under 1 ms of a frame, which has 33 ms at 30 frames per second. A silhouette draws the object's triangles a second time, flat and without its texture: on a console, three of them, two crates of 12 triangles and a figure of 24, took 5 ms together. Keep it for the player and a few characters or props with few triangles. A mesh without holes or open edges is cheaper, as its triangles facing away from the light are left out. With no shadows in a scene the frame time is the same as without the feature.
 
 ## Warnings
 
