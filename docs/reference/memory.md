@@ -71,7 +71,7 @@ Each row shows milliseconds and its share of PF. The pie shows the same shares.
 
 To lower each one:
 
-- **RN** is usually the biggest. Draw fewer triangles at once: split indoor scenes into [rooms and portals](../editor/navigation-rooms.md#rooms-and-portals), use fog to shorten the view, and simplify meshes the camera sees from far away. The status bar's triangle meter counts what a frame can see.
+- **RN** is usually the biggest. Draw fewer triangles at once: split indoor scenes into [rooms and portals](../editor/navigation-rooms.md#rooms-and-portals), use fog to shorten the view, and give objects you see from far away [levels of detail](../editor/levels-of-detail.md). The status bar's triangle meter counts what a frame can see.
 - **LU**: move work out of `onUpdate` into events, and remove `onUpdate` from objects that do not need it.
 - **CL**: fewer colliders and trigger boxes, or simpler boxes. Hit boxes cost by the pairs whose groups match.
 - **AN**: fewer skinned meshes playing at once, and fewer bones.

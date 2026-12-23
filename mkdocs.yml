@@ -85,6 +85,7 @@ nav:
     - Materials & Bit Depth: editor/materials.md
     - Lighting: editor/lighting.md
     - Shadows: editor/shadows.md
+    - Levels of Detail: editor/levels-of-detail.md
     - The Lua Editor: editor/lua-editor.md
     - The Block Editor: editor/block-editor.md
     - UI Canvases: editor/ui-canvas.md
