@@ -34,14 +34,14 @@ Everything else stays loaded. Large meshes are cut at region edges.
 
 ## Getting the most out of it
 
-Streaming saves the RAM of triangles that are far away. It does not save what every object costs while the scene runs, about half a kilobyte each, whether its triangles are loaded or not. Copies of one model share nothing either: each is written with its own triangles, on the disc and in RAM.
+Streaming saves the RAM of triangles that are far away. It does not save what every object costs while the scene runs, about 0.4 KB each, whether its triangles are loaded or not. Copies of one model share nothing either: each is written with its own triangles, on the disc and in RAM.
 
 - **Merge scenery by area.** Join the trees, rocks and fences of one area into one mesh in your modelling tool, and import it with **Merge meshes** on. The export cuts it at region edges, so an area may be larger than a region. Do not make the whole world one mesh: it gets larger regions, and those need larger buffers.
 - **Keep scripts, animation and colliders that move off scenery.** One script on a merged mesh keeps all of it loaded.
 - **Shorten the draw distance.** Every region within it is in RAM, so twice the distance is up to four times the triangles. Fog hides the edge.
 - **Spread detail evenly.** Every slot is as big as the biggest region, so one crowded square costs its size in all of them.
 
-The same test level, 340 x 340 m with 1,156 trees of 24 triangles each, with every tree an object and with the trees merged into 36 meshes, one per area:
+A test level, 340 x 340 m with 1,156 trees of 24 triangles each, with every tree an object and with the trees merged into 36 meshes, one per area:
 
 | Trees | Draw distance | Main RAM needed | On the console |
 |-------|---------------|-----------------|----------------|
