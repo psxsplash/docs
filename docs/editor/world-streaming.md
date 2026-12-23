@@ -45,10 +45,10 @@ A test level, 340 x 340 m with 1,156 trees of 24 triangles each, with every tree
 
 | Trees | Draw distance | Main RAM needed | On the console |
 |-------|---------------|-----------------|----------------|
-| 1,156 objects | 29 m | 1,657 KB | Out of RAM when it loads |
+| 1,156 objects | 29 m | 1,657 KB | Does not start |
 | 36 meshes | 29 m | 1,183 KB | Runs |
-| 36 meshes | 40 m | 1,400 KB | Out of RAM |
-| 36 meshes | 49 m | 1,769 KB | Out of RAM |
+| 36 meshes | 40 m | 1,400 KB | Does not start |
+| 36 meshes | 49 m | 1,769 KB | Does not start |
 
 Main RAM has room for 1,267 KB here. The triangles on the disc are the same in all four; without streaming they alone take 1,450 KB. The status bar's RAM meter shows these numbers for your own scene, part by part, before you press Play.
 
