@@ -1,3 +1,7 @@
+---
+description: "The psxsplash Lua API reference for PS1 games: functions for objects, input, camera, player, UI and multiplayer networking."
+---
+
 # Lua API Reference
 
 Every function the engine gives your Lua scripts, as of the current psxsplash source. Numbers that carry fractions are [fixed-point](fixed-point.md).

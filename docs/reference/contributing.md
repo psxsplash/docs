@@ -1,3 +1,7 @@
+---
+description: "How to contribute to psxsplash, the open source PS1 game maker: repositories, ways to help, building the editor and working on the docs."
+---
+
 # Contributing
 
 psxsplash is open source and pull requests are welcome.

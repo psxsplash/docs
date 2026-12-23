@@ -1,3 +1,7 @@
+---
+description: "Which Lua event callbacks psxsplash calls in a PS1 game, for objects, scenes, triggers, agents and multiplayer, and in what order."
+---
+
 # Event Callbacks
 
 All game logic is **event-driven**. You define callback functions in your Lua scripts, and the engine calls them when events happen.

@@ -1,3 +1,7 @@
+---
+description: "How to make collectible pickups in a psxsplash PS1 game, with a score on the HUD and a sound when the player walks into one."
+---
+
 # Tutorial: Collectible Pickups
 
 Objects the player walks into to collect, with a score on the HUD and a sound.

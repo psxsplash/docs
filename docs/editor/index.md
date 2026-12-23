@@ -1,3 +1,7 @@
+---
+description: "A tour of the psxsplash PS1 editor window: title bar, Scene panel, viewport, Inspector, Project panel and status bar."
+---
+
 # The Editor
 
 ![The editor with the courtyard example](../assets/images/tour.png)

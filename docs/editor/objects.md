@@ -1,3 +1,7 @@
+---
+description: "How psxsplash builds a PS1 scene from objects and components such as meshes, colliders, scripts, lights and triggers, and how to copy them."
+---
+
 # Objects & Components
 
 Everything in a scene is an object: a name, a transform, a **Start active** switch, and any number of components. An object with no components is an empty, useful for grouping.

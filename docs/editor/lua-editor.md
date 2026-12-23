@@ -1,3 +1,7 @@
+---
+description: "Write and debug PS1 game scripts in the psxsplash Lua editor, with breakpoints and a debugger, or work in VS Code or another editor."
+---
+
 # The Lua Editor
 
 ![The Lua editor with the autocomplete list open](../assets/images/lua.png)

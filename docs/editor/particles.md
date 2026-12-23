@@ -1,3 +1,7 @@
+---
+description: "PS1 particle effects in psxsplash: set up an emitter for sparks, smoke or dust, watch its cost and limits, and control it from scripts."
+---
+
 # Particle Emitters
 
 A **particle emitter** is a component that throws out small camera-facing pictures, cut from one of the scene's [sprite sheets](sprites.md): sparks, smoke, dust, a fountain. It is the engine's way to draw many short-lived 2D effects among the 3D geometry. Lua and Blocks start and stop an emitter by the name of its object.
