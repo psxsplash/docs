@@ -1227,6 +1227,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#platforms-to-jump-onto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platforms to jump onto
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2173,6 +2184,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#platforms-to-jump-onto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platforms to jump onto
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2235,6 +2257,14 @@
 <h3 id="the-navigation-component">The Navigation component<a class="headerlink" href="#the-navigation-component" title="Permanent link">&para;</a></h3>
 <p>A <strong>Navigation</strong> component bakes walkable ground without a player, or overrides the player's bake: <strong>Agent height</strong>, <strong>Agent radius</strong>, <strong>Step height</strong>, <strong>Max slope</strong>. If the scene has one, its values win.</p>
 <p>Finer bake settings (cell size, region merging) are in the scene file and keep their defaults; see the scene format notes in the editor's repository.</p>
+<h3 id="platforms-to-jump-onto">Platforms to jump onto<a class="headerlink" href="#platforms-to-jump-onto" title="Permanent link">&para;</a></h3>
+<p>The edges of the walkable ground stop the player in the air as well as on foot, so by default it cannot jump onto a raised block. Give the block a <strong>Static</strong> collider and turn on its <strong>Platform</strong> switch:</p>
+<ul>
+<li>A jump that rises above the block's top lands on it. A lower one slides down the side and lands beside it.</li>
+<li>The player can walk off the block at every edge, and falls to the ground below. Put ground there, or a trigger that catches the fall.</li>
+<li>The top needs room to stand: wider than twice the player's <strong>Radius</strong> in both directions, or the bake leaves no region on it.</li>
+</ul>
+<p>How high the player jumps is its <strong>Jump height</strong>. Blocks no taller than <strong>Step height</strong> need no switch: the player walks up onto them.</p>
 <h2 id="colliders-and-triggers">Colliders and triggers<a class="headerlink" href="#colliders-and-triggers" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2255,6 +2285,10 @@
 <tr>
 <td><strong>Trigger box</strong></td>
 <td>A volume that calls <code>onTriggerEnter(index)</code> and <code>onTriggerExit(index)</code> on its own script.</td>
+</tr>
+<tr>
+<td><strong>Hit box</strong></td>
+<td>Calls <code>onCollision(self, other)</code> when the object touches another one with a Hit box, by groups.</td>
 </tr>
 <tr>
 <td><strong>Interactable</strong></td>

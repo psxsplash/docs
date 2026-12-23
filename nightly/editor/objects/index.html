@@ -913,6 +913,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#hit-box" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hit box
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#interactable" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2383,6 +2394,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#hit-box" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hit box
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#interactable" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2669,6 +2691,36 @@
 </tbody>
 </table>
 <p>The object's scale applies to all three. A <strong>Reverb</strong> zone follows the shape too.</p>
+<h3 id="hit-box">Hit box<a class="headerlink" href="#hit-box" title="Permanent link">&para;</a></h3>
+<p>Tells objects when they touch each other: shots and enemies, a sword and a crate. The object's script gets <code>onCollision(self, other)</code>. It stops nobody; a <strong>Collider</strong> does that.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shape</strong></td>
+<td><strong>Box</strong>, <strong>Sphere</strong> or <strong>Cylinder</strong>, as for a Trigger box. A Box stays as it was placed when a script turns the object.</td>
+</tr>
+<tr>
+<td><strong>Size</strong> (or <strong>Radius</strong> and <strong>Height</strong>), <strong>Centre</strong></td>
+<td>The shape, before the object's scale, and where its middle is from the object's position. <strong>Fit to mesh</strong> sets them from the model, as adding the component does.</td>
+</tr>
+<tr>
+<td><strong>In groups</strong></td>
+<td>What this object is: any of <strong>A</strong> to <strong>G</strong>.</td>
+</tr>
+<tr>
+<td><strong>Hits</strong></td>
+<td>The groups whose objects this one reacts to. <strong>Player</strong> calls <code>onCollideWithPlayer</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Only the object that hits is told. For a shot that an enemy should feel: the enemy is in <strong>A</strong> and hits <strong>B</strong>, the shot is in <strong>B</strong>, and it hits <strong>A</strong> if it should notice too. Two objects that hit nothing of each other cost next to nothing, so give things that never matter to each other different groups.</p>
+<p>A scene holds up to 128 Hit boxes, on objects that are switched off too. Measured on a console, 30 of them take up to 0.6 ms of each frame and 128 up to 2.7 ms. See <a href="../../lua/patterns/#pattern-shots">Shots</a> for an example and <a href="../../lua/api-reference/#collision"><code>Collision</code></a> to change groups from a script.</p>
 <h3 id="interactable">Interactable<a class="headerlink" href="#interactable" title="Permanent link">&para;</a></h3>
 <p>Calls the object's script (<code>onInteract</code>) when the player presses a button nearby, and <code>onInteractEnter</code> and <code>onInteractExit</code> as they come within <strong>Radius</strong> and leave it.</p>
 <table>

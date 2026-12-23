@@ -2469,6 +2469,10 @@
 <td>16 per scene, 4 per mesh</td>
 </tr>
 <tr>
+<td>Hit boxes</td>
+<td>128 per scene</td>
+</tr>
+<tr>
 <td><code>Persist</code> entries</td>
 <td>16 numbers</td>
 </tr>
@@ -2498,7 +2502,7 @@
 </tr>
 <tr>
 <td><strong>CL</strong></td>
-<td>Collision: the player's box against the scene's colliders, <code>onCollideWithPlayer</code> events, trigger boxes and reverb zones.</td>
+<td>Collision: the player's box against the scene's colliders, <code>onCollideWithPlayer</code> events, trigger boxes, reverb zones and hit boxes.</td>
 </tr>
 <tr>
 <td><strong>LU</strong></td>
@@ -2523,7 +2527,7 @@
 <ul>
 <li><strong>RN</strong> is usually the biggest. Draw fewer triangles at once: split indoor scenes into <a href="../../editor/navigation-rooms/#rooms-and-portals">rooms and portals</a>, use fog to shorten the view, and simplify meshes the camera sees from far away. The status bar's triangle meter counts what a frame can see.</li>
 <li><strong>LU</strong>: move work out of <code>onUpdate</code> into events, and remove <code>onUpdate</code> from objects that do not need it.</li>
-<li><strong>CL</strong>: fewer colliders and trigger boxes, or simpler boxes.</li>
+<li><strong>CL</strong>: fewer colliders and trigger boxes, or simpler boxes. Hit boxes cost by the pairs whose groups match.</li>
 <li><strong>AN</strong>: fewer skinned meshes playing at once, and fewer bones.</li>
 <li><strong>CT</strong>: button callbacks run every time a button changes, so keep them short.</li>
 <li><strong>NV</strong>: fewer, larger nav regions.</li>
