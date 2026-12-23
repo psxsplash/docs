@@ -32,6 +32,26 @@ Everything else stays loaded. Large meshes are cut at region edges.
 !!! warning "Objects reached by index"
     The exporter finds script references by name. A script that reaches an object only by index (`Entity.FindByIndex`) cannot be detected, and the object may be unloaded when the script needs it. Look such objects up by name, or give them a script.
 
+## Getting the most out of it
+
+Streaming saves the RAM of triangles that are far away. It does not save what every object costs while the scene runs, about half a kilobyte each, whether its triangles are loaded or not. Copies of one model share nothing either: each is written with its own triangles, on the disc and in RAM.
+
+- **Merge scenery by area.** Join the trees, rocks and fences of one area into one mesh in your modelling tool, and import it with **Merge meshes** on. The export cuts it at region edges, so an area may be larger than a region. Do not make the whole world one mesh: it gets larger regions, and those need larger buffers.
+- **Keep scripts, animation and colliders that move off scenery.** One script on a merged mesh keeps all of it loaded.
+- **Shorten the draw distance.** Every region within it is in RAM, so twice the distance is up to four times the triangles. Fog hides the edge.
+- **Spread detail evenly.** Every slot is as big as the biggest region, so one crowded square costs its size in all of them.
+
+The same test level, 340 x 340 m with 1,156 trees of 24 triangles each, with every tree an object and with the trees merged into 36 meshes, one per area:
+
+| Trees | Draw distance | Main RAM needed | On the console |
+|-------|---------------|-----------------|----------------|
+| 1,156 objects | 29 m | 1,657 KB | Out of RAM when it loads |
+| 36 meshes | 29 m | 1,183 KB | Runs |
+| 36 meshes | 40 m | 1,400 KB | Out of RAM |
+| 36 meshes | 49 m | 1,769 KB | Out of RAM |
+
+Main RAM has room for 1,267 KB here. The triangles on the disc are the same in all four; without streaming they alone take 1,450 KB. The status bar's RAM meter shows these numbers for your own scene, part by part, before you press Play.
+
 ## Warnings
 
 | Warning | What to do |
