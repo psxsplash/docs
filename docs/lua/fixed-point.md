@@ -65,6 +65,30 @@ local big = 1000        -- This is fine
 
 You only need `FixedPoint.new()` when you need a value with a fractional part.
 
+## Mixing the Two
+
+A whole number can stand on either side of a FixedPoint, in arithmetic and in comparisons:
+
+```lua
+local half = FixedPoint.new(1) / 2
+
+local a = 1 - half        -- 0.5
+local b = 3 * half        -- 1.5
+if 0 < half then end      -- true
+```
+
+!!! warning "`==` never matches a whole number"
+    `half == 0` is false for every FixedPoint, also for one that is zero: Lua doesn't compare a table with a number. Write `half:raw() == 0`, or compare with `FixedPoint.new(0)`.
+
+Two functions turn a FixedPoint back into a plain number:
+
+| Call | Result | For 1.75 |
+|------|--------|----------|
+| `x:toNumber()` | The nearest whole number | `2` |
+| `x:raw()` | The value in 1/4096ths | `7168` |
+
+`FixedPoint.newFromRaw(n)` goes the other way, from 1/4096ths to a FixedPoint.
+
 ## Rotation Values
 
 Rotations use **pi-units**: 1024 internal units = pi radians = 180 degrees.
