@@ -1384,6 +1384,43 @@ end
 
 ---
 
+## Collision
+
+The groups of [Hit boxes](../editor/objects.md#hit-box), for objects that touch each other. Events: [`onCollision`, `onCollisionEnd`](events.md#touching-other-objects).
+
+```lua
+Collision.InGroup(object, groups)      -- Is it in one of these groups?
+Collision.IsTouching(object, other)    -- Do the two touch now?
+Collision.GetGroups(object)            -- The groups it is in
+Collision.SetGroups(object, groups)
+Collision.GetHits(object)              -- The groups it hits
+Collision.SetHits(object, groups)
+```
+
+`CollisionGroup.A` to `CollisionGroup.G` are the groups; add them up to name several. `CollisionGroup.Player` is for `SetHits` only.
+
+```lua
+function onCollision(self, other)
+    if Collision.InGroup(other, CollisionGroup.B) then      -- a player's shot
+        takeDamage(self)
+    end
+end
+```
+
+`IsTouching` only knows pairs where one hits a group of the other. An object without a Hit box is in no group and touches nothing.
+
+`SetHits` decides what the object itself is told, `SetGroups` what others are told about it. Both forget what the object touches now, without an `onCollisionEnd`; from the next frame, what still matches is a new touch and calls `onCollision` again. An enemy that cannot be hurt for a while:
+
+```lua
+Collision.SetHits(enemy, 0)
+-- later: a shot still inside it hits it now
+Collision.SetHits(enemy, CollisionGroup.B)
+```
+
+Shots that react to the enemy still do. With `Collision.SetGroups(enemy, 0)` as well, they fly through it.
+
+---
+
 ## Timer
 
 Frame counting.
