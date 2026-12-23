@@ -1096,7 +1096,12 @@ Cutscene.Play(name, {
 })
 Cutscene.Stop()                -- Stop current cutscene
 Cutscene.IsPlaying()           -- Check if any cutscene is playing -> boolean
+Cutscene.Pause()               -- Hold the cutscene where it is
+Cutscene.Resume()              -- Let it go on
+Cutscene.IsPaused()            -- True while it is held -> boolean
 ```
+
+A paused cutscene keeps its place, its `onComplete` and its loop, and `Cutscene.IsPlaying` stays `true`. The camera stays where the cutscene had it. Controller vibration and camera shake stop until it goes on; a sound it has started plays to its end.
 
 ---
 
@@ -1186,7 +1191,13 @@ Animation.Play(name, {
 Animation.Stop(name)           -- Stop all instances of named animation
 Animation.Stop()               -- Stop ALL animations
 Animation.IsPlaying(name)     -- True if any instance is active -> boolean
+Animation.Pause(name)          -- Hold every instance of the named animation
+Animation.Pause()              -- Hold ALL animations
+Animation.Resume(name)         -- Let them go on; without a name, all
+Animation.IsPaused(name)       -- True if an instance is held -> boolean
 ```
+
+A paused animation keeps its place, its `onComplete` and its loop, and `Animation.IsPlaying` stays `true`. `Animation.Play` of a paused animation starts a second instance; use `Animation.Resume` to go on with the first.
 
 ---
 
@@ -1237,7 +1248,18 @@ Stop the skinned animation on the given object. The mesh freezes at its current 
 SkinnedAnim.IsPlaying(objectName) -- -> boolean
 ```
 
-Returns `true` if the named skinned object is currently playing an animation.
+Returns `true` if the named skinned object is currently playing an animation, paused or not.
+
+### SkinnedAnim.Pause
+
+```lua
+SkinnedAnim.Pause(objectName)  -- Hold one object's clip
+SkinnedAnim.Pause()            -- Hold every clip
+SkinnedAnim.Resume(objectName) -- Let it go on; without a name, all
+SkinnedAnim.IsPaused(objectName) -- -> boolean
+```
+
+Holds the pose, a crossfade included. Unlike `SkinnedAnim.Stop` it keeps the `onComplete` callback. A new clip, from `SkinnedAnim.Play`, a cutscene or an agent's state, is not paused.
 
 ### SkinnedAnim.GetClip
 
