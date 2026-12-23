@@ -2544,7 +2544,7 @@
 <ol>
 <li><strong>Use rooms and portals</strong> for indoor scenes, so only visible rooms are drawn. See <a href="../../editor/navigation-rooms/#rooms-and-portals">Rooms and portals</a>.</li>
 <li><strong>Use fog</strong> to shorten how far the console draws.</li>
-<li><strong>Watch the primitive buffer.</strong> If a frame needs more than it holds, the game stops with "Out of memory". The settings show the busiest frame under Play.</li>
+<li><strong>Watch the primitive buffer.</strong> A frame that needs more than it holds leaves triangles out, and stops with "Out of memory" if sprites or text do not fit. The settings show the busiest frame under Play. When that stays far below the buffer's size, type a smaller one: it saves twice the difference in RAM.</li>
 <li><strong>Check FPS</strong> with <strong>Build &gt; Performance Overlay</strong>.</li>
 </ol>
 <h3 id="skinned-meshes-ram">Skinned meshes (RAM)<a class="headerlink" href="#skinned-meshes-ram" title="Permanent link">&para;</a></h3>

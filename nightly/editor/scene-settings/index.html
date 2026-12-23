@@ -2432,10 +2432,11 @@
 </tr>
 <tr>
 <td><strong>Primitive buffer</strong></td>
-<td>Bytes of GPU commands one frame can build: every triangle drawn, plus sprites and text. If a frame needs more, the game stops with "Out of memory". It costs twice its size in RAM, once per frame being drawn.</td>
+<td>Bytes of GPU commands one frame can build: every triangle drawn, plus sprites and text. When it runs out, the triangles that do not fit are not drawn; sprites, text and effects that do not fit stop the game with "Out of memory". It costs twice its size in RAM, once per frame being drawn.</td>
 </tr>
 </tbody>
 </table>
+<p>Auto gives the primitive buffer room for every triangle of a small scene. Past 64 KB of them, about 950 textured triangles, it adds half, as a view seldom shows a whole level and what faces away from the camera is never drawn. If Play reports triangles left out because the buffer was full, type a larger number.</p>
 <p>While the game runs under Play, the settings add the peaks it actually reached: the farthest depth drawn and the busiest frame's bytes. The section warns when the scene may cut off or run out.</p>
 <h2 id="bvh">BVH<a class="headerlink" href="#bvh" title="Permanent link">&para;</a></h2>
 <p>The bounding volume hierarchy psxsplash culls with: it draws only the triangles in boxes the camera can see. The section reports the node, leaf and triangle-reference counts. <strong>Show in viewport</strong> draws the boxes over the scene, one colour per level, and <strong>Depth</strong> sets the deepest level drawn (0 is the root box around the whole scene).</p>
