@@ -1518,6 +1518,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mixing-the-two" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixing the Two
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rotation-values" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2222,6 +2233,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mixing-the-two" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixing the Two
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rotation-values" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2346,6 +2368,41 @@
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">big</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="w">        </span><span class="c1">-- This is fine</span>
 </code></pre></div>
 <p>You only need <code>FixedPoint.new()</code> when you need a value with a fractional part.</p>
+<h2 id="mixing-the-two">Mixing the Two<a class="headerlink" href="#mixing-the-two" title="Permanent link">&para;</a></h2>
+<p>A whole number can stand on either side of a FixedPoint, in arithmetic and in comparisons:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">half</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FixedPoint</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">half</span><span class="w">        </span><span class="c1">-- 0.5</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nv">half</span><span class="w">        </span><span class="c1">-- 1.5</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="kr">if</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nv">half</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">end</span><span class="w">      </span><span class="c1">-- true</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title"><code>==</code> never matches a whole number</p>
+<p><code>half == 0</code> is false for every FixedPoint, also for one that is zero: Lua doesn't compare a table with a number. Write <code>half:raw() == 0</code>, or compare with <code>FixedPoint.new(0)</code>.</p>
+</div>
+<p>Two functions turn a FixedPoint back into a plain number:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Result</th>
+<th>For 1.75</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x:toNumber()</code></td>
+<td>The nearest whole number</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>x:raw()</code></td>
+<td>The value in 1/4096ths</td>
+<td><code>7168</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>FixedPoint.newFromRaw(n)</code> goes the other way, from 1/4096ths to a FixedPoint.</p>
 <h2 id="rotation-values">Rotation Values<a class="headerlink" href="#rotation-values" title="Permanent link">&para;</a></h2>
 <p>Rotations use <strong>pi-units</strong>: 1024 internal units = pi radians = 180 degrees.</p>
 <table>
@@ -2389,42 +2446,42 @@
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FixedPoint</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1">-- Rotate 90 degrees</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nv">Entity</span><span class="p">.</span><span class="nf">SetRotationY</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1">-- Add 180 degrees to current rotation (1 is a whole number, fine as-is)</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="kd">local</span><span class="w"> </span><span class="nv">rot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Entity</span><span class="p">.</span><span class="nf">GetRotationY</span><span class="p">(</span><span class="nv">self</span><span class="p">)</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nv">Entity</span><span class="p">.</span><span class="nf">SetRotationY</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">rot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1">-- Small rotation</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="nv">Entity</span><span class="p">.</span><span class="nf">SetRotationY</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">rot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">64</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FixedPoint</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1">-- Rotate 90 degrees</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nv">Entity</span><span class="p">.</span><span class="nf">SetRotationY</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1">-- Add 180 degrees to current rotation (1 is a whole number, fine as-is)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="kd">local</span><span class="w"> </span><span class="nv">rot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Entity</span><span class="p">.</span><span class="nf">GetRotationY</span><span class="p">(</span><span class="nv">self</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nv">Entity</span><span class="p">.</span><span class="nf">SetRotationY</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">rot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1">-- Small rotation</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nv">Entity</span><span class="p">.</span><span class="nf">SetRotationY</span><span class="p">(</span><span class="nv">self</span><span class="p">,</span><span class="w"> </span><span class="nv">rot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">64</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="math-functions">Math Functions<a class="headerlink" href="#math-functions" title="Permanent link">&para;</a></h2>
 <p>Math functions work with whole numbers and with FixedPoints. Remember to use <code>FixedPoint.new()</code> for fractional arguments:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FixedPoint</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1">-- PSXMath utilities</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">clamped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Clamp</span><span class="p">(</span><span class="nv">value</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="kd">local</span><span class="w"> </span><span class="nv">lerped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Lerp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">   </span><span class="c1">-- Interpolate halfway: a FixedPoint of 5</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="kd">local</span><span class="w"> </span><span class="nv">sign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Sign</span><span class="p">(</span><span class="o">-</span><span class="mi">42</span><span class="p">)</span><span class="w">                  </span><span class="c1">-- Result: -1</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="kd">local</span><span class="w"> </span><span class="nv">abs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Abs</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">)</span><span class="w">                     </span><span class="c1">-- Result: 7</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FixedPoint</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1">-- PSXMath utilities</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">clamped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Clamp</span><span class="p">(</span><span class="nv">value</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="kd">local</span><span class="w"> </span><span class="nv">lerped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Lerp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">   </span><span class="c1">-- Interpolate halfway: a FixedPoint of 5</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="kd">local</span><span class="w"> </span><span class="nv">sign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Sign</span><span class="p">(</span><span class="o">-</span><span class="mi">42</span><span class="p">)</span><span class="w">                  </span><span class="c1">-- Result: -1</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="kd">local</span><span class="w"> </span><span class="nv">abs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PSXMath</span><span class="p">.</span><span class="nf">Abs</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">)</span><span class="w">                     </span><span class="c1">-- Result: 7</span>
 </code></pre></div>
 <h2 id="vec3-operations">Vec3 Operations<a class="headerlink" href="#vec3-operations" title="Permanent link">&para;</a></h2>
 <p>Vectors are tables with <code>x</code>, <code>y</code>, <code>z</code> fields. Fractional components require FixedPoint:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FixedPoint</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="kd">local</span><span class="w"> </span><span class="nv">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nv">pos</span><span class="p">,</span><span class="w"> </span><span class="nv">dir</span><span class="p">)</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="kd">local</span><span class="w"> </span><span class="nv">dist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">distance</span><span class="p">(</span><span class="nv">pos</span><span class="p">,</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">FixedPoint</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">one</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="kd">local</span><span class="w"> </span><span class="nv">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nv">pos</span><span class="p">,</span><span class="w"> </span><span class="nv">dir</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="kd">local</span><span class="w"> </span><span class="nv">dist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">distance</span><span class="p">(</span><span class="nv">pos</span><span class="p">,</span><span class="w"> </span><span class="nv">Vec3</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
 </code></pre></div>
 <h2 id="string-concatenation">String Concatenation<a class="headerlink" href="#string-concatenation" title="Permanent link">&para;</a></h2>
 <p>FixedPoint values work with the <code>..</code> string operator:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">self</span><span class="p">.</span><span class="py">position</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nv">Debug</span><span class="p">.</span><span class="nf">Log</span><span class="p">(</span><span class="s2">"Position: "</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">pos</span><span class="p">.</span><span class="py">x</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s2">", "</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">pos</span><span class="p">.</span><span class="py">y</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s2">", "</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">pos</span><span class="p">.</span><span class="py">z</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">self</span><span class="p">.</span><span class="py">position</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">Debug</span><span class="p">.</span><span class="nf">Log</span><span class="p">(</span><span class="s2">"Position: "</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">pos</span><span class="p">.</span><span class="py">x</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s2">", "</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">pos</span><span class="p">.</span><span class="py">y</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s2">", "</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">pos</span><span class="p">.</span><span class="py">z</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="common-gotchas">Common Gotchas<a class="headerlink" href="#common-gotchas" title="Permanent link">&para;</a></h2>
 <div class="admonition tip">
