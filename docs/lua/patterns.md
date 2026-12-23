@@ -472,6 +472,48 @@ end
 
 ---
 
+## Pattern: Pause Menu
+
+START holds everything the engine plays and shows a canvas named `Pause`; START again lets it go on. Your own `onUpdate` functions keep running, so they check `_G.paused`.
+
+```lua
+-- on any object
+local menu = -1
+
+function onCreate(self)
+    _G.paused = false
+    menu = UI.FindCanvas("Pause")
+end
+
+function onButtonPress(self, button, player)
+    if button ~= Input.START or player ~= 1 then return end
+    _G.paused = not _G.paused
+    UI.SetCanvasVisible(menu, _G.paused)
+    Controls.SetEnabledPlayer1(not _G.paused)
+    if _G.paused then
+        Cutscene.Pause()
+        Animation.Pause()
+        SkinnedAnim.Pause()
+    else
+        Cutscene.Resume()
+        Animation.Resume()
+        SkinnedAnim.Resume()
+    end
+end
+```
+
+```lua
+-- in every script that moves something itself
+function onUpdate(self, dt)
+    if _G.paused then return end
+    -- ...
+end
+```
+
+[Agents](api-reference.md#agent) keep going. `Agent.SetState(actor, Agent.CUSTOM)` stops one; give it its old state back when the game goes on.
+
+---
+
 ## Pattern: Health System
 
 Color-coded health bar with damage and healing:
