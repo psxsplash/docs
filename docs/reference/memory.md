@@ -49,6 +49,7 @@ The engine reserves fixed-size pools for these, which is also why the editor enf
 | Animations | 8 playing at once |
 | Rooms | 31 per scene |
 | Runtime lights | 16 per scene, 4 per mesh |
+| Hit boxes | 128 per scene |
 | `Persist` entries | 16 numbers |
 
 ## The profiler overlay
@@ -60,7 +61,7 @@ A psxsplash built with `make PROFILER=1` draws a pie chart and a table in the co
 | **PF** | The whole game tick, in milliseconds: everything the CPU does for one frame, from the start of animation to the end of the frame's work. It does not include waiting for vblank. At 30 fps a frame has 33.3 ms, at 60 fps 16.7 ms, so a PF above that drops frames. |
 | **AN** | Animation: cutscenes, object animations, screen effects and skinned meshes. |
 | **RN** | Rendering: transforming, clipping and sorting the visible triangles, sprites and UI into the frame's draw list. |
-| **CL** | Collision: the player's box against the scene's colliders, `onCollideWithPlayer` events, trigger boxes and reverb zones. |
+| **CL** | Collision: the player's box against the scene's colliders, `onCollideWithPlayer` events, trigger boxes, reverb zones and hit boxes. |
 | **LU** | Lua: every active object's `onUpdate`. |
 | **CT** | Controls: button events to scripts, interactions and the player's movement input. |
 | **NV** | Navigation: gravity, jumping and keeping the player on the nav regions. |
@@ -72,7 +73,7 @@ To lower each one:
 
 - **RN** is usually the biggest. Draw fewer triangles at once: split indoor scenes into [rooms and portals](../editor/navigation-rooms.md#rooms-and-portals), use fog to shorten the view, and simplify meshes the camera sees from far away. The status bar's triangle meter counts what a frame can see.
 - **LU**: move work out of `onUpdate` into events, and remove `onUpdate` from objects that do not need it.
-- **CL**: fewer colliders and trigger boxes, or simpler boxes.
+- **CL**: fewer colliders and trigger boxes, or simpler boxes. Hit boxes cost by the pairs whose groups match.
 - **AN**: fewer skinned meshes playing at once, and fewer bones.
 - **CT**: button callbacks run every time a button changes, so keep them short.
 - **NV**: fewer, larger nav regions.

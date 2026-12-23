@@ -26,6 +26,16 @@ A **Navigation** component bakes walkable ground without a player, or overrides 
 
 Finer bake settings (cell size, region merging) are in the scene file and keep their defaults; see the scene format notes in the editor's repository.
 
+### Platforms to jump onto
+
+The edges of the walkable ground stop the player in the air as well as on foot, so by default it cannot jump onto a raised block. Give the block a **Static** collider and turn on its **Platform** switch:
+
+- A jump that rises above the block's top lands on it. A lower one slides down the side and lands beside it.
+- The player can walk off the block at every edge, and falls to the ground below. Put ground there, or a trigger that catches the fall.
+- The top needs room to stand: wider than twice the player's **Radius** in both directions, or the bake leaves no region on it.
+
+How high the player jumps is its **Jump height**. Blocks no taller than **Step height** need no switch: the player walks up onto them.
+
 ## Colliders and triggers
 
 | Component | Does |
@@ -33,6 +43,7 @@ Finer bake settings (cell size, region merging) are in the scene file and keep t
 | **Collider: Static** | Walkable and solid scenery. Part of the nav bake. |
 | **Collider: Dynamic** | A box tested against the player every frame. Fires `onCollideWithPlayer`. Scripts can move it. |
 | **Trigger box** | A volume that calls `onTriggerEnter(index)` and `onTriggerExit(index)` on its own script. |
+| **Hit box** | Calls `onCollision(self, other)` when the object touches another one with a Hit box, by groups. |
 | **Interactable** | Calls `onInteract` when the player presses a button within **Radius**, `onInteractEnter` and `onInteractExit` as they enter and leave it. |
 
 A dynamic collider's box does not turn when you rotate the object.

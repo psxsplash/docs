@@ -74,6 +74,31 @@ function onInteractExit(self)
 end
 ```
 
+### Touching other objects
+
+Both objects need a [Hit box](../editor/objects.md#hit-box). `self` is the one that **hits** a group the `other` one is in.
+
+```lua
+function onCollision(self, other)
+    -- Called once when the two start to touch.
+end
+
+function onCollisionEnd(self, other)
+    -- Called once when they no longer touch, or other was switched off.
+end
+
+function onLeaveWalkable(self)
+    -- Called once when the object moves to where no walkable floor is under it:
+    -- into a wall, or past a ledge. Works without a Hit box.
+end
+```
+
+With **Player** among the groups it hits, a Hit box calls `onCollideWithPlayer(self)` too, once when it starts to touch the player.
+
+When two objects hit each other, both are called before any other pair, so a shot that switches itself off in its own `onCollision` still reaches the enemy's. After that it touches nothing else.
+
+`onLeaveWalkable` uses the baked [navigation](../editor/navigation-rooms.md), whose floors end a player's radius before each wall. Any walkable floor below the object counts, however far down.
+
 ### Input
 
 ```lua
@@ -214,7 +239,7 @@ During gameplay, per frame:
 1. Network messages received -> `onNetEvent`, `onNetData` (scene script, multiplayer only)
 2. Cutscenes, animations and skinned meshes tick -> `onTimelineEvent` (scene script), then `onComplete` callbacks
 3. The scene is drawn -> `onRoomChange` (scene script, scenes with rooms only)
-4. Player movement and collision -> `onCollideWithPlayer`, `onTriggerEnter` / `onTriggerExit`
+4. Player movement and collision -> `onCollideWithPlayer`, `onTriggerEnter` / `onTriggerExit`, then `onCollision` / `onCollisionEnd` and the `onCollideWithPlayer` of Hit boxes, then `onLeaveWalkable`
 5. `onUpdate(self, dt)` for each active object with the callback
 6. Enable/disable events batched and fired -> `onEnable`, `onDisable`
 7. Controller state updated -> `onInteract`, then `onButtonPress` / `onButtonRelease`

@@ -347,8 +347,9 @@ Returns `true` **every frame** while the button is held down.
 Input.GetAnalog(player, stick)
 ```
 Read an analog stick. `stick` 0 = left stick, 1 = right stick. Returns two values,
-`x, y`, as fixed-point numbers from about -1.0 to 1.0 (0 = centered). On a digital pad the D-pad stands in for
-the left stick, and a mouse gives `0, 0`.
+`x, y`, as fixed-point numbers from about -1.0 to 1.0 (0 = centered). Right and down are positive, so
+the left stick pushed forward gives a negative `y`. On a digital pad the D-pad stands in for
+the left stick and L1 and R1 for the right stick's `x`, and a mouse gives `0, 0`.
 
 ```lua
 Input.GetDevice(player)
@@ -618,6 +619,43 @@ Set players rotation. Accepts Vec3
 
 !!! tip "Check out the example script"
     "Player Position and Rotation" in [Patterns](patterns.md).
+
+### Third person
+
+What a script needs to put the camera behind the player. The editor's **Third person** project template is built on it.
+
+```lua
+Player.SetMoveYaw(yaw)
+```
+Walk by this yaw instead of the way the player faces: forward goes that way, and right to the right of it. Give it the camera's yaw every frame, in the units of `SetRotation` (1 is 180 degrees). `nil` goes back to the player's own facing, and so does the next scene.
+
+```lua
+Player.GetMoveDirection()
+```
+The yaw the controls walked the player toward in the last frame, from -1 to 1, for a body mesh to turn to. `nil` when nothing was held. A wall in the way does not change it.
+
+```lua
+Player.IsGrounded()
+Player.GetVerticalSpeed()
+Player.SetVerticalSpeed(speed)
+```
+`IsGrounded` is `false` in a jump or a fall. The vertical speed is in engine units per second, up positive, and 0 on the ground; setting one above 0 takes the player off the ground, in the air too. In a scene without [navigation](../editor/navigation-rooms.md) the player does not fall: `IsGrounded` is always `true` and setting a speed does nothing. A double jump:
+
+```lua
+local jumped = false
+
+function onButtonPress(self, button, player)
+    if button ~= Input.CROSS or player ~= 1 then return end
+    if Player.IsGrounded() then
+        jumped = false                      -- the built-in jump follows
+    elseif not jumped then
+        jumped = true
+        Player.SetVerticalSpeed(Player.GetProperty(PlayerProperty.JumpVelocity))
+    end
+end
+```
+
+To turn the camera with the right stick or L1 and R1, take them from the player first: `Player.SetAction(PlayerAction.TurnLeft, nil)`, and the same for `TurnRight`, `LookUp` and `LookDown`.
 
 ### Actions
 
@@ -1403,6 +1441,43 @@ end
 ```
 
 `GetInside` returns the indexes as separate values, lowest first, so `local first = Trigger.GetInside()` is one of them or `nil`, and `{Trigger.GetInside()}` is all of them.
+
+---
+
+## Collision
+
+The groups of [Hit boxes](../editor/objects.md#hit-box), for objects that touch each other. Events: [`onCollision`, `onCollisionEnd`](events.md#touching-other-objects).
+
+```lua
+Collision.InGroup(object, groups)      -- Is it in one of these groups?
+Collision.IsTouching(object, other)    -- Do the two touch now?
+Collision.GetGroups(object)            -- The groups it is in
+Collision.SetGroups(object, groups)
+Collision.GetHits(object)              -- The groups it hits
+Collision.SetHits(object, groups)
+```
+
+`CollisionGroup.A` to `CollisionGroup.G` are the groups; add them up to name several. `CollisionGroup.Player` is for `SetHits` only.
+
+```lua
+function onCollision(self, other)
+    if Collision.InGroup(other, CollisionGroup.B) then      -- a player's shot
+        takeDamage(self)
+    end
+end
+```
+
+`IsTouching` only knows pairs where one hits a group of the other. An object without a Hit box is in no group and touches nothing.
+
+`SetHits` decides what the object itself is told, `SetGroups` what others are told about it. Both forget what the object touches now, without an `onCollisionEnd`; from the next frame, what still matches is a new touch and calls `onCollision` again. An enemy that cannot be hurt for a while:
+
+```lua
+Collision.SetHits(enemy, 0)
+-- later: a shot still inside it hits it now
+Collision.SetHits(enemy, CollisionGroup.B)
+```
+
+Shots that react to the enemy still do. With `Collision.SetGroups(enemy, 0)` as well, they fly through it.
 
 ---
 

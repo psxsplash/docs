@@ -96,6 +96,21 @@ A volume centred on the object that calls a script when the player walks in or o
 
 The object's scale applies to all three. A **Reverb** zone follows the shape too.
 
+### Hit box
+
+Tells objects when they touch each other: shots and enemies, a sword and a crate. The object's script gets `onCollision(self, other)`. It stops nobody; a **Collider** does that.
+
+| Field | Meaning |
+|-------|---------|
+| **Shape** | **Box**, **Sphere** or **Cylinder**, as for a Trigger box. A Box stays as it was placed when a script turns the object. |
+| **Size** (or **Radius** and **Height**), **Centre** | The shape, before the object's scale, and where its middle is from the object's position. **Fit to mesh** sets them from the model, as adding the component does. |
+| **In groups** | What this object is: any of **A** to **G**. |
+| **Hits** | The groups whose objects this one reacts to. **Player** calls `onCollideWithPlayer`. |
+
+Only the object that hits is told. For a shot that an enemy should feel: the enemy is in **A** and hits **B**, the shot is in **B**, and it hits **A** if it should notice too. Two objects that hit nothing of each other cost next to nothing, so give things that never matter to each other different groups.
+
+A scene holds up to 128 Hit boxes, on objects that are switched off too. Measured on a console, 30 of them take up to 0.6 ms of each frame and 128 up to 2.7 ms. See [Shots](../lua/patterns.md#pattern-shots) for an example and [`Collision`](../lua/api-reference.md#collision) to change groups from a script.
+
 ### Interactable
 
 Calls the object's script (`onInteract`) when the player presses a button nearby, and `onInteractEnter` and `onInteractExit` as they come within **Radius** and leave it.
