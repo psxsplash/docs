@@ -90,7 +90,7 @@ To lower each one:
 
 1. **Use rooms and portals** for indoor scenes, so only visible rooms are drawn. See [Rooms and portals](../editor/navigation-rooms.md#rooms-and-portals).
 2. **Use fog** to shorten how far the console draws.
-3. **Watch the primitive buffer.** If a frame needs more than it holds, the game stops with "Out of memory". The settings show the busiest frame under Play.
+3. **Watch the primitive buffer.** A frame that needs more than it holds leaves triangles out, and stops with "Out of memory" if sprites or text do not fit. The settings show the busiest frame under Play. When that stays far below the buffer's size, type a smaller one: it saves twice the difference in RAM.
 4. **Check FPS** with **Build > Performance Overlay**.
 
 ### Skinned meshes (RAM)
