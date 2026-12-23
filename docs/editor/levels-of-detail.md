@@ -20,13 +20,15 @@ Select an object with a mesh and open **Levels of detail** at the bottom of the 
 
 The Scene view shows the level for where you look from, so fly away from the object to see it change. An object past its **Hide from** distance stays visible there, so that you can still select it. While you paint vertex colours the object shows its own mesh.
 
-The editor cannot always make a simpler mesh: it keeps texture seams, the edges between materials and open borders as they are. When they hold all the triangles there are, it says so. Model a simpler one yourself then. After you change the model, remove the levels made from it and make them again.
+The editor cannot always make a simpler mesh: it keeps texture seams, the edges between materials and open borders as they are. When they hold all the triangles there are, it says so. Model a simpler one yourself then. After you change the model, remove the levels made from it and make them again. The same goes for its pivot, which cannot be set while the object has levels, and for another model on the same object, which removes them.
 
 ## On the console
 
-- All levels are in RAM all the time. Levels save time per frame, not memory. The triangle meter counts them all, and **in view** only the largest.
+- All levels are in RAM all the time. Levels save time per frame, not memory. The triangle meter counts them all, and **in view** the largest of each object.
 - The levels move, turn and switch on and off with their object. They have no script and no collider: collisions always use the object's own.
-- What a script changes on the object's look, such as its texture, shows on its own mesh only.
+- A script sees one object, not one per level. Moving, turning and scrolling the texture show on every level; other changes to its look, such as a new texture, show on its own mesh only.
+- Past **Hide from** its blob shadow is gone too, and so is a decal once everything it lies on is hidden. On the simpler levels a decal stays where it is on the object's own mesh.
+- Distances go up to 8 times the scene's **GTE scaling**: 800 m at 100.
 - An object goes back to a nearer level a little closer than it left it, so it does not flicker when the camera stands right at the distance.
 - Skinned meshes and terrains have no levels, and neither has any object in a scene with Fixed cameras. The export leaves them out and says so.
 - An object with levels does not [stream](world-streaming.md): it stays in RAM.
