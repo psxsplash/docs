@@ -472,6 +472,48 @@ end
 
 ---
 
+## Pattern: Pause Menu
+
+START holds everything the engine plays and shows a canvas named `Pause`; START again lets it go on. Your own `onUpdate` functions keep running, so they check `_G.paused`.
+
+```lua
+-- on any object
+local menu = -1
+
+function onCreate(self)
+    _G.paused = false
+    menu = UI.FindCanvas("Pause")
+end
+
+function onButtonPress(self, button, player)
+    if button ~= Input.START or player ~= 1 then return end
+    _G.paused = not _G.paused
+    UI.SetCanvasVisible(menu, _G.paused)
+    Controls.SetEnabledPlayer1(not _G.paused)
+    if _G.paused then
+        Cutscene.Pause()
+        Animation.Pause()
+        SkinnedAnim.Pause()
+    else
+        Cutscene.Resume()
+        Animation.Resume()
+        SkinnedAnim.Resume()
+    end
+end
+```
+
+```lua
+-- in every script that moves something itself
+function onUpdate(self, dt)
+    if _G.paused then return end
+    -- ...
+end
+```
+
+[Agents](api-reference.md#agent) keep going. `Agent.SetState(actor, Agent.CUSTOM)` stops one; give it its old state back when the game goes on.
+
+---
+
 ## Pattern: Health System
 
 Color-coded health bar with damage and healing:
@@ -536,6 +578,64 @@ function onTriggerEnter()
     Audio.Play("heal", 100, 64)
 end
 ```
+
+---
+
+## Pattern: Shots
+
+A shot that flies forward and hurts enemies. Give each enemy a [Hit box](../editor/objects.md#hit-box) in group **A** that hits **B**, and the shot one in group **B** that hits **A**. The shot starts with **Start active** off.
+
+On the object that fires:
+
+```lua
+function onButtonPress(self, button)
+    if button ~= Input.SQUARE then return end
+    local shot = Entity.Find("Shot")
+    if Entity.IsActive(shot) then return end     -- one at a time
+    Entity.SetPosition(shot, Entity.GetPosition(self))
+    Entity.SetActive(shot, true)
+end
+```
+
+On the shot:
+
+```lua
+local speed = FixedPoint.new(6) / 1000    -- 0.6 m each 30 fps frame, at a GTE scaling of 100
+local life = 0
+
+function onEnable(self)
+    life = 60
+end
+
+function onUpdate(self, dt)
+    life = life - 1                       -- it may never have been over a floor
+    if life == 0 then Entity.SetActive(self, false) end
+    local p = Entity.GetPosition(self)
+    p.z = p.z + speed * dt / 4096
+    Entity.SetPosition(self, p)
+end
+
+function onCollision(self, other)
+    Entity.SetActive(self, false)
+end
+
+function onLeaveWalkable(self)            -- it reached a wall
+    Entity.SetActive(self, false)
+end
+```
+
+On each enemy:
+
+```lua
+local health = 3
+
+function onCollision(self, other)
+    health = health - 1
+    if health == 0 then Entity.SetActive(self, false) end
+end
+```
+
+Touches are checked once a frame where the objects are then. A shot that moves further in one frame than it and its target are long together can pass through.
 
 ---
 
