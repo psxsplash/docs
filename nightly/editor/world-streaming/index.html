@@ -1328,6 +1328,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#getting-the-most-out-of-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting the most out of it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#warnings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2145,6 +2156,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#getting-the-most-out-of-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting the most out of it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#warnings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2212,6 +2234,52 @@
 <p class="admonition-title">Objects reached by index</p>
 <p>The exporter finds script references by name. A script that reaches an object only by index (<code>Entity.FindByIndex</code>) cannot be detected, and the object may be unloaded when the script needs it. Look such objects up by name, or give them a script.</p>
 </div>
+<h2 id="getting-the-most-out-of-it">Getting the most out of it<a class="headerlink" href="#getting-the-most-out-of-it" title="Permanent link">&para;</a></h2>
+<p>Streaming saves the RAM of triangles that are far away. It does not save what every object costs while the scene runs, about 0.4 KB each, whether its triangles are loaded or not. Copies of one model share nothing either: each is written with its own triangles, on the disc and in RAM.</p>
+<ul>
+<li><strong>Merge scenery by area.</strong> Join the trees, rocks and fences of one area into one mesh in your modelling tool, and import it with <strong>Merge meshes</strong> on. The export cuts it at region edges, so an area may be larger than a region. Do not make the whole world one mesh: it gets larger regions, and those need larger buffers.</li>
+<li><strong>Keep scripts, animation and colliders that move off scenery.</strong> One script on a merged mesh keeps all of it loaded.</li>
+<li><strong>Shorten the draw distance.</strong> Every region within it is in RAM, so twice the distance is up to four times the triangles. Fog hides the edge.</li>
+<li><strong>Spread detail evenly.</strong> Every slot is as big as the biggest region, so one crowded square costs its size in all of them.</li>
+</ul>
+<p>A test level, 340 x 340 m with 1,156 trees of 24 triangles each, with every tree an object and with the trees merged into 36 meshes, one per area:</p>
+<table>
+<thead>
+<tr>
+<th>Trees</th>
+<th>Draw distance</th>
+<th>Main RAM needed</th>
+<th>On the console</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,156 objects</td>
+<td>29 m</td>
+<td>1,657 KB</td>
+<td>Does not start</td>
+</tr>
+<tr>
+<td>36 meshes</td>
+<td>29 m</td>
+<td>1,183 KB</td>
+<td>Runs</td>
+</tr>
+<tr>
+<td>36 meshes</td>
+<td>40 m</td>
+<td>1,400 KB</td>
+<td>Does not start</td>
+</tr>
+<tr>
+<td>36 meshes</td>
+<td>49 m</td>
+<td>1,769 KB</td>
+<td>Does not start</td>
+</tr>
+</tbody>
+</table>
+<p>Main RAM has room for 1,267 KB here. The triangles on the disc are the same in all four; without streaming they alone take 1,450 KB. The status bar's RAM meter shows these numbers for your own scene, part by part, before you press Play.</p>
 <h2 id="warnings">Warnings<a class="headerlink" href="#warnings" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
