@@ -35,6 +35,16 @@ New objects appear in front of the camera, after the selected object. Dropping a
 
 **Start active** off ships the object switched off. Its meshes are not drawn until a script calls `Entity.SetActive(object, true)`; its lights still bake.
 
+### Spawn pools
+
+**Pool**, on the same row, makes the object a spawn pool: the scene is exported with that many copies of it, all switched off, for scripts to take out with [`Scene.Spawn`](../lua/api-reference.md#spawn-pools). **Off** (0) is a normal object, 255 is the most. **Pool name** is what scripts call it by; left empty it is the object's name.
+
+- Each copy costs its own triangles and object record in RAM, so set the number you need at once. The RAM meter counts them.
+- The object you see in the editor is the template. It is not in the scene when the game starts, and its light is baked where it stands.
+- A pooled object can have a Mesh, a Collider, a Script and a Skinned animation. Components the copies would have to share (Trigger box, Interactable, Agent, Light and others) stop the build with a message. Its children are not copied.
+- To block the player a pooled object needs a **Dynamic** collider: a Static one only shapes the navigation, and the copies are not in it. The PS1 engine keeps 64 dynamic colliders and 16 skinned meshes in a scene, copies included.
+- A cutscene or animation track with a pooled object's name moves the first copy only.
+
 ## Components
 
 ### Mesh

@@ -973,6 +973,52 @@ Scene.GetIndex()
 ```
 Returns the current scene's index (0-based, the position in the [build list](../editor/scene-settings.md#build-scenes)).
 
+### Spawn pools
+
+Objects cannot be created while the game runs. A [spawn pool](../editor/objects.md#spawn-pools) is the way to make bullets, pickups or enemies appear: the scene is exported with a number of hidden copies of an object, and these functions take one out and put it back.
+
+```lua
+Scene.Spawn(poolName, x, y, z [, rotationY])  -- -> object, or nil
+```
+Take a copy out of the pool: it moves to the position, turns to `rotationY` (pi-units, as in `Entity.SetRotationY`) when given, and switches on, which runs its `onEnable`. `nil` when all copies are out, or when no pool has that name. The object works with every `Entity` function.
+
+```lua
+Scene.Despawn(object)  -- -> bool
+```
+Put a copy back: it switches off, which runs its `onDisable`, and the next `Scene.Spawn` can hand it out again. `false`, and nothing happens, for anything that is not a copy that is out. `Entity.SetActive(object, false)` puts it back as well.
+
+A copy comes out as it went back, but for its position: what scripts changed on it (its textures, its script's variables) stays changed until its `onEnable` sets it again.
+
+```lua
+Scene.PoolCount(poolName)  -- -> active, capacity
+```
+How many copies are out, and how many the pool has. Both are 0 for a name no pool has.
+
+```lua
+-- A script on any object: Square drops a rock where the player stands. "rocks" is a pool of 8.
+function onButtonPress(self, button)
+    if button ~= Input.SQUARE then return end
+    local p = Player.GetPosition()
+    if not Scene.Spawn("rocks", p.x, p.y, p.z) then
+        Debug.Log("all 8 rocks are out")
+    end
+end
+
+-- The rock's own script. Every copy runs it, with its own `life`.
+local life = 0
+
+function onEnable(self)
+    life = 60                       -- a copy keeps its old values: set them here
+end
+
+function onUpdate(self, dt)
+    life = life - 1
+    if life <= 0 then Scene.Despawn(self) end
+end
+```
+
+`onCreate` runs once for every copy when the scene loads, not at each spawn. A copy keeps its rotation from the last time it was out when `rotationY` is left out.
+
 ---
 
 ## Room
@@ -1274,13 +1320,13 @@ A paused animation keeps its place, its `onComplete` and its loop, and `Animatio
 
 Control bone-based skinned mesh animations. See [Skinned Animation](../editor/skinned-animation.md).
 
-Each skinned object can play one clip at a time. Clips are referenced by the **object name** (the object with the Skinned animation component) and the **clip name** (the `name` inside the `.anim` file, which is the animation's name in the model file).
+Each skinned object can play one clip at a time. `object` is the object with the Skinned animation component: its handle (`self`, `Entity.Find`, `Scene.Spawn`) or its name. A name stands for the first object that has it, so use the handle for the copies of a [spawn pool](#spawn-pools). The **clip name** is the `name` inside the `.anim` file, which is the animation's name in the model file.
 
 ### SkinnedAnim.Play
 
 ```lua
-SkinnedAnim.Play(objectName, clipName)
-SkinnedAnim.Play(objectName, clipName, {
+SkinnedAnim.Play(object, clipName)
+SkinnedAnim.Play(object, clipName, {
     loop = true,                -- Loop the animation (default: false)
     fade = 8,                   -- Crossfade frames at 30 fps from the current pose (default: 0, snap)
     onComplete = function()     -- Called when a non-looping clip finishes
@@ -1306,7 +1352,7 @@ SkinnedAnim.Play("MyCharacter", "attack", {
 ### SkinnedAnim.Stop
 
 ```lua
-SkinnedAnim.Stop(objectName)
+SkinnedAnim.Stop(object)
 ```
 
 Stop the skinned animation on the given object. The mesh freezes at its current pose. Also releases any `onComplete` callback.
@@ -1314,7 +1360,7 @@ Stop the skinned animation on the given object. The mesh freezes at its current 
 ### SkinnedAnim.IsPlaying
 
 ```lua
-SkinnedAnim.IsPlaying(objectName) -- -> boolean
+SkinnedAnim.IsPlaying(object) -- -> boolean
 ```
 
 Returns `true` if the named skinned object is currently playing an animation, paused or not.
@@ -1322,10 +1368,10 @@ Returns `true` if the named skinned object is currently playing an animation, pa
 ### SkinnedAnim.Pause
 
 ```lua
-SkinnedAnim.Pause(objectName)  -- Hold one object's clip
-SkinnedAnim.Pause()            -- Hold every clip
-SkinnedAnim.Resume(objectName) -- Let it go on; without a name, all
-SkinnedAnim.IsPaused(objectName) -- -> boolean
+SkinnedAnim.Pause(object)    -- Hold one object's clip
+SkinnedAnim.Pause()          -- Hold every clip
+SkinnedAnim.Resume(object)   -- Let it go on; without a name, all
+SkinnedAnim.IsPaused(object) -- -> boolean
 ```
 
 Holds the pose, a crossfade included. Unlike `SkinnedAnim.Stop` it keeps the `onComplete` callback. A new clip, from `SkinnedAnim.Play`, a cutscene or an agent's state, is not paused.
@@ -1333,7 +1379,7 @@ Holds the pose, a crossfade included. Unlike `SkinnedAnim.Stop` it keeps the `on
 ### SkinnedAnim.GetClip
 
 ```lua
-SkinnedAnim.GetClip(objectName) -- -> string or nil
+SkinnedAnim.GetClip(object) -- -> string or nil
 ```
 
 Returns the name of the clip the object plays or played last, or `nil` if there is no such skinned object. Before anything has played it is the object's first clip. Ask [`SkinnedAnim.IsPlaying`](#skinnedanimisplaying) whether it is still playing.
@@ -1348,8 +1394,8 @@ end
 ### SkinnedAnim.GetBone
 
 ```lua
-local pos, rot = SkinnedAnim.GetBone(objectName, bone)  -- bone: name or index
-local pos, rot = SkinnedAnim.GetBone(objectName, bone, offset, rotation)
+local pos, rot = SkinnedAnim.GetBone(object, bone)  -- bone: name or index
+local pos, rot = SkinnedAnim.GetBone(object, bone, offset, rotation)
 ```
 
 Returns where a bone is right now: its world position as a Vec3, and its world rotation as a Vec3 (the same convention as `Entity.GetRotation`). Returns `nil` if the object is not skinned or the bone does not exist. Use it to attach a weapon or an effect to a hand.
