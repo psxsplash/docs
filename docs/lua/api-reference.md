@@ -987,7 +987,7 @@ Scene.Despawn(object)  -- -> bool
 ```
 Put a copy back: it switches off, which runs its `onDisable`, and the next `Scene.Spawn` can hand it out again. `false`, and nothing happens, for anything that is not a copy that is out. `Entity.SetActive(object, false)` puts it back as well.
 
-A copy comes out as it went back, but for its position: what scripts changed on it (`Entity.SetVisible`, its textures, its script's variables) stays changed until its `onEnable` sets it again.
+A copy comes out as it went back, but for its position: what scripts changed on it (its textures, its script's variables) stays changed until its `onEnable` sets it again.
 
 ```lua
 Scene.PoolCount(poolName)  -- -> active, capacity
@@ -1368,10 +1368,10 @@ Returns `true` if the named skinned object is currently playing an animation, pa
 ### SkinnedAnim.Pause
 
 ```lua
-SkinnedAnim.Pause(objectName)  -- Hold one object's clip
-SkinnedAnim.Pause()            -- Hold every clip
-SkinnedAnim.Resume(objectName) -- Let it go on; without a name, all
-SkinnedAnim.IsPaused(objectName) -- -> boolean
+SkinnedAnim.Pause(object)    -- Hold one object's clip
+SkinnedAnim.Pause()          -- Hold every clip
+SkinnedAnim.Resume(object)   -- Let it go on; without a name, all
+SkinnedAnim.IsPaused(object) -- -> boolean
 ```
 
 Holds the pose, a crossfade included. Unlike `SkinnedAnim.Stop` it keeps the `onComplete` callback. A new clip, from `SkinnedAnim.Play`, a cutscene or an agent's state, is not paused.
