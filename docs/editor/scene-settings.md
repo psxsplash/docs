@@ -1,3 +1,7 @@
+---
+description: "The psxsplash scene settings for a PS1 game: scene script, loading screen, build list, VRAM layout, disc, render buffers and memory card."
+---
+
 # Scene Settings
 
 Select nothing (**Edit > Select None**, or click empty space in the viewport) and the inspector shows the scene's settings, one section after another.
@@ -49,7 +53,9 @@ Two sizes the console allocates for drawing. Both start at **auto**, sized from 
 | Buffer | Meaning |
 |--------|---------|
 | **Ordering table** | Depth slots the renderer sorts triangles into, back to front. One slot per depth step, so this is also how far the camera sees: anything wholly beyond it is not drawn. 8 bytes of RAM per slot. |
-| **Primitive buffer** | Bytes of GPU commands one frame can build: every triangle drawn, plus sprites and text. If a frame needs more, the game stops with "Out of memory". It costs twice its size in RAM, once per frame being drawn. |
+| **Primitive buffer** | Bytes of GPU commands one frame can build: every triangle drawn, plus sprites and text. When it runs out, the triangles that do not fit are not drawn; sprites, text and effects that do not fit stop the game with "Out of memory". It costs twice its size in RAM, once per frame being drawn. |
+
+Auto gives the primitive buffer room for every triangle of a small scene. Past 64 KB of them, about 950 textured triangles, it adds half, as a view seldom shows a whole level and what faces away from the camera is never drawn. If Play reports triangles left out because the buffer was full, type a larger number.
 
 While the game runs under Play, the settings add the peaks it actually reached: the farthest depth drawn and the busiest frame's bytes. The section warns when the scene may cut off or run out.
 

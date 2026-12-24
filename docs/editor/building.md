@@ -1,3 +1,7 @@
+---
+description: "What a psxsplash export writes for the PS1, how to read build problems and budgets, and why objects can be drawn in the wrong order."
+---
+
 # Building & Running
 
 There is no separate build step. The editor exports your scene in the background a moment after each edit, so the **status bar** is always showing the real budgets for what would ship: VRAM, SPU RAM, main RAM and triangles. **Play**, **Run on hardware** and **Export** use that same export.

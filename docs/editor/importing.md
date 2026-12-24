@@ -1,3 +1,7 @@
+---
+description: "How to import glTF, FBX, OBJ and Blender models and their textures into psxsplash for a PlayStation game, with per-model import settings."
+---
+
 # Importing Models & Textures
 
 ![The inspector showing a model's import settings](../assets/images/import.png)

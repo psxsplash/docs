@@ -1,3 +1,7 @@
+---
+description: "How to download and install psxsplash, the PS1 game maker, on Windows, Linux or macOS, add optional extras and update it."
+---
+
 # Installation
 
 psxsplash ships as one archive per OS from the [nightly release](https://github.com/psxsplash/splashedit-ng/releases/tag/nightly), rebuilt from every change to the editor. Each archive holds:

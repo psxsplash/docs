@@ -1,3 +1,7 @@
+---
+description: "A psxsplash tutorial on a PS1 health system: build a colour-changing health bar with damage and healing zones."
+---
+
 # Tutorial: Health & Damage
 
 Hazard and healing zones and a health bar that changes colour.

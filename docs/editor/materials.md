@@ -1,3 +1,7 @@
+---
+description: "How materials and texture bit depth work in psxsplash, including when 4 bpp saves PS1 VRAM, plus blending and mesh colours."
+---
+
 # Materials & Bit Depth
 
 A mesh has one **material** per submesh. Each material is a **Texture** (a PNG) and a **Colour**. With a texture, the colour is not shown in the inspector; without one, the material is that flat colour.

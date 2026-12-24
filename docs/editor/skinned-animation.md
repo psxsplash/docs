@@ -1,3 +1,7 @@
+---
+description: "Skeletal animation on PlayStation with psxsplash: import a skinned glTF or FBX model, play its clips, and stay within the joint limits."
+---
+
 # Skinned Animation
 
 A skinned mesh is a model with a skeleton. The PS1 skins it **rigidly**: each vertex follows the one joint that influences it most, and the engine draws at most 64 joints per model.
