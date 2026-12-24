@@ -2413,7 +2413,7 @@
 </tr>
 <tr>
 <td><strong>SPU RAM</strong></td>
-<td>Out of 512 KB: your <a href="../../editor/audio/">audio clips</a></td>
+<td>Out of 512 KB: your <a href="../../editor/audio/">audio clips</a>, the largest <a href="../../editor/audio/#songs">song</a> of the project, and what is kept for reverb</td>
 </tr>
 <tr>
 <td><strong>RAM</strong></td>
@@ -2432,6 +2432,7 @@
 <li><strong>Render buffers</strong>: two <a href="../glossary/#ot-ordering-table">ordering tables</a> and two <a href="../glossary/#bump-allocator">primitive buffers</a>, sized from the scene. See <a href="../../editor/scene-settings/#render-buffers">Render buffers</a>.</li>
 <li><strong>Per object</strong>: every object costs RAM at load whether or not it has a script: a few hundred bytes for its runtime state, plus two Lua tables. A scene of a thousand-plus objects can run out of RAM on that alone. The editor warns <strong>Too many objects for RAM</strong> and can select the biggest group. Merging objects (the <strong>Merge meshes</strong> import setting) fixes it.</li>
 <li><strong>Streaming slots</strong>, when <a href="../../editor/world-streaming/">world streaming</a> is on.</li>
+<li><strong>A <a href="../../editor/audio/#songs">song</a></strong>: its patterns while it plays. In a scene whose scripts call <code>Music.Play</code>, also its samples, which pass through main RAM as it starts.</li>
 <li><strong>Lua VM and engine state.</strong></li>
 </ul>
 <h3 id="fixed-pools">Fixed pools<a class="headerlink" href="#fixed-pools" title="Permanent link">&para;</a></h3>
