@@ -47,7 +47,7 @@ end
 The song plays on through `Scene.Load`, and asking for the one that already plays changes nothing, so every scene can ask for its own.
 
 - A song takes one voice per channel, from voice 0. `Audio.Play` uses the others: an 8-channel song leaves 16.
-- Its samples sit below the sound RAM kept for reverb, and share the rest with the scene's clips. A song that would land on the scene's clips does not play, and a clip that would land on the song is not loaded; the log says so for both.
+- Its samples sit below the sound RAM kept for reverb, and share the rest with the scene's clips. A song that would land on the scene's clips does not play, and a clip that would land on the song is not loaded; the log says so for both. The **SPU RAM** and **RAM** meters count the project's largest song in every scene, since it may be playing there.
 - Changing song reads the disc for a moment. Do it as a scene starts.
 
 See the [`Music` API](../lua/api-reference.md#music).

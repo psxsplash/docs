@@ -23,7 +23,7 @@ At the bottom of the editor, for the scene as it would export right now:
 | Meter | Counts |
 |-------|--------|
 | **VRAM** | Out of 1024 KB: two 320 x 240 framebuffers, the font column, texture atlases and their palettes ([CLUTs](glossary.md#clut-color-look-up-table)) |
-| **SPU RAM** | Out of 512 KB: your [audio clips](../editor/audio.md) |
+| **SPU RAM** | Out of 512 KB: your [audio clips](../editor/audio.md), the largest [song](../editor/audio.md#songs) of the project, and what is kept for reverb |
 | **RAM** | Main RAM left for the scene after the engine: scene data, render buffers, streaming slots, and a per-object cost |
 | **Triangles** | Triangles in the scene (not the number visible at once) |
 
@@ -35,6 +35,7 @@ The numbers come from the same export Play uses, so they follow every edit. The 
 - **Render buffers**: two [ordering tables](glossary.md#ot-ordering-table) and two [primitive buffers](glossary.md#bump-allocator), sized from the scene. See [Render buffers](../editor/scene-settings.md#render-buffers).
 - **Per object**: every object costs RAM at load whether or not it has a script: a few hundred bytes for its runtime state, plus two Lua tables. A scene of a thousand-plus objects can run out of RAM on that alone. The editor warns **Too many objects for RAM** and can select the biggest group. Merging objects (the **Merge meshes** import setting) fixes it.
 - **Streaming slots**, when [world streaming](../editor/world-streaming.md) is on.
+- **A [song](../editor/audio.md#songs)**: its patterns while it plays. In a scene whose scripts call `Music.Play`, also its samples, which pass through main RAM as it starts.
 - **Lua VM and engine state.**
 
 ### Fixed pools
