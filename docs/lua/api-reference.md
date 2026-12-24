@@ -857,6 +857,52 @@ Audio.SetVolume(channel, volume, pan)  -- Adjust mid-playback; without pan it go
 Audio.StopAll()          -- Stop all channels
 ```
 
+### Sounds with a place in the scene
+
+```lua
+Audio.PlayAt(nameOrIndex, where, options)
+```
+Play a clip from a place in the scene, as heard from the camera: it gets quieter with the distance, and moves left and right. Returns channel number (0-23), or -1 if all voices are busy, the clip is unknown, or `where` is not a place.
+
+- `nameOrIndex`: clip name (string) or index (number)
+- `where`: an entity or the player (`Actor.GetPlayer()`), which the sound then follows, or a Vec3
+- `options`: optional table:
+    - `near`: full volume up to this distance (default 0.02, 2 m at a GTE scaling of 100)
+    - `far`: silence from this distance on (default 0.12, 12 m)
+    - `volume`: 0-128, the loudest the sound gets (default 100)
+    - `falloff`: `"linear"` (default) or `"squared"`, which drops faster close by
+    - `pan`: `false` keeps the sound in the middle (default `true`)
+
+```lua
+local METRE = FixedPoint.new(1) / 100     -- at a GTE scaling of 100
+
+local growl = Audio.PlayAt("growl", self, {
+    near = 2 * METRE, far = 12 * METRE, volume = 100, falloff = "squared"
+})
+
+Audio.PlayAt("splash", Vec3.new(3 * METRE, 0, 5 * METRE))
+```
+
+`near` and `far` are in world units, like positions: metres divided by the scene's [GTE scaling](../editor/scene-settings.md#rendering). `near = 2` is 200 m at the default scaling. Given alone, a `far` of 0.02 or less sets `near` to a sixth of it, and a `near` of 0.12 or more sets `far` to six times it.
+
+- A clip that does not loop is not played when it starts beyond `far`: the call returns -1 and takes no voice.
+- A looping clip keeps its voice while it is out of range, and is heard again when the camera comes back.
+- Every call takes its own voice, so ten enemies can play the same clip at once.
+- When the entity is switched off or goes back to its [spawn pool](#spawn-pools), the sound goes on from where it last was. `Audio.Stop` ends it.
+- An entity that is inactive when the sound starts is not followed: the sound stays where the entity is at that moment, also when it is switched on later. `Audio.Attach` makes it follow then.
+- Close to the camera (0.005, 0.5 m, or `near` when that is more) left and right fade to the middle, so a sound that passes does not jump from ear to ear.
+
+```lua
+Audio.Attach(channel, where)  -- Move the source to another entity, the player or a Vec3
+Audio.Detach(channel)         -- Stop following: the sound keeps the volume it has
+```
+Both work on a sound of `Audio.PlayAt` only. `Audio.Attach` also takes up a sound again after `Audio.Detach`.
+
+`Audio.SetVolume(channel, volume)` on such a sound sets the loudest it gets, and its `pan` is not used. After `Audio.Detach` it sets volume and pan as for any other sound.
+
+!!! note "While the scene is being created"
+    A camera that follows the player is put in its place at the end of the first frame. In `onCreate`, `onSceneCreationStart` and `onSceneCreationEnd`, and in the first `onUpdate`, a clip that does not loop is measured from where the camera was before. Looping clips are right from the end of the first frame.
+
 ### CD-DA Playback
 
 Play music tracks burned onto the disc as CD-DA audio. CD-DA only works when running from a disc image, and the editor writes no CD-DA tracks into the images it makes (see [Audio](../editor/audio.md#cd-da)). Track numbers start at 2 because track 1 is the data track.
