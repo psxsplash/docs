@@ -867,8 +867,8 @@ Play a clip from a place in the scene, as heard from the camera: it gets quieter
 - `nameOrIndex`: clip name (string) or index (number)
 - `where`: an entity or the player (`Actor.GetPlayer()`), which the sound then follows, or a Vec3
 - `options`: optional table:
-    - `near`: full volume up to this distance (default 0.02, 2 m at a GTE scaling of 100)
-    - `far`: silence from this distance on (default 0.12, 12 m)
+    - `near`: full volume up to this distance (default: the clip's Near in the editor, 2 m unless you change it)
+    - `far`: silence from this distance on (default: the clip's Far, 12 m)
     - `volume`: 0-128, the loudest the sound gets (default 100)
     - `falloff`: `"linear"` (default) or `"squared"`, which drops faster close by
     - `pan`: `false` keeps the sound in the middle (default `true`)
@@ -883,7 +883,7 @@ local growl = Audio.PlayAt("growl", self, {
 Audio.PlayAt("splash", Vec3.new(3 * METRE, 0, 5 * METRE))
 ```
 
-`near` and `far` are in world units, like positions: metres divided by the scene's [GTE scaling](../editor/scene-settings.md#rendering). `near = 2` is 200 m at the default scaling. Given alone, a `far` of 0.02 or less sets `near` to a sixth of it, and a `near` of 0.12 or more sets `far` to six times it.
+`near` and `far` are in world units, like positions: metres divided by the scene's [GTE scaling](../editor/scene-settings.md#rendering). `near = 2` is 200 m at the default scaling. Given alone, a `far` that is not more than the clip's Near sets `near` to a sixth of it, and a `near` that is not less than the clip's Far sets `far` to six times it.
 
 - A clip that does not loop is not played when it starts beyond `far`: the call returns -1 and takes no voice.
 - A looping clip keeps its voice while it is out of range, and is heard again when the camera comes back.
