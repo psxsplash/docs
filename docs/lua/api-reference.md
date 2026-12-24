@@ -494,7 +494,7 @@ Camera.SetH(h)
 ```
 Set the projection H register. Clamped to 1-1024. Use this to change the field of view at runtime.
 
-The relationship between H and vertical FOV is: $\text{vFOV} = 2 \cdot \arctan\left(\frac{120}{H}\right)$
+The vertical field of view is `2 * arctan(120 / H)`.
 
 | H | Approx. Vertical FOV |
 |---|-----|
