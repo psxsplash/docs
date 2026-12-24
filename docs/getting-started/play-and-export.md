@@ -100,6 +100,9 @@ Disc options are in the scene settings under **Disc** (select nothing to see the
 | **Volume label** | The disc's volume name, up to 31 characters. Empty uses the scene name. |
 | **Licence** | The licence data in the disc's first 16 sectors. **None** boots in emulators and on modded consoles. **psxsplash** uses the psxsplash licence; the boot logo reads "Created with psxsplash". **Choose file...** takes your own licence file. A retail console's BIOS checks this before booting. |
 
+!!! note "Japanese and European PSone BIOSes"
+    In pcsx-redux, a disc with the psxsplash licence stops at the Sony screen on the Japanese BIOSes and on the European PSone's (4.4E and 4.5E): they refuse a logo that is not Sony's. It boots on the American BIOSes and on the other European ones. This has not been measured on a console.
+
 The image runs in any PS1 emulator, or burn it to a CD-R for a console that boots burned discs.
 
 !!! note "No CD-DA tracks"
