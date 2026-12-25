@@ -33,6 +33,22 @@ Audio.Stop(channel)
 
 See the [`Audio` API](../lua/api-reference.md#audio).
 
+## Sound banks
+
+A scene's own clips all sit in sound RAM for as long as the scene runs. A sound bank is a set of clips that is only there while it is loaded, so a level can swap its ambience, or a dialogue scene its voice lines, inside the 512 KB.
+
+Make banks in **Project Settings > Sound banks**: **Add bank**, name it, then **Add clip** from the project's audio files. Each clip has the name Lua plays it by, a sample rate and a loop switch. Names are letters, digits, `_` and `-`, up to 15. The bank's size shows beside its name.
+
+A scene loads banks with it from its own **Sound banks** section in the scene inspector: switch on the banks it should start with. Lua loads and unloads the rest:
+
+```lua
+Audio.LoadBank("forest")
+Audio.Play("forest/bird")
+Audio.UnloadBank("forest")
+```
+
+Up to 8 banks are loaded at once, in the sound RAM the scene's clips, its reverb and a playing [song](#songs) leave. The export warns when a scene preloads a bank that is missing or does not fit. See the [`Audio` API](../lua/api-reference.md#sound-banks).
+
 ## Songs
 
 A song is a **FastTracker 2 module** (`.xm`), or a ProTracker one (`.mod`), written in any tracker. It plays on the sound chip from its own small samples, so it takes far less than a recording: a few KB of patterns in main RAM, and its samples in sound RAM.
@@ -48,7 +64,7 @@ end
 The song plays on through `Scene.Load`, and asking for the one that already plays changes nothing, so every scene can ask for its own.
 
 - A song takes one voice per channel, from voice 0. `Audio.Play` uses the others: an 8-channel song leaves 16.
-- Its samples sit below the sound RAM kept for reverb, and share the rest with the scene's clips. A song that would land on the scene's clips does not play, and a clip that would land on the song is not loaded; the log says so for both. The **SPU RAM** and **RAM** meters count the project's largest song in every scene, since it may be playing there.
+- Its samples sit below the sound RAM kept for reverb, and share the rest with the scene's clips and the loaded [sound banks](#sound-banks). A song that would land on either does not play, and a clip or bank that would land on the song is not loaded; the log says so for both. The **SPU RAM** and **RAM** meters count the project's largest song in every scene, since it may be playing there.
 - Changing song reads the disc for a moment. Do it as a scene starts.
 
 See the [`Music` API](../lua/api-reference.md#music).

@@ -741,7 +741,7 @@ UI.IsCanvasVisible(nameOrIndex)          -- Check visibility -> boolean
 UI.FindElement(canvasIndex, name)        -- Find element by name -> handle or -1
 UI.GetElementCount(canvasIndex)          -- Number of elements in canvas
 UI.GetElementByIndex(canvasIndex, i)     -- Get element by position -> handle
-UI.GetElementType(handle)               -- 0=Image, 1=Box, 2=Text, 3=Progress, 4=Line
+UI.GetElementType(handle)               -- 0=Image, 1=Box, 2=Text, 3=Progress, 4=Line, 5=Triangle
 ```
 
 ### Visibility
@@ -861,10 +861,31 @@ Play a clip. Returns channel number (0-23) or -1 if all voices busy.
 - `pan`: 0-127, where 0=left, 64=center, 127=right (default 64)
 
 ```lua
-Audio.Find(name)         -- Find clip by name -> index or nil
+Audio.Find(name)         -- Find clip by name -> handle or nil
+Audio.Find(clip, bank)   -- Find a sound bank's clip -> handle or nil
 Audio.Stop(channel)      -- Stop a specific channel
 Audio.SetVolume(channel, volume, pan)  -- Adjust mid-playback; without pan it goes back to the center
 Audio.StopAll()          -- Stop all channels
+```
+
+A name alone looks in the scene's clips first, then in the loaded [sound banks](../editor/audio.md#sound-banks); `"bank/clip"` looks in that bank only. A scene clip's handle is its index.
+
+### Sound banks
+
+```lua
+Audio.LoadBank(name)      -- true when loaded (or already was)
+Audio.UnloadBank(name)    -- true when a bank of that name was loaded
+Audio.IsBankLoaded(name)  -- true or false
+```
+
+`Audio.LoadBank` reads the bank off the disc while the game waits, so call it between rooms or at a fade. It returns `false`, and prints why, when the bank is not on the disc, does not fit in sound RAM, 8 banks are already loaded, or CD music, a movie or world streaming has the drive. Banks the scene preloads have none of those limits on the drive. `Audio.UnloadBank` stops the bank's voices; its handles then play nothing and `Audio.Play` returns -1. Bank names ignore case. Loaded banks go when the scene does.
+
+```lua
+if Audio.LoadBank("forest") then
+    Audio.Play("forest/bird", 100)
+end
+-- later
+Audio.UnloadBank("forest")
 ```
 
 ### Sounds with a place in the scene
