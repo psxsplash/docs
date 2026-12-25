@@ -17,7 +17,7 @@ Step-by-step builds for common game mechanics. Each starts from the courtyard ex
 ## Before you start
 
 - A scene with a **Player** and floors with a **Static** collider, so Play lets you walk.
-- [Fixed-point math](../lua/fixed-point.md): there are no decimal literals.
+- [Fixed-point math](../lua/fixed-point.md): why `1/2` is 0 and `0.5` is a half.
 
 ## Conventions
 

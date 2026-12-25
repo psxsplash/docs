@@ -84,4 +84,4 @@ end
 
 ## Fixed-point numbers
 
-The PS1 has no floating-point unit, so a decimal like `0.5` is not a number in these scripts. Read [Fixed-Point Math](../lua/fixed-point.md) first. The compile check accepts what the compiler accepts, so it will not flag a script that does the wrong arithmetic.
+The PS1 has no floating-point unit. `0.5` is a fixed-point number in these scripts, and `1/2`, two whole numbers, is 0. Read [Fixed-Point Math](../lua/fixed-point.md) first: the compile check does not flag a script that does the wrong arithmetic.

@@ -148,7 +148,7 @@ Get the Y-axis rotation as an angle in pi-units.
 ```lua
 Entity.SetRotationY(object, angle)
 ```
-Set the Y-axis rotation. Angle is in pi-units (1 = 180 degrees, `FixedPoint.new(1) / 2` = 90 degrees).
+Set the Y-axis rotation. Angle is in pi-units (1 = 180 degrees, `0.5` = 90 degrees).
 
 ```lua
 Entity.SetRotation(object, vec3)
@@ -169,7 +169,7 @@ Entity.GetUp(object)        -- local +Y in world space
 -- Spawn something 2 units in front of an object
 local fwd = Entity.GetForward(self)
 local pos = Entity.GetPosition(self)
-local spawnPos = Vec3.add(pos, Vec3.mul(fwd, FixedPoint.new(2)))
+local spawnPos = Vec3.add(pos, Vec3.mul(fwd, 2))
 ```
 
 ### Local Movement
@@ -188,7 +188,7 @@ Entity.MoveDown(object, step)
 ```lua
 -- Drive an object forward along its facing each frame
 function onUpdate(self, dt)
-    Entity.MoveForward(self, FixedPoint.new(1) / 32)
+    Entity.MoveForward(self, 0.03)
 end
 ```
 
@@ -234,7 +234,7 @@ Snap `child` to `parent`: the child is placed at the parent's position plus `off
 -- Keep a "held item" attached to a character's hand bone offset
 function onUpdate(self, dt)
     local hand = Entity.Find("Character")
-    Entity.SetParent(hand, self, Vec3.new(FixedPoint.new(0), FixedPoint.new(1), FixedPoint.new(0)))
+    Entity.SetParent(hand, self, Vec3.new(0, 1, 0))
 end
 ```
 
@@ -281,8 +281,7 @@ local b = Vec3.new(0, 1, 0)
 local sum = Vec3.add(a, b)           -- {1, 1, 0}
 local cross = Vec3.cross(a, b)       -- {0, 0, 1}
 local dot = Vec3.dot(a, b)           -- 0
-local one = FixedPoint.new(1)
-local mid = Vec3.lerp(a, b, one / 2) -- {0.5, 0.5, 0}
+local mid = Vec3.lerp(a, b, 0.5)     -- {0.5, 0.5, 0}
 local dist = Vec3.distance(a, b)     -- ~1.41
 ```
 
@@ -325,8 +324,7 @@ twice.
 Input.SetAnalogDeadZone(x)
 Input.GetAnalogDeadZone()
 ```
-The threshold for every player, from 0 to 1 (1 is the stick at its edge; fractions are
-FixedPoint, such as `FixedPoint.new(1) / 2`). The scene's default is **Stick buttons** on
+The threshold for every player, from 0 to 1 (1 is the stick at its edge). The scene's default is **Stick buttons** on
 its Player component, 0.5 unless changed; `SetAnalogDeadZone(nil)` goes back to 0.5.
 
 ### Players
@@ -917,7 +915,7 @@ Play a clip from a place in the scene, as heard from the camera: it gets quieter
     - `pan`: `false` keeps the sound in the middle (default `true`)
 
 ```lua
-local METRE = FixedPoint.new(1) / 100     -- at a GTE scaling of 100
+local METRE = 0.01     -- at a GTE scaling of 100
 
 local growl = Audio.PlayAt("growl", self, {
     near = 2 * METRE, far = 12 * METRE, volume = 100, falloff = "squared"
@@ -1203,7 +1201,7 @@ Supported value types inside the table: `nil`, booleans, integers, strings, **ne
 ```lua
 local ok, err = MemCard.Save(0, "slot1", {
     level = 3,
-    hp = FixedPoint.new(100),
+    hp = 99.5,
     name = "HERO",
     flags = { door1 = true, bossDead = false },
 })
@@ -1500,8 +1498,7 @@ local hand = SkinnedAnim.GetBone("Hero", "hand_r")
 if hand then Entity.SetPosition(Entity.Find("Sword"), hand) end
 
 -- A muzzle point 0.1 units along the hand bone's Y axis, and the gun held at a quarter turn.
-local one = FixedPoint.new(1)
-local muzzle, rot = SkinnedAnim.GetBone("Hero", "hand_r", Vec3.new(0, one / 10, 0), Vec3.new(0, 0, one / 2))
+local muzzle, rot = SkinnedAnim.GetBone("Hero", "hand_r", Vec3.new(0, 0.1, 0), Vec3.new(0, 0, 0.5))
 ```
 
 Objects placed from `GetBone` in `onUpdate` draw one frame behind the skinned mesh, because the skin pose is computed before `onUpdate` runs.
@@ -1675,7 +1672,7 @@ PSXMath.Min(a, b)                  -- Minimum
 PSXMath.Max(a, b)                  -- Maximum
 ```
 
-With whole numbers only, the result is a whole number. With a FixedPoint among the arguments the result is a FixedPoint, except for `Sign`, which always gives a whole number. A fraction such as `t` in Lerp must be a FixedPoint: `PSXMath.Lerp(0, 10, FixedPoint.new(1) / 2)` is 5.
+With whole numbers only, the result is a whole number. With a FixedPoint among the arguments the result is a FixedPoint, except for `Sign`, which always gives a whole number. `PSXMath.Lerp(0, 10, 0.5)` is a FixedPoint of 5.
 
 ### Trigonometry
 
@@ -1744,19 +1741,17 @@ Returns from min inclusive to max inclusive
 
 ## FixedPoint
 
-Create fixed-point numbers explicitly.
+A number with a point in it, like `0.5`, is a [fixed-point number](fixed-point.md). These make one from whole numbers a script works out.
 
 ```lua
-FixedPoint.new(integer)
+FixedPoint.new(integer, fraction)
 ```
-Creates a fixed-point value from an integer. `FixedPoint.new(1)` = 1.0.
-
-Useful for creating precise step sizes:
+`integer` plus `fraction` in 1/4096ths, 0 when left out: `FixedPoint.new(1, 2048)` is 1.5.
 
 ```lua
-local one = FixedPoint.new(1)
-local step = one / 64   -- Very small step (~0.015)
+FixedPoint.newFromRaw(n)
 ```
+The number of `n` 1/4096ths: `FixedPoint.newFromRaw(2048)` is 0.5.
 
 ---
 
@@ -1845,9 +1840,8 @@ local x, z = Actor.GetPositionXZ(actor)
 The same position as **two plain integers**, in pixels, on the ground plane.
 
 !!! tip "Prefer GetPositionXZ in per-frame code"
-    `GetPosition` builds four Lua tables per call (the vector, plus a FixedPoint
-    for each component). Called for every actor every frame that is thousands of
-    short-lived tables a second for the collector to deal with on a 33MHz CPU.
+    `GetPosition` builds a Lua table per call. Called for every actor every frame
+    that is thousands of short-lived tables a second for the collector to deal with on a 33MHz CPU.
     `GetPositionXZ` allocates nothing.
 
 ### Navigation

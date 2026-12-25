@@ -51,7 +51,7 @@ The event hats are the same events as in Lua: **when created** is `onCreate`, **
 
 **Make a variable** in the Variables panel, type its name and pick its kind: **Number**, **True-false** or **Text**. A variable belongs to this script. Names take letters, digits and `_` and cannot start with a digit; names that would clash with Lua keywords, the API tables or the event function names are refused.
 
-Numbers with decimals are fine in blocks. The generated Lua writes `0.5` as a fixed-point value for you; see [Fixed-Point Math](../lua/fixed-point.md).
+Numbers with decimals are fine in blocks, from -524287.9998 to 524287.9998. They are [fixed-point numbers](../lua/fixed-point.md) in the generated Lua.
 
 ## Convert to Lua
 

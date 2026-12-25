@@ -4,73 +4,47 @@ description: "Fixed-point math in psxsplash Lua: the PS1 has no floating point, 
 
 # Fixed-Point Math
 
-This is the most important page if you are writing Lua for psxsplash. **The PS1 has no floating-point unit**, so all math uses fixed-point integers.
+The PS1 has no floating-point unit. psxsplash's Lua has two kinds of numbers instead:
+
+| You write | You get |
+|-----------|---------|
+| `1`, `42`, `-7` | A **whole number**, from -2147483648 to 2147483647 |
+| `0.5`, `1.25`, `1.0`, `-.75` | A **FixedPoint**: a number with a fraction, in steps of 1/4096, from -524288 to just under 524288 |
 
 ## The Rules
 
-1. **Never write decimal literals.** `0.5`, `1.5`, `3.14` - none of these work.
-2. **Plain integer division does NOT give you fractions.** `1/2` equals `0`, not `0.5`. This is integer division.
-3. **Use `FixedPoint.new()` for ALL fractional values.** This is the only way to create non-integer numbers.
-4. **All API functions accept and return fixed-point numbers.** Positions, rotations, distances - everything.
-
-## How It Works
-
-Numbers in psxsplash Lua are **20.12 fixed-point integers**:
-
-- 20 bits for the integer part
-- 12 bits for the fractional part
-- Scale factor: **4096** (4096 = 1.0 internally)
-- Range: approximately -524288 to +524287
-
-You don't need to think about the internal representation. Just follow the rules above.
-
-## Creating Fractional Values
-
-The **only** way to get a fractional value is through `FixedPoint.new()`:
-
-```lua
--- Create a FixedPoint value and divide it
-local one = FixedPoint.new(1)
-local half = one / 2              -- 0.5
-local quarter = one / 4           -- 0.25
-local threeQuarters = one * 3 / 4 -- 0.75
-local step = one / 64             -- ~0.015625
-local small = one / 16            -- 0.0625
-```
+1. **Write the point when you want a fraction.** `0.5` is a half.
+2. **Two whole numbers divide to a whole number.** `1/2` equals `0`. Write `1.0 / 2` or `0.5`.
+3. **All API functions take both**, unless their description says otherwise. Positions, rotations and distances come back as FixedPoints.
 
 !!! danger "Common Mistake"
     ```lua
-    -- WRONG: These all equal 0!
-    local half = 1/2        -- Integer division: 0
-    local frac = 5/4        -- Integer division: 1
-    local tiny = 1/64       -- Integer division: 0
-    local bad = 0.5         -- Float literal: doesn't work
+    -- WRONG: two whole numbers
+    local half = 1/2          -- 0
+    local frac = 5/4          -- 1
+    local tiny = 1/64         -- 0
 
-    -- CORRECT: Use FixedPoint.new()
-    local one = FixedPoint.new(1)
-    local half = one / 2    -- Proper fixed-point 0.5
-    local frac = one * 5 / 4  -- Proper fixed-point 1.25
-    local tiny = one / 64   -- Proper fixed-point ~0.016
+    -- CORRECT
+    local half = 0.5
+    local frac = 1.25
+    local tiny = 1.0/64       -- 0.015625
     ```
+    There is no error and no warning for `1/2`: the script runs with a 0 in it.
 
-## Whole Numbers Are Fine
+## How It Works
 
-Plain integers work as-is for whole numbers:
+A FixedPoint is a 32-bit integer that counts 1/4096ths: 20 bits for the whole part and 12 for the fraction. `1.0` is 4096 of them. What you write is rounded to the nearest one, so `0.1` is 410/4096, about 0.1001.
 
-```lua
-local ten = 10          -- This is fine
-local zero = 0          -- This is fine
-local big = 1000        -- This is fine
-```
+Printing one shows three decimals, or none when it has no fraction: `print(1.0)` shows `1`.
 
-You only need `FixedPoint.new()` when you need a value with a fractional part.
+A point is all there is: `1.5e3` and `0x1.8` are errors ("malformed number"), and so is `600000.5`, which is too large.
 
 ## Mixing the Two
 
 A whole number can stand on either side of a FixedPoint, in arithmetic and in comparisons:
 
 ```lua
-local half = FixedPoint.new(1) / 2
+local half = 0.5
 
 local a = 1 - half        -- 0.5
 local b = 3 * half        -- 1.5
@@ -78,67 +52,63 @@ if 0 < half then end      -- true
 ```
 
 !!! warning "`==` never matches a whole number"
-    `half == 0` is false for every FixedPoint, also for one that is zero: Lua doesn't compare a table with a number. Write `half:raw() == 0`, or compare with `FixedPoint.new(0)`.
+    `half == 0` is false for every FixedPoint, also for one that is zero. Write `half == 0.0`.
 
-Two functions turn a FixedPoint back into a plain number:
+Two functions turn a FixedPoint back into a whole number:
 
 | Call | Result | For 1.75 |
 |------|--------|----------|
 | `x:toNumber()` | The nearest whole number | `2` |
 | `x:raw()` | The value in 1/4096ths | `7168` |
 
-`FixedPoint.newFromRaw(n)` goes the other way, from 1/4096ths to a FixedPoint.
+The other way, `n + 0.0` makes a FixedPoint of a whole number, and `FixedPoint.newFromRaw(n)` one of 1/4096ths.
+
+A `for i = first, last, step` loop counts in whole numbers only.
 
 ## Rotation Values
 
 Rotations use **pi-units**: 1024 internal units = pi radians = 180 degrees.
 
-| Angle | Lua Value | How to Write |
-|-------|-----------|-------------|
-| 0 | `0` | `0` |
-| 45 degrees | 0.25 pi | `FixedPoint.new(1) / 4` |
-| 90 degrees | 0.5 pi | `FixedPoint.new(1) / 2` |
-| 180 degrees | 1 pi | `1` |
-| 270 degrees | 1.5 pi | `FixedPoint.new(3) / 2` |
-| 360 degrees | 2 pi | `2` |
+| Angle | How to Write |
+|-------|-------------|
+| 0 | `0` |
+| 45 degrees | `0.25` |
+| 90 degrees | `0.5` |
+| 180 degrees | `1` |
+| 270 degrees | `1.5` |
+| 360 degrees | `2` |
 
 ```lua
-local one = FixedPoint.new(1)
-
 -- Rotate 90 degrees
-Entity.SetRotationY(self, one / 2)
+Entity.SetRotationY(self, 0.5)
 
--- Add 180 degrees to current rotation (1 is a whole number, fine as-is)
+-- Add 180 degrees to the current rotation
 local rot = Entity.GetRotationY(self)
 Entity.SetRotationY(self, rot + 1)
 
 -- Small rotation
-Entity.SetRotationY(self, rot + one / 64)
+Entity.SetRotationY(self, rot + 0.015)
 ```
 
 ## Math Functions
 
-Math functions work with whole numbers and with FixedPoints. Remember to use `FixedPoint.new()` for fractional arguments:
+Math functions work with whole numbers and with FixedPoints:
 
 ```lua
-local one = FixedPoint.new(1)
-
 -- PSXMath utilities
 local clamped = PSXMath.Clamp(value, 0, 100)
-local lerped = PSXMath.Lerp(0, 10, one / 2)   -- Interpolate halfway: a FixedPoint of 5
+local lerped = PSXMath.Lerp(0, 10, 0.5)       -- Interpolate halfway: a FixedPoint of 5
 local sign = PSXMath.Sign(-42)                  -- Result: -1
 local abs = PSXMath.Abs(-7)                     -- Result: 7
 ```
 
 ## Vec3 Operations
 
-Vectors are tables with `x`, `y`, `z` fields. Fractional components require FixedPoint:
+Vectors are tables with `x`, `y`, `z` fields. Each can be a whole number or a FixedPoint:
 
 ```lua
-local one = FixedPoint.new(1)
-
 local pos = Vec3.new(10, 0, 5)
-local dir = Vec3.new(one / 2, 0, one / 2)
+local dir = Vec3.new(0.5, 0, 0.5)
 
 local sum = Vec3.add(pos, dir)
 local dist = Vec3.distance(pos, Vec3.new(0, 0, 0))
@@ -158,11 +128,5 @@ Debug.Log("Position: " .. pos.x .. ", " .. pos.y .. ", " .. pos.z)
 !!! tip "onUpdate dt is fixed-point"
     The `dt` parameter passed to `onUpdate(self, dt)` is a 4.12 fixed-point value where 4096 = one 30fps frame. To scale a movement by dt: `local scaled = step * dt / 4096`.
 
-!!! warning "Integer division is silent"
-    `1/2` silently evaluates to `0`. There's no error, no warning. Your code runs, but with wrong values. Always use `FixedPoint.new()` for fractions.
-
 !!! warning "Integer overflow"
     Very large multiplications can overflow the 32-bit fixed-point range. Keep intermediate values reasonable.
-
-!!! warning "Reuse your FixedPoint local"
-    Create `local one = FixedPoint.new(1)` once at the top of your script or function, then derive all fractions from it. Don't call `FixedPoint.new()` inside hot loops.
