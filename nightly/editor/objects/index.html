@@ -2641,6 +2641,7 @@
 <h2 id="transform">Transform<a class="headerlink" href="#transform" title="Permanent link">&para;</a></h2>
 <p><strong>Position</strong> in metres and <strong>Rotation</strong> in degrees, both relative to the parent, and <strong>Scale</strong> per axis. Drag the viewport gizmo or type values. At export, positions are divided by the scene's <strong>GTE scaling</strong> (see <a href="../scene-settings/#rendering">Scene Settings</a>) into PS1 units, so everything has to sit within 8 x the scaling of the origin: 800 m at the default of 100.</p>
 <p><strong>Start active</strong> off ships the object switched off. Its meshes are not drawn until a script calls <code>Entity.SetActive(object, true)</code>; its lights still bake.</p>
+<p><strong>Hidden</strong>, on an object with a mesh, leaves it out of the picture only. It still collides, triggers and runs its script: an invisible wall. A script shows it with <code>Entity.SetVisible(object, true)</code>. The Scene view draws its box.</p>
 <h3 id="spawn-pools">Spawn pools<a class="headerlink" href="#spawn-pools" title="Permanent link">&para;</a></h3>
 <p><strong>Pool</strong>, on the same row, makes the object a spawn pool: the scene is exported with that many copies of it, all switched off, for scripts to take out with <a href="../../lua/api-reference/#spawn-pools"><code>Scene.Spawn</code></a>. <strong>Off</strong> (0) is a normal object, 255 is the most. <strong>Pool name</strong> is what scripts call it by; left empty it is the object's name.</p>
 <ul>
