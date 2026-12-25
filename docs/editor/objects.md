@@ -51,7 +51,7 @@ New objects appear in front of the camera, after the selected object. Dropping a
 
 ### Mesh
 
-Draws a model. **Model** is the `.mesh` file (or pick a `.glb`, `.gltf`, `.fbx`, `.obj` or `.blend` to import one); then one **Texture** and colour per material, **Lighting** and **Smooth normals**. See [Materials & Bit Depth](materials.md) and [Lighting](lighting.md).
+Draws a model. **Model** is the `.mesh` file (or pick a `.glb`, `.gltf`, `.fbx`, `.obj` or `.blend` to import one); then one **Texture** and colour per material, **Lighting**, **Runtime lighting** and **Smooth normals**. See [Materials & Bit Depth](materials.md) and [Lighting](lighting.md).
 
 #### Face camera
 
