@@ -1355,6 +1355,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fonts-and-the-project-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonts and the project file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#render-buffers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2288,6 +2299,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fonts-and-the-project-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonts and the project file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#render-buffers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2416,6 +2438,10 @@
 <p>A map of the 1024 x 512 VRAM: the two framebuffers, the font column (x 960) and the texture atlases. <strong>Prohibited areas</strong> are rectangles you drag out for textures and palettes to stay out of, for example to keep room for something your game draws itself. Without any, the packer may use all of VRAM except the framebuffers and x 960.</p>
 <h2 id="disc">Disc<a class="headerlink" href="#disc" title="Permanent link">&para;</a></h2>
 <p><strong>Volume label</strong> and <strong>Licence</strong> for exported disc images. See <a href="../../getting-started/play-and-export/#export-a-disc-image">Play, Hardware and Discs</a>.</p>
+<h2 id="fonts-and-the-project-file">Fonts and the project file<a class="headerlink" href="#fonts-and-the-project-file" title="Permanent link">&para;</a></h2>
+<p>A project made with a current SplashEdit has one file at its top, <code>&lt;folder&gt;.psxsplashproj</code>, that holds the build list, the VRAM areas, the disc and player settings, and the fonts scenes share. Open it with <strong>File &gt; Open...</strong>, drop it on the window, or double-click it: on Linux once <code>install-desktop-entry.sh</code> has run, on macOS once SplashEdit has been started, on Windows after picking <code>splashedit.exe</code> in <strong>Open with</strong> once.</p>
+<p>An older project keeps the same settings in <code>scenes.list</code>, <code>disc.json</code>, <code>vram.json</code> and <code>player.json</code>, and goes on working. <strong>Make a project file</strong>, at the bottom of the Project settings tab, moves them into one file. Everyone who works on the project then needs a SplashEdit from after that change.</p>
+<p><strong>Fonts</strong> lists the fonts scenes share. A scene shares one with the link button in its <a href="../ui-canvas/">Scene fonts</a>, and another scene adds it there with <strong>From project</strong>. A change to a shared font reaches every scene that has it once the scene you made it in is saved. The <strong>x</strong> stops sharing a font, and each scene that has it keeps a copy.</p>
 <h2 id="render-buffers">Render buffers<a class="headerlink" href="#render-buffers" title="Permanent link">&para;</a></h2>
 <p>Two sizes the console allocates for drawing. Both start at <strong>auto</strong>, sized from the scene; type a number to override, and the undo arrow goes back to auto.</p>
 <table>
