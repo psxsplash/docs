@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="How to give characters and objects a blob shadow in a psxsplash PS1 game, what it costs per frame, and which warnings to expect.">
+        <meta name="description" content="How to give characters and objects a blob or silhouette shadow in a psxsplash PS1 game, what each costs per frame, and which warnings to expect.">
       
       
       
@@ -63,7 +63,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="psxsplash Documentation">
 <meta property="og:title" content="Shadows - Editor - psxsplash docs (PS1 game maker)">
-<meta property="og:description" content="How to give characters and objects a blob shadow in a psxsplash PS1 game, what it costs per frame, and which warnings to expect.">
+<meta property="og:description" content="How to give characters and objects a blob or silhouette shadow in a psxsplash PS1 game, what each costs per frame, and which warnings to expect.">
 <meta property="og:url" content="https://psxsplash.github.io/docs/nightly/editor/shadows/">
 <meta property="og:image" content="https://psxsplash.github.io/img/banner.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -918,6 +918,17 @@
     <span class="md-ellipsis">
       
         Turning one on
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-a-silhouette-falls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where a silhouette falls
       
     </span>
   </a>
@@ -2123,6 +2134,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#where-a-silhouette-falls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where a silhouette falls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#on-the-console" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2165,9 +2187,13 @@
 
 
 <h1 id="shadows">Shadows<a class="headerlink" href="#shadows" title="Permanent link">&para;</a></h1>
-<p>A <strong>blob shadow</strong> is a soft dark disc on the ground under an object, the shadow most PS1 games used to show where a character is and how high it jumps.</p>
+<p>An object can darken the ground under it in one of two ways:</p>
+<ul>
+<li>A <strong>blob</strong> is a soft dark disc, the shadow most PS1 games used to show where a character is and how high it jumps.</li>
+<li>A <strong>silhouette</strong> is the object's own shape lying on the ground, thrown away from the light. On an animated character it moves with the animation.</li>
+</ul>
 <h2 id="turning-one-on">Turning one on<a class="headerlink" href="#turning-one-on" title="Permanent link">&para;</a></h2>
-<p>Select an object with a mesh. In the <strong>Mesh</strong> section, set <strong>Shadow</strong> to <strong>Blob</strong>.</p>
+<p>Select an object with a mesh. In the <strong>Mesh</strong> section, set <strong>Shadow</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -2178,34 +2204,46 @@
 <tbody>
 <tr>
 <td><strong>Shadow</strong></td>
-<td><strong>Off</strong> or <strong>Blob</strong>.</td>
+<td><strong>Off</strong>, <strong>Blob</strong> or <strong>Silhouette</strong>.</td>
 </tr>
 <tr>
 <td><strong>Size</strong></td>
-<td>Radius of the blob when the object is on the ground, in metres. Switching to Blob sets it from the size of the object; type a value to change it.</td>
+<td>Blob only. Its radius when the object is on the ground, in metres. Switching to Blob sets it from the size of the object; type a value to change it.</td>
 </tr>
 <tr>
 <td><strong>Darkness</strong></td>
-<td>How much the blob darkens the ground at its centre, from 0 (no change) to 100 (black). It fades out toward the rim.</td>
+<td>How much the shadow darkens the ground, from 0 (no change) to 100 (black). A blob is this dark at its centre and fades out toward the rim.</td>
 </tr>
 </tbody>
 </table>
-<p>The Scene view shows each blob under the object, at the size you set.</p>
+<p>The Scene view shows each shadow under the object.</p>
+<h2 id="where-a-silhouette-falls">Where a silhouette falls<a class="headerlink" href="#where-a-silhouette-falls" title="Permanent link">&para;</a></h2>
+<ul>
+<li>With no other light near, it falls away from the scene's strongest <strong>Directional</strong> light that is switched on. Without one it falls straight down.</li>
+<li>Point lights with <a href="../lighting/#runtime-lights">Runtime</a> on pull it away from themselves as the object comes into their range, more the closer it is. Moving, dimming or switching such a light from Lua moves the shadow with it.</li>
+<li>Lights that are only baked do not move it.</li>
+<li>A very low light casts as if it stood higher, so a shadow is never longer than two to three times the height of the object.</li>
+<li>It lies on the floor under the object only: it does not climb walls or drop off steps.</li>
+<li>A floor with a shiny or semi-transparent material does not show it on the console. Use a blob there.</li>
+<li>Where two silhouettes cross, the ground darkens once.</li>
+<li>The transparent parts of a texture are not seen: a flat card with a picture of a tree casts the shape of the card. Use a blob for those.</li>
+</ul>
 <h2 id="on-the-console">On the console<a class="headerlink" href="#on-the-console" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The blob lies on the <a href="../navigation-rooms/">navigation floor</a> under the object and tilts with it on ramps.</li>
-<li>An object that starts off the nav floor and does not move gets a flat blob under the bottom of its bounds. An object that has moved off the nav floor has no blob until it is over the nav floor again.</li>
-<li>The blob shrinks and fades as the object rises, down to zero at 2.5 m above the ground.</li>
+<li>The shadow lies on the <a href="../navigation-rooms/">navigation floor</a> under the object and tilts with it on ramps.</li>
+<li>An object that starts off the nav floor and does not move gets a flat shadow under the bottom of its bounds. An object that has moved off the nav floor has none until it is over the nav floor again.</li>
+<li>It fades as the object rises, down to nothing at 2.5 m above the ground. A blob also shrinks.</li>
 <li>It fades out near walk-off edges and in <a href="../scene-settings/">fog</a>.</li>
-<li>The console subtracts the blob's colour from the ground, so blobs show most on bright ground.</li>
-<li>The blob is an eight-sided fan. Very large blobs show their corners.</li>
-<li>At most <strong>32</strong> blobs per scene. Export lists the extra ones in a warning and skips them.</li>
+<li>The console subtracts the shadow's colour from the ground, so shadows show most on bright ground.</li>
+<li>A blob is an eight-sided fan. Very large blobs show their corners.</li>
+<li>At most <strong>32</strong> shadows per scene. Export lists the extra ones in a warning and skips them.</li>
 </ul>
-<p>Each blob costs a little frame time. With no blobs in a scene the frame time is the same as without the feature.</p>
+<p>A blob takes under 1 ms of a frame, which has 33 ms at 30 frames per second. A silhouette draws the object's triangles a second time, flat and without its texture: on a console, three of them, two crates of 12 triangles and a figure of 24, took 5 ms together. Keep it for the player and a few characters or props with few triangles. A mesh without holes or open edges is cheaper, as its triangles facing away from the light are left out. With no shadows in a scene the frame time is the same as without the feature.</p>
 <h2 id="warnings">Warnings<a class="headerlink" href="#warnings" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>"its Blob shadow has no navigation floor under it where the scene starts"</strong>: the object starts off the nav floor, so its blob is flat under the object until the object moves over the nav floor. Move the object, or keep it for a prop that stands in a gap of the nav floor.</li>
-<li><strong>"the scene has more blob shadows than the PS1 draws"</strong>: set some to Off.</li>
+<li><strong>"its Blob shadow has no navigation floor under it where the scene starts"</strong> (or Silhouette): the object starts off the nav floor, so its shadow is flat under the object until the object moves over the nav floor. Move the object, or keep it for a prop that stands in a gap of the nav floor.</li>
+<li><strong>"the scene has more shadows than the PS1 draws"</strong>: set some to Off.</li>
+<li><strong>"world streaming cuts it into parts, so it gets a Blob shadow instead of a Silhouette"</strong>: the object is a large mesh the game loads piece by piece. Its pieces would darken the ground twice where they overlap.</li>
 </ul>
 
 

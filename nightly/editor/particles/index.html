@@ -2395,7 +2395,7 @@
 </ul>
 <p>Renaming a sprite sheet or an animation does <strong>not</strong> update the emitters that use it: they show the "no such sheet" warning and the build fails until you pick again. Renaming the emitter's object does not update the names in your Lua scripts or Blocks either.</p>
 <h2 id="how-it-is-drawn">How it is drawn<a class="headerlink" href="#how-it-is-drawn" title="Permanent link">&para;</a></h2>
-<p>Particles are drawn after the 3D geometry and the blob shadows, each at its own depth, so geometry in front of a particle hides it and the other way round. A particle is left out when it is nearer than the camera's near plane, farther than the scene's draw distance or fog wall, or off screen. Its size on screen is its <strong>Size</strong> scaled by distance, between 1 and 256 pixels wide.</p>
+<p>Particles are drawn after the 3D geometry and the shadows, each at its own depth, so geometry in front of a particle hides it and the other way round. A particle is left out when it is nearer than the camera's near plane, farther than the scene's draw distance or fog wall, or off screen. Its size on screen is its <strong>Size</strong> scaled by distance, between 1 and 256 pixels wide.</p>
 <p>Known limits:</p>
 <ul>
 <li><strong>Not fogged before the fog wall.</strong> A particle is culled past the wall but keeps its full colour until then.</li>
