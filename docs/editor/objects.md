@@ -35,6 +35,8 @@ New objects appear in front of the camera, after the selected object. Dropping a
 
 **Start active** off ships the object switched off. Its meshes are not drawn until a script calls `Entity.SetActive(object, true)`; its lights still bake.
 
+**Hidden**, on an object with a mesh, leaves it out of the picture only. It still collides, triggers and runs its script: an invisible wall. A script shows it with `Entity.SetVisible(object, true)`. The Scene view draws its box.
+
 ### Spawn pools
 
 **Pool**, on the same row, makes the object a spawn pool: the scene is exported with that many copies of it, all switched off, for scripts to take out with [`Scene.Spawn`](../lua/api-reference.md#spawn-pools). **Off** (0) is a normal object, 255 is the most. **Pool name** is what scripts call it by; left empty it is the object's name.
