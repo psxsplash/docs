@@ -16,6 +16,7 @@ Sound effects and music are **audio clips**: WAV files the editor converts to th
 | **Source** | The WAV as it is, and the sound RAM the exported clip takes. |
 | **Name** | What scripts play it by. Starts as the object's name. |
 | **Sample rate** | The clip is resampled to this at export. Lower takes less sound RAM and sounds duller. 22050 is a good middle. |
+| **Near**, **Far** | For sounds with a place in the scene ([`Audio.PlayAt`](../lua/api-reference.md#sounds-with-a-place-in-the-scene)): full volume up to **Near**, silence from **Far** on, both in metres from the camera. The Scene view shows them as two rings around the selected object. A script can give its own. |
 | **Loop** | Plays again from the start when it ends, until stopped. |
 | **Trim silence** | Cuts the quiet part at the start, so the sound starts the moment it is triggered. |
 
