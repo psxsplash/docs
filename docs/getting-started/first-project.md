@@ -10,9 +10,9 @@ The editor opens the **courtyard** example on first launch: a walled yard with c
 
 The example lives inside the editor folder (`examples/courtyard`), and updating the editor replaces it. Before you change it, copy the `courtyard` folder somewhere of your own, then **File > Open...** (++ctrl+o++) and pick `courtyard.scene` in the copy.
 
-To start from nothing instead, use **File > New Project...** (++ctrl+n++) and pick an empty folder. The editor creates `meshes/`, `textures/` and `scripts/` in it and an empty scene named after the folder.
+To start from nothing instead, use **File > New Project...** (++ctrl+n++) and pick an empty folder. The editor creates `meshes/`, `textures/` and `scripts/` in it, an empty scene and a project file (`.psxsplashproj`), both named after the folder.
 
-A project is just a folder: one or more `.scene` files (JSON) and the meshes, textures, scripts and sounds they use, all referenced by paths relative to the folder. Scenes, meshes and block scripts are JSON text, so a project sits well in git.
+A project is just a folder: one or more `.scene` files, a [project file](../editor/scene-settings.md#fonts-and-the-project-file) with the settings they share, and the meshes, textures, scripts and sounds they use, all referenced by paths relative to the folder. Scenes, meshes, block scripts and the project file are JSON text, so a project sits well in git.
 
 ## Find your way around
 
