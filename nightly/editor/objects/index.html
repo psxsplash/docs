@@ -861,6 +861,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Mesh">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#face-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Face camera
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2359,6 +2376,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Mesh">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#face-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Face camera
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2619,6 +2653,42 @@
 <h2 id="components">Components<a class="headerlink" href="#components" title="Permanent link">&para;</a></h2>
 <h3 id="mesh">Mesh<a class="headerlink" href="#mesh" title="Permanent link">&para;</a></h3>
 <p>Draws a model. <strong>Model</strong> is the <code>.mesh</code> file (or pick a <code>.glb</code>, <code>.gltf</code>, <code>.fbx</code>, <code>.obj</code> or <code>.blend</code> to import one); then one <strong>Texture</strong> and colour per material, <strong>Lighting</strong> and <strong>Smooth normals</strong>. See <a href="../materials/">Materials &amp; Bit Depth</a> and <a href="../lighting/">Lighting</a>.</p>
+<h4 id="face-camera">Face camera<a class="headerlink" href="#face-camera" title="Permanent link">&para;</a></h4>
+<p><strong>Face camera</strong> draws the mesh turned to the camera at all times, so two triangles with a picture of a tree can stand in for the tree.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Off</strong></td>
+<td>The mesh is drawn the way you placed it.</td>
+</tr>
+<tr>
+<td><strong>Upright</strong></td>
+<td>It turns left and right only. For trees, posts, characters and anything else that stands on the ground.</td>
+</tr>
+<tr>
+<td><strong>Full</strong></td>
+<td>It also follows the camera's tilt, so it looks the same from above and below. For coins, glows, round fruit and smoke.</td>
+</tr>
+</tbody>
+</table>
+<p>The Scene view turns the mesh too, so what you see is what the game draws.</p>
+<ul>
+<li><strong>The front is the mesh's +Z side.</strong> That is the way a glTF model faces. If you see its back, or nothing at all, the model faces the other way: turn it round in your modelling program. Rotating the object does not help, as its rotation around Y does not show.</li>
+<li><strong>The object turns around its origin.</strong> Put the origin at the bottom centre of a tree.</li>
+<li><strong>Tilt and roll stay.</strong> Rotating the object around X or Z still leans the picture. Its rotation around Y does not show.</li>
+<li>Scripts, agents and colliders still use the object's own rotation: <code>Entity.GetForward</code> and <code>Entity.GetRotationY</code> return the way it was placed or last turned, not the way it is drawn.</li>
+<li>A mesh turns to match the direction the camera looks, not to point at the camera. A flat Full mesh is always square to the screen, so its texture does not warp. Upright is square to it while the camera is level.</li>
+<li><strong>Baked vertex</strong> lighting is averaged over all the directions the mesh can face. For the same brightness as the ground around it, or for a picture that has its shading painted in, use <strong>Flat</strong>.</li>
+<li>A <strong>Full</strong> mesh with a <a href="../shadows/">Blob shadow</a> needs a navigation floor under it. Without one the blob can end up below the ground. Export warns about it.</li>
+<li>The GPU still reads the picture's transparent texels. Crop the texture close to its content.</li>
+<li>A skinned mesh, a terrain or an object with a decal cannot turn. Export warns and draws it as placed.</li>
+</ul>
 <h3 id="collider">Collider<a class="headerlink" href="#collider" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
