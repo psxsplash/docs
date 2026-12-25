@@ -1,3 +1,7 @@
+---
+description: "Known issues in psxsplash: what does not work yet or behaves unexpectedly in PS1 scripting, the editor, the engine and the platform."
+---
+
 # Known Issues
 
 What does not work yet, or works differently than you would guess. Each item was checked against the current editor and engine source.
@@ -33,7 +37,7 @@ The UI tab picks from the scene's fonts but does not add them, and the nav bake'
 ## Engine
 
 ### A dynamic collider does not rotate
-Rotating an object from Lua does not recalculate its collision box. Position changes do.
+Rotating an object from Lua does not recalculate its collision box, nor its Hit box. Position changes do.
 
 ### No CD-DA from the editor
 The disc images the editor writes have one data track, and Play and Run on hardware use PCdrv. `Audio.PlayCDDA` has nothing to play. Use audio clips.

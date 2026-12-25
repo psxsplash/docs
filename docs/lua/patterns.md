@@ -1,3 +1,7 @@
+---
+description: "Lua code patterns from psxsplash for PS1 games, including dialogue, persistent data, health, cutscene triggers, scene portals and a free camera."
+---
+
 # Patterns & Best Practices
 
 Working code patterns for common game mechanics, with tested examples.
@@ -120,102 +124,70 @@ end
 
 ## Pattern: Dialogue System
 
-Build a dialogue system in the scene script, then call it from NPC scripts:
+The scene script owns the dialogue box, and each NPC script owns its lines. The [NPC Dialogue tutorial](../tutorials/npc-dialogue.md) builds the canvases for it.
 
-### Scene Script (Dialogue System)
+### Scene Script (Dialogue Box)
 
 ```lua
--- the scene script
-local dialogueCanvas = -1
-local dialogueText = -1
-local inDialogue = false
-local dialogueLines = {}
-local dialogueLine = 0
+local dialogue = -1
+local line = -1
 
 function onSceneCreationEnd()
-    dialogueCanvas = UI.FindCanvas("Dialogue")
-    if dialogueCanvas >= 0 then
-        dialogueText = UI.FindElement(dialogueCanvas, "DialogueText")
-        UI.SetCanvasVisible(dialogueCanvas, false)
-    end
+    dialogue = UI.FindCanvas("dialogue")
+    line = UI.FindElement(dialogue, "line")
 end
 
-function startDialogue(lines)
-    if inDialogue then return end
-    inDialogue = true
-    dialogueLines = lines
-    dialogueLine = 1
-    Controls.SetEnabledPlayer1(false)
-    UI.SetCanvasVisible(dialogueCanvas, true)
-    UI.SetText(dialogueText, dialogueLines[1])
+function showDialogue(text)
+    UI.SetText(line, text)
+    UI.SetCanvasVisible(dialogue, true)
 end
 
-function advanceDialogue()
-    if not inDialogue then return end
-    dialogueLine = dialogueLine + 1
-    if dialogueLine > #dialogueLines then
-        endDialogue()
-    else
-        UI.SetText(dialogueText, dialogueLines[dialogueLine])
-    end
+function hideDialogue()
+    UI.SetCanvasVisible(dialogue, false)
 end
 
-function endDialogue()
-    inDialogue = false
-    Controls.SetEnabledPlayer1(true)
-    UI.SetCanvasVisible(dialogueCanvas, false)
-end
-
-function isInDialogue()
-    return inDialogue
-end
-
--- Publish all
-_G.startDialogue = startDialogue
-_G.advanceDialogue = advanceDialogue
-_G.endDialogue = endDialogue
-_G.isInDialogue = isInDialogue
+_G.showDialogue = showDialogue
+_G.hideDialogue = hideDialogue
 ```
 
 ### NPC Script
 
 ```lua
--- an NPC object script
-local talked = false
-
-function onCreate(self)
-    talked = false
-end
+local lines = {
+    "Hello, traveler!",
+    "The gate is locked.",
+    "Look behind the crates."
+}
+local current = 0       -- the line on screen, 0 when not talking
+local pressed = false   -- a press waiting for onUpdate
 
 function onInteract(self)
-    if isInDialogue() then return end
-    Interact.SetEnabled(self, false)
-
-    if not talked then
-        talked = true
-        startDialogue({
-            "Hello, traveler!",
-            "Welcome to the world.",
-            "Press CROSS to continue."
-        })
-    else
-        startDialogue({
-            "Hello again!",
-            "Nothing new to say."
-        })
-    end
+    Interact.SetEnabled(self, false)       -- hides the prompt too
+    Controls.SetEnabledPlayer1(false)
+    pressed = true
 end
 
 function onButtonPress(self, button)
-    if not isInDialogue() then return end
-    if button == Input.CROSS then
-        advanceDialogue()
-        if not isInDialogue() then
-            Interact.SetEnabled(self, true)
-        end
+    if current > 0 and button == Input.CROSS then pressed = true end
+end
+
+function onUpdate(self, dt)
+    if not pressed then return end
+    pressed = false
+    current = current + 1
+    if current <= #lines then
+        showDialogue(lines[current])
+        return
     end
+    current = 0
+    lines = {"Still here? Behind the crates."}
+    hideDialogue()
+    Controls.SetEnabledPlayer1(true)
+    Interact.SetEnabled(self, true)
 end
 ```
+
+`onInteract` and `onButtonPress` both run on the press that starts the talk, so neither moves to the next line itself. They set a flag and `onUpdate` takes one step.
 
 ---
 
@@ -500,6 +472,48 @@ end
 
 ---
 
+## Pattern: Pause Menu
+
+START holds everything the engine plays and shows a canvas named `Pause`; START again lets it go on. Your own `onUpdate` functions keep running, so they check `_G.paused`.
+
+```lua
+-- on any object
+local menu = -1
+
+function onCreate(self)
+    _G.paused = false
+    menu = UI.FindCanvas("Pause")
+end
+
+function onButtonPress(self, button, player)
+    if button ~= Input.START or player ~= 1 then return end
+    _G.paused = not _G.paused
+    UI.SetCanvasVisible(menu, _G.paused)
+    Controls.SetEnabledPlayer1(not _G.paused)
+    if _G.paused then
+        Cutscene.Pause()
+        Animation.Pause()
+        SkinnedAnim.Pause()
+    else
+        Cutscene.Resume()
+        Animation.Resume()
+        SkinnedAnim.Resume()
+    end
+end
+```
+
+```lua
+-- in every script that moves something itself
+function onUpdate(self, dt)
+    if _G.paused then return end
+    -- ...
+end
+```
+
+[Agents](api-reference.md#agent) keep going. `Agent.SetState(actor, Agent.CUSTOM)` stops one; give it its old state back when the game goes on.
+
+---
+
 ## Pattern: Health System
 
 Color-coded health bar with damage and healing:
@@ -564,6 +578,64 @@ function onTriggerEnter()
     Audio.Play("heal", 100, 64)
 end
 ```
+
+---
+
+## Pattern: Shots
+
+A shot that flies forward and hurts enemies. Give each enemy a [Hit box](../editor/objects.md#hit-box) in group **A** that hits **B**, and the shot one in group **B** that hits **A**. The shot starts with **Start active** off.
+
+On the object that fires:
+
+```lua
+function onButtonPress(self, button)
+    if button ~= Input.SQUARE then return end
+    local shot = Entity.Find("Shot")
+    if Entity.IsActive(shot) then return end     -- one at a time
+    Entity.SetPosition(shot, Entity.GetPosition(self))
+    Entity.SetActive(shot, true)
+end
+```
+
+On the shot:
+
+```lua
+local speed = FixedPoint.new(6) / 1000    -- 0.6 m each 30 fps frame, at a GTE scaling of 100
+local life = 0
+
+function onEnable(self)
+    life = 60
+end
+
+function onUpdate(self, dt)
+    life = life - 1                       -- it may never have been over a floor
+    if life == 0 then Entity.SetActive(self, false) end
+    local p = Entity.GetPosition(self)
+    p.z = p.z + speed * dt / 4096
+    Entity.SetPosition(self, p)
+end
+
+function onCollision(self, other)
+    Entity.SetActive(self, false)
+end
+
+function onLeaveWalkable(self)            -- it reached a wall
+    Entity.SetActive(self, false)
+end
+```
+
+On each enemy:
+
+```lua
+local health = 3
+
+function onCollision(self, other)
+    health = health - 1
+    if health == 0 then Entity.SetActive(self, false) end
+end
+```
+
+Touches are checked once a frame where the objects are then. A shot that moves further in one frame than it and its target are long together can pass through.
 
 ---
 
@@ -693,3 +765,41 @@ end
 -- Random.GeneratorNumber(52)
 -- Random.GeneratorRange(1,100)
 ```
+
+## What a Line of Lua Costs
+
+A frame at 60 fps is about 564,000 CPU cycles, for the engine and all scripts together. Every name in a script is looked up while it runs, and a dot is one more lookup. Measured on a console:
+
+| Line | Cycles |
+|---|---|
+| `n = n + 1`, `n` is a `local` | 340 |
+| `count = count + 1`, `count` is a global | 1,030 |
+| `g.b.c = 42`, `g` is a global | 1,150 |
+| `y.c = 42`, after `local y = g.b` | 470 |
+| calling `Entity.Something(self)` | 2,090 |
+| calling it through a `local` | 770 |
+
+That is nothing in `onInteract`. In an `onUpdate` that runs on twenty objects it adds up, so look things up once, at the top of the script:
+
+```lua
+local getPosition, setPosition = Entity.GetPosition, Entity.SetPosition
+local step = FixedPoint.new(1) / 64
+local limits = nil
+
+function onCreate(self)
+    limits = Settings.enemies.limits   -- a table another script made
+end
+
+function onUpdate(self, dt)
+    local pos = getPosition(self)
+    if pos.x < limits.right then
+        pos.x = pos.x + step
+        setPosition(self, pos)
+    end
+end
+```
+
+- A `local` holds the value it had when that line ran. If a script later puts another table in `Settings.enemies.limits`, `limits` still has the old one; changes inside the same table are seen.
+- The engine's functions never change, so a `local` for one of them is always safe.
+- A position or a rotation is a new table every time. Ask once per frame and keep it in a `local`: `Entity.GetPosition(self).x` and `Entity.GetPosition(self).z` do all of it twice.
+- Events are cheaper than asking every frame. `onTriggerEnter` runs no Lua until it happens.

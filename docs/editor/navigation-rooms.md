@@ -1,3 +1,7 @@
+---
+description: "Set up the player in a psxsplash PS1 scene, bake a navigation mesh from colliders, add triggers, and divide levels into rooms and portals."
+---
+
 # Player, Navigation & Rooms
 
 ## The player
@@ -22,6 +26,16 @@ A **Navigation** component bakes walkable ground without a player, or overrides 
 
 Finer bake settings (cell size, region merging) are in the scene file and keep their defaults; see the scene format notes in the editor's repository.
 
+### Platforms to jump onto
+
+The edges of the walkable ground stop the player in the air as well as on foot, so by default it cannot jump onto a raised block. Give the block a **Static** collider and turn on its **Platform** switch:
+
+- A jump that rises above the block's top lands on it. A lower one slides down the side and lands beside it.
+- The player can walk off the block at every edge, and falls to the ground below. Put ground there, or a trigger that catches the fall.
+- The top needs room to stand: wider than twice the player's **Radius** in both directions, or the bake leaves no region on it.
+
+How high the player jumps is its **Jump height**. Blocks no taller than **Step height** need no switch: the player walks up onto them.
+
 ## Colliders and triggers
 
 | Component | Does |
@@ -29,7 +43,8 @@ Finer bake settings (cell size, region merging) are in the scene file and keep t
 | **Collider: Static** | Walkable and solid scenery. Part of the nav bake. |
 | **Collider: Dynamic** | A box tested against the player every frame. Fires `onCollideWithPlayer`. Scripts can move it. |
 | **Trigger box** | A volume that calls `onTriggerEnter(index)` and `onTriggerExit(index)` on its own script. |
-| **Interactable** | Calls `onInteract` when the player presses a button within **Radius**. |
+| **Hit box** | Calls `onCollision(self, other)` when the object touches another one with a Hit box, by groups. |
+| **Interactable** | Calls `onInteract` when the player presses a button within **Radius**, `onInteractEnter` and `onInteractExit` as they enter and leave it. |
 
 A dynamic collider's box does not turn when you rotate the object.
 
@@ -39,7 +54,7 @@ Indoor scenes draw faster if only the rooms the camera can see are drawn. Add **
 
 ![Rooms in the viewport](../assets/images/viewport.webp)
 
-- **Room**: **Size** and **Offset** are the box in metres. Each static triangle goes to the room whose box holds most of its corners; triangles that fit none go to a catch-all room that is always drawn. The component shows what the last export made of it: triangles, cells and portals.
+- **Room**: **Size** and **Offset** are the box in metres. Each static triangle goes to the room whose box holds most of its corners; triangles that fit none go to a catch-all room that is always drawn. The component shows what the last export made of it: triangles, cells and portals. **At start** is what the game draws of the room when the scene loads: **Through portals** (when the camera is in it or sees it through a portal), **Hidden** (never) or **Always** (whenever it is in view, for rooms without portals).
 - **Portal**: **Room A** and **Room B** pick the two rooms (by name, so keep Room names unique) and **Width** and **Height** size the opening on the object's X and Y axes. The viewport's arrow points from A into B. From either room, the camera sees into the other through the portal.
 
 The scene settings read **Culling: rooms and portals, N rooms** once one Room exists; with none it reads **Culling: frustum (BVH)**. The **Scene type** dropdown is stored but not read by the engine: culling follows the Rooms.
@@ -48,4 +63,4 @@ A scene holds at most 31 Rooms. A portal with a missing, duplicated or identical
 
 Press **Build > Room Debug Overlay** and then Play to see each room's wireframe in the game.
 
-Scripts can hide, force and query rooms with [`Room`](../lua/api-reference.md#room), and the scene script's [`onRoomChange`](../lua/events.md#scene-callbacks) runs when the camera changes room.
+Scripts can hide, force and query rooms with [`Room`](../lua/api-reference.md#room), and the scene script's [`onRoomChange`](../lua/events.md#scene-callbacks) runs when the camera changes room. Cutscenes and animations can hide and show rooms at a frame with a [Room Visibility track](timeline.md#room-and-lua-event-tracks).

@@ -1,3 +1,7 @@
+---
+description: "Write and debug PS1 game scripts in the psxsplash Lua editor, with breakpoints and a debugger, or work in VS Code or another editor."
+---
+
 # The Lua Editor
 
 ![The Lua editor with the autocomplete list open](../assets/images/lua.png)
@@ -10,7 +14,7 @@ You can write every script in Lua, build every script from [blocks](block-editor
 
 - **Highlighting** for Lua 5.2 and the psxsplash API.
 - **Compile check.** A moment after you stop typing, the script is compiled the way the exporter will compile it. The bar at the bottom reads **Compiles for the PS1**, or shows the first error with its line; click it to jump there, and a squiggle marks the spot.
-- **Autocomplete.** Type `Entity.` and the list shows every function in the table, with its signature. **Ctrl+Space** opens the list on demand. **Enter** or **Tab** accepts. Your own functions and variables are listed too.
+- **Autocomplete.** Type `Entity.` and the list shows every function in the table, with its signature. **Ctrl+Space** opens the list on demand. **Enter** or **Tab** accepts. Your own functions and variables are listed too, and after `TimelineEvents.` and `TriggerBoxes.` the open scene's names.
 - **Signature hints** while you type the arguments of a call.
 - **Go to definition.** **Ctrl+click** a name, or press **F12**, to jump to where your script defines it. Hovering an API function shows what it does.
 - **Find and replace.** **Ctrl+F** finds, **Ctrl+H** replaces. Options: **Match case**, **Whole word**, regular expression (with `$1` in the replacement) and **Preserve case**, plus **Find in selection**. **F3** and **Shift+F3** step through matches; **Ctrl+Alt+Enter** replaces all in one undo step.
@@ -65,9 +69,18 @@ Closing a tab with unsaved edits asks first: **Save**, **Don't save** or **Cance
 **View > Set up external editor (VS Code)** writes two files into the project folder:
 
 - `psxsplash.d.lua`, the psxsplash API as [lua-language-server](https://luals.github.io/) definitions: completion and signatures for every table and function, with hover docs where the API reference has them, made from the same list the editor's autocomplete uses.
-- `.luarc.json`, which sets Lua 5.2 and turns off the libraries the PS1 does not have (`math`, `io`, `os`, `require`). It is only written when the project has none, so your own settings are kept.
+- `.luarc.json`, which sets Lua 5.2 and turns off the libraries the PS1 does not have (`math`, `io`, `os`, `require` and a few more). It also relaxes two checks (`type.weakNilCheck`, `type.weakUnionCheck`) so a vector's `x` (a number or a FixedPoint) can go straight into a function that takes either, and the result of `Entity.Find` into one expecting an object; a field read off a local that might be `nil` still warns. It is only written when the project has none, so your own settings are kept. A `.luarc.json` from an older editor lacks the two relaxed checks: delete it and run the command again to get them.
 
 Open the project folder in VS Code with the **Lua** extension (sumneko) installed. When a newer editor opens the project, it brings `psxsplash.d.lua` up to date on its own.
+
+The engine calls your object scripts with the object as the first argument, but the Lua extension does not know its type, so nothing completes after `self.`. Write `---@param self EntityObject` on the line above the callback and `self.` completes:
+
+```lua
+---@param self EntityObject
+function onUpdate(self, dt)
+    local p = Entity.GetPosition(self)
+end
+```
 
 ## Fixed-point numbers
 

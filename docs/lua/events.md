@@ -1,3 +1,7 @@
+---
+description: "Which Lua event callbacks psxsplash calls in a PS1 game, for objects, scenes, triggers, agents and multiplayer, and in what order."
+---
+
 # Event Callbacks
 
 All game logic is **event-driven**. You define callback functions in your Lua scripts, and the engine calls them when events happen.
@@ -60,7 +64,40 @@ function onInteract(self)
     -- Called when the player presses the interact button while near this object.
     -- Needs an Interactable component on the same object.
 end
+
+function onInteractEnter(self)
+    -- Called when the player comes within the Interactable's radius, whichever way they face.
+end
+
+function onInteractExit(self)
+    -- Called when the player leaves the radius, or the object is switched off with them in it.
+end
 ```
+
+### Touching other objects
+
+Both objects need a [Hit box](../editor/objects.md#hit-box). `self` is the one that **hits** a group the `other` one is in.
+
+```lua
+function onCollision(self, other)
+    -- Called once when the two start to touch.
+end
+
+function onCollisionEnd(self, other)
+    -- Called once when they no longer touch, or other was switched off.
+end
+
+function onLeaveWalkable(self)
+    -- Called once when the object moves to where no walkable floor is under it:
+    -- into a wall, or past a ledge. Works without a Hit box.
+end
+```
+
+With **Player** among the groups it hits, a Hit box calls `onCollideWithPlayer(self)` too, once when it starts to touch the player.
+
+When two objects hit each other, both are called before any other pair, so a shot that switches itself off in its own `onCollision` still reaches the enemy's. After that it touches nothing else.
+
+`onLeaveWalkable` uses the baked [navigation](../editor/navigation-rooms.md), whose floors end a player's radius before each wall. Any walkable floor below the object counts, however far down.
 
 ### Input
 
@@ -102,6 +139,22 @@ end
 
 `onRoomChange` only runs in a scene with [rooms](../editor/navigation-rooms.md#rooms-and-portals). It is called as the frame is drawn, once per change, with the room numbers [`Room`](api-reference.md#room) uses. On the first frame it runs if the camera is not in the room the player started in.
 
+### Timeline events
+
+A [Lua Event track](../editor/timeline.md#room-and-lua-event-tracks) in a cutscene or animation calls the scene script when playback reaches each of its keys:
+
+```lua
+function onTimelineEvent(id, arg)
+    -- id: the key's event; compare it with TimelineEvents.<name>.
+    -- arg: the key's number, -32768 to 32767.
+    if id == TimelineEvents.Door then
+        Debug.Log("door " .. arg)
+    end
+end
+```
+
+`TimelineEvents` is a table of the scene's event names and their ids, made by the export and set before any script runs. It runs after the sequence has moved on for the frame and before its `onComplete`; see [Timeline events in scripts](../editor/timeline.md#timeline-events-in-scripts).
+
 ### Multiplayer
 
 In a [multiplayer](../editor/multiplayer.md) session the scene script also receives the reliable messages the other consoles send with [`Net`](api-reference.md#messages):
@@ -133,7 +186,7 @@ end
 
 function onTargetSeen(self, target)
     -- Called when it starts seeing its target (the player unless Agent.SetTarget set another).
-    -- target is nil for the player.
+    -- target is nil for the player. When it heard the target first, this runs once it sees it.
 end
 
 function onTargetLost(self, target)
@@ -158,7 +211,7 @@ end
 
 ## Trigger Callbacks
 
-Defined in the script of a **Trigger box** component. **No `self` argument**: the one argument is `index`, the trigger's index in the scene.
+Defined in the script of a **Trigger box** component. **No `self` argument**: the one argument is `index`, the trigger's index in the scene. Compare it with [`TriggerBoxes.<object name>`](api-reference.md#trigger) when several boxes share a script.
 
 ```lua
 function onTriggerEnter(index)
@@ -170,21 +223,23 @@ function onTriggerExit(index)
 end
 ```
 
+[`Trigger.SetEnabled`](api-reference.md#trigger) turns a box off and on, and can call these as it does.
+
 ## Callback Execution Order
 
 On scene load, callbacks fire in this order:
 
-1. `onSceneCreationStart()` (scene script)
-2. Scene Lua file executes (top-level code runs)
+1. Scene Lua file executes (top-level code runs)
+2. `onSceneCreationStart()` (scene script)
 3. `onCreate(self)` for all objects (after ALL objects are registered, so `Entity.Find` works)
 4. `onSceneCreationEnd()` (scene script)
 
 During gameplay, per frame:
 
 1. Network messages received -> `onNetEvent`, `onNetData` (scene script, multiplayer only)
-2. Cutscenes, animations and skinned meshes tick -> `onComplete` callbacks
+2. Cutscenes, animations and skinned meshes tick -> `onTimelineEvent` (scene script), then `onComplete` callbacks
 3. The scene is drawn -> `onRoomChange` (scene script, scenes with rooms only)
-4. Player movement and collision -> `onCollideWithPlayer`, `onTriggerEnter` / `onTriggerExit`
+4. Player movement and collision -> `onCollideWithPlayer`, `onTriggerEnter` / `onTriggerExit`, then `onCollision` / `onCollisionEnd` and the `onCollideWithPlayer` of Hit boxes, then `onLeaveWalkable`
 5. `onUpdate(self, dt)` for each active object with the callback
 6. Enable/disable events batched and fired -> `onEnable`, `onDisable`
 7. Controller state updated -> `onInteract`, then `onButtonPress` / `onButtonRelease`

@@ -1,3 +1,7 @@
+---
+description: "Tutorial for a PlayStation door in psxsplash that opens and closes on a button press, using a timeline animation, sounds and Lua."
+---
+
 # Tutorial: Animated Doors
 
 A door that opens and closes on a button press, using an animation built in the timeline.

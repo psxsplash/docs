@@ -1,3 +1,7 @@
+---
+description: "How to add NPCs to a PS1 game in psxsplash that walk the nav regions, patrol waypoints, and run Lua events when they see or hear the player."
+---
+
 # Agents (NPCs)
 
 An **agent** is an object the engine walks along the nav regions on its own: it patrols waypoints, sees and hears the player, and runs Lua events when that changes. Guards, wandering villagers and anything that chases the player are agents.
@@ -19,7 +23,7 @@ Select an object (usually one with a mesh) and choose **Add component > Agent (N
 | **Field of view** | The whole cone in degrees, centred on the way the object faces (its local +Z). 360 sees all around. Default 90. |
 | **Region hops** | How many nav regions away the target may be and still be seen: 0 is the agent's own region, at most 8. Default 2. |
 | **Hearing range** | How far it hears, in metres. 0 (the default) hears nothing. |
-| **Alert timeout** | Frames after it last sensed the target before `onTargetLost` runs. Default 90. |
+| **Alert timeout** | Frames after it last sensed the target before `onTargetLost` runs. Default 90. It looks and listens every 4th frame, so 0 loses the target at the next look. |
 | **Waypoints** | Patrol points in world metres, walked in order and back to the first. **At object** adds one where the object stands, **At view centre** one under the centre of the viewport. The arrows reorder them; the bin deletes one. The engine keeps 8. |
 | **Idle ... Custom** | With a [Skinned animation](skinned-animation.md) component on the same object: the clip the agent plays when it enters each state. Without one the section says so. |
 | **Export** | What the agent adds to the scene file: 28 bytes plus 12 per waypoint. |
@@ -40,7 +44,7 @@ An agent is always in one of eight states. `Agent.GetState` returns the number, 
 | 3 | Flee | Moves away from its target actor. |
 | 4 | Attack | Nothing: Lua drives it. |
 | 5 | Wander | Walks to random spots around its nav region. |
-| 6 | Investigate | Walks to where it last saw or heard the target. |
+| 6 | Investigate | Walks once to where it last saw or heard the target. Stays put when it never did. |
 | 7 | Custom | Nothing: Lua drives it. |
 
 Seeing the player does not change the state by itself: switch states from the events below, for example Seek in `onTargetSeen` and Investigate in `onTargetLost`.

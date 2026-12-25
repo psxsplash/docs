@@ -1,3 +1,7 @@
+---
+description: "How to add sound effects and music to a psxsplash game: WAV clips converted to PS1 SPU-ADPCM, playback from scripts, and saving sound RAM."
+---
+
 # Audio
 
 Sound effects and music are **audio clips**: WAV files the editor converts to the PS1's SPU format, **SPU-ADPCM**, at export. All clips share the SPU's **512 KB** of sound RAM; the **SPU RAM** meter in the status bar shows how much a scene uses.
@@ -12,6 +16,7 @@ Sound effects and music are **audio clips**: WAV files the editor converts to th
 | **Source** | The WAV as it is, and the sound RAM the exported clip takes. |
 | **Name** | What scripts play it by. Starts as the object's name. |
 | **Sample rate** | The clip is resampled to this at export. Lower takes less sound RAM and sounds duller. 22050 is a good middle. |
+| **Near**, **Far** | For sounds with a place in the scene ([`Audio.PlayAt`](../lua/api-reference.md#sounds-with-a-place-in-the-scene)): full volume up to **Near**, silence from **Far** on, both in metres from the camera. The Scene view shows them as two rings around the selected object. A script can give its own. |
 | **Loop** | Plays again from the start when it ends, until stopped. |
 | **Trim silence** | Cuts the quiet part at the start, so the sound starts the moment it is triggered. |
 
@@ -42,11 +47,31 @@ Audio.Play("forest/bird")
 Audio.UnloadBank("forest")
 ```
 
-Up to 8 banks are loaded at once, in the sound RAM the scene's clips and reverb leave. The export warns when a scene preloads a bank that is missing or does not fit. See the [`Audio` API](../lua/api-reference.md#sound-banks).
+Up to 8 banks are loaded at once, in the sound RAM the scene's clips, its reverb and a playing [song](#songs) leave. The export warns when a scene preloads a bank that is missing or does not fit. See the [`Audio` API](../lua/api-reference.md#sound-banks).
+
+## Songs
+
+A song is a **FastTracker 2 module** (`.xm`), or a ProTracker one (`.mod`), written in any tracker. It plays on the sound chip from its own small samples, so it takes far less than a recording: a few KB of patterns in main RAM, and its samples in sound RAM.
+
+Add it under **Project settings > Disc > Songs (XM)**. The row shows the voices and the sound RAM it takes, or why it cannot be converted. The file name is what scripts call it by: 1 to 8 letters, digits or `_`.
+
+```lua
+function onSceneCreationEnd()
+    Music.Play("NIGHT")     -- night.xm
+end
+```
+
+The song plays on through `Scene.Load`, and asking for the one that already plays changes nothing, so every scene can ask for its own.
+
+- A song takes one voice per channel, from voice 0. `Audio.Play` uses the others: an 8-channel song leaves 16.
+- Its samples sit below the sound RAM kept for reverb, and share the rest with the scene's clips and the loaded [sound banks](#sound-banks). A song that would land on either does not play, and a clip or bank that would land on the song is not loaded; the log says so for both. The **SPU RAM** and **RAM** meters count the project's largest song in every scene, since it may be playing there.
+- Changing song reads the disc for a moment. Do it as a scene starts.
+
+See the [`Music` API](../lua/api-reference.md#music).
 
 ## CD-DA
 
-`Audio.PlayCDDA` plays audio tracks burned on a disc. The editor's disc images hold one data track, and Play and Run on hardware load files over PCdrv, so these calls have nothing to play. A scene with [world streaming](world-streaming.md) on ignores them as well. Use audio clips for music.
+`Audio.PlayCDDA` plays audio tracks burned on a disc. The editor's disc images hold one data track, and Play and Run on hardware load files over PCdrv, so these calls have nothing to play. A scene with [world streaming](world-streaming.md) on ignores them as well. Use a [song](#songs) for music.
 
 ## Keeping it small
 

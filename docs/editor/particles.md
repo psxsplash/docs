@@ -1,3 +1,7 @@
+---
+description: "PS1 particle effects in psxsplash: set up an emitter for sparks, smoke or dust, watch its cost and limits, and control it from scripts."
+---
+
 # Particle Emitters
 
 A **particle emitter** is a component that throws out small camera-facing pictures, cut from one of the scene's [sprite sheets](sprites.md): sparks, smoke, dust, a fountain. It is the engine's way to draw many short-lived 2D effects among the 3D geometry. Lua and Blocks start and stop an emitter by the name of its object.
@@ -64,7 +68,7 @@ Renaming a sprite sheet or an animation does **not** update the emitters that us
 
 ## How it is drawn
 
-Particles are drawn after the 3D geometry and the blob shadows, each at its own depth, so geometry in front of a particle hides it and the other way round. A particle is left out when it is nearer than the camera's near plane, farther than the scene's draw distance or fog wall, or off screen. Its size on screen is its **Size** scaled by distance, between 1 and 256 pixels wide.
+Particles are drawn after the 3D geometry and the shadows, each at its own depth, so geometry in front of a particle hides it and the other way round. A particle is left out when it is nearer than the camera's near plane, farther than the scene's draw distance or fog wall, or off screen. Its size on screen is its **Size** scaled by distance, between 1 and 256 pixels wide.
 
 Known limits:
 
@@ -96,3 +100,9 @@ end
 ### In Blocks
 
 The **Objects** category of the [Block Editor](block-editor.md) has three blocks with an **Emitter** field that lists the scene's objects with an emitter: **start particles**, **stop particles** and **burst *n* particles from**. They produce `Particles.Play`, `Particles.Stop` and `Particles.Burst` with the object's name.
+
+## From the Timeline
+
+A cutscene or an animation can drive an emitter too: in the [Timeline](timeline.md), **Add track > Particles** and pick the emitter's object. Each key is one command, run once when playback reaches its frame: **Stop**, **Play**, **Burst** with a **COUNT**, or **Clear**. A looping sequence runs its keys again on every loop. The Scene view preview keeps its own clock and does not follow the scrub head.
+
+The build fails when a particle track names an object with no emitter, or an emitter that is switched off.

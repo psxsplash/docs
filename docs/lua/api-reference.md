@@ -1,3 +1,7 @@
+---
+description: "The psxsplash Lua API reference for PS1 games: functions for objects, input, camera, player, UI and multiplayer networking."
+---
+
 # Lua API Reference
 
 Every function the engine gives your Lua scripts, as of the current psxsplash source. Numbers that carry fractions are [fixed-point](fixed-point.md).
@@ -9,7 +13,8 @@ Linking consoles over the serial port (SIO1). See [Multiplayer](../editor/multip
 ### Session
 
 ```lua
-Net.Connect([baud [, rxMode]])  -- start a session -> true
+Net.Connect([baud [, rxMode [, server]]])  -- start a session -> true
+Net.Connect(server)             -- the same, with the server alone
 Net.Disconnect()                -- leave it (tells the others if connected)
 Net.IsConnected()               -- -> true once connected
 Net.State()                     -- -> 0 not connected, 1 connecting, 2 connected,
@@ -19,7 +24,9 @@ Net.LocalSlot()                 -- -> this console's slot (255: none yet)
 Net.PlayerCount()               -- -> players in the session
 Net.Stats()                     -- -> table of link counters
 ```
-`Net.Connect` uses the scene's Network id to check that every console runs the same scene. `baud` defaults to 57600. `rxMode` is `0` Auto (the default), `1` Polled or `2` Interrupt.
+`Net.Connect` uses the scene's Network id to check that every console runs the same scene. `baud` defaults to 57600. `rxMode` is `0` Auto (the default), `1` Polled or `2` Interrupt. `server` is a `"host:port"` string, `"127.0.0.1:6699"` when left out. It is used when the game runs over PCdrv with networking; `baud` and `rxMode` are for the serial cable used otherwise.
+
+`true` only says the call was made: ask `Net.IsConnected` or `Net.State` for the connection. An open link is kept, so call `Net.Disconnect` before changing the `server`.
 
 `Net.Stats` fields include `bytesRx`, `bytesTx`, `frames`, `crcErrors`, `resyncs`, `serialErrors`, `rttMillis`, `goodput`, `queueDepth`, `baud`, `rxMode` and `heapKB`.
 
@@ -29,7 +36,7 @@ Net.Stats()                     -- -> table of link counters
 Net.SetLocalAvatar(actor)           -- the actor this console sends as its player
 Net.SetRemoteAvatar(slot, actor)    -- the local actor that shows slot's player
 Net.SetReplicationEnabled(enabled)  -- send this console's avatar at all (default true)
-Net.RegisterActor(actor)            -- host owns this actor -> false if 48 are registered
+Net.RegisterActor(actor)            -- host owns this actor -> false if 48 are registered, or it is no actor
 Net.UnregisterActor(actor)
 Net.SyncActor(actor)                -- send the object's self.sync table -> bool
 ```
@@ -102,6 +109,16 @@ Show or hide an object. Fires `onEnable` or `onDisable` callbacks.
 Entity.IsActive(object)
 ```
 Returns `true` if the object is active.
+
+```lua
+Entity.SetVisible(object, bool)
+```
+With `false` the object is no longer drawn and has no shadow, but it stays active: it still collides, triggers and runs its script. An object whose mesh is marked [Hidden](../editor/objects.md#transform) starts that way.
+
+```lua
+Entity.IsVisible(object)
+```
+Returns `false` for an object hidden with `SetVisible` or marked Hidden, `true` otherwise. It says nothing about being active or on the screen.
 
 ### Position
 
@@ -190,12 +207,12 @@ Set an **absolute** UV offset (0-255 each) applied non-destructively at render t
 ```lua
 Entity.SetUVs(object, {u, v})
 ```
-**Additively** shift the UVs of every polygon on the object by `(u, v)`. Unlike `SetUVOffset`, this mutates the stored polygon UVs, so repeated calls accumulate.
+**Additively** shift the UVs of every polygon on the object by `(u, v)`. The two whole numbers go in by position: a table with `x` and `y` fields, such as a Vec3, stops the script with an error. Unlike `SetUVOffset`, this mutates the stored polygon UVs, so repeated calls accumulate.
 
 ```lua
 Entity.SetTPage(object, {x, y})
 ```
-Set the texture page (VRAM page coordinates) for every polygon on the object - effectively swapping which region of VRAM it samples from.
+Set the texture page for every polygon on the object - effectively swapping which region of VRAM it samples from. `x` is the page's column, 0 to 15, and `y` its row, 0 or 1, given by position as in `SetUVs`.
 
 ```lua
 -- Scroll a texture horizontally (e.g. a waterfall or conveyor belt)
@@ -293,6 +310,25 @@ Input.MOUSE_LEFT     Input.MOUSE_RIGHT
 values with `R1` and `L1`, so check `Input.GetDevice(player)` when a script has to tell
 a mouse click from a shoulder button.
 
+```lua
+Input.LSUP           Input.LSDOWN         Input.LSLEFT         Input.LSRIGHT
+Input.RSUP           Input.RSDOWN         Input.RSLEFT         Input.RSRIGHT
+```
+
+The stick directions work like buttons: `onButtonPress` fires when a stick is pushed past
+the threshold and `onButtonRelease` when it comes back below three quarters of it, and
+`IsPressed`, `IsHeld` and `IsReleased` take them too. Only a real stick presses them; the
+D-pad stays `UP`, `DOWN`, `LEFT` and `RIGHT`, so a menu can handle both without stepping
+twice.
+
+```lua
+Input.SetAnalogDeadZone(x)
+Input.GetAnalogDeadZone()
+```
+The threshold for every player, from 0 to 1 (1 is the stick at its edge; fractions are
+FixedPoint, such as `FixedPoint.new(1) / 2`). The scene's default is **Stick buttons** on
+its Player component, 0.5 unless changed; `SetAnalogDeadZone(nil)` goes back to 0.5.
+
 ### Players
 
 Up to eight players. Player 1 is the controller in **port 1** and player 2 the one in
@@ -321,8 +357,9 @@ Returns `true` **every frame** while the button is held down.
 Input.GetAnalog(player, stick)
 ```
 Read an analog stick. `stick` 0 = left stick, 1 = right stick. Returns two values,
-`x, y`, as fixed-point numbers from about -1.0 to 1.0 (0 = centered). On a digital pad the D-pad stands in for
-the left stick, and a mouse gives `0, 0`.
+`x, y`, as fixed-point numbers from about -1.0 to 1.0 (0 = centered). Right and down are positive, so
+the left stick pushed forward gives a negative `y`. On a digital pad the D-pad stands in for
+the left stick and L1 and R1 for the right stick's `x`, and a mouse gives `0, 0`.
 
 ```lua
 Input.GetDevice(player)
@@ -418,10 +455,9 @@ Camera.GetPosition()
 Returns the camera's world position as vec3 `{x, y, z}`.
 
 ```lua
-Camera.SetPosition(x, y, z)
 Camera.SetPosition(vec3) -- {x, y, z}
 ```
-Set camera position. Accepts three numbers or a vec3 table.
+Set camera position. It takes a table only: three separate numbers do nothing.
 
 ```lua
 Camera.GetRotation()
@@ -431,27 +467,27 @@ Returns the camera's world rotation as Vec3 `{x, y, z}`
 ```lua
 Camera.SetRotation(vec3)
 ```
-Set camera rotation in pi-units. Applied as Y * X * Z rotation matrix. Accepts Vec3
+Set camera rotation in pi-units. Applied as Y * X * Z rotation matrix. Accepts a Vec3 only, as `SetPosition` does.
 
 ```lua
 Camera.MoveForward(stepAmount)
 ```
-Moves the camera forward based on it's rotation and a fixed point number stepAmount
+Moves the camera forward along its rotation by `stepAmount` units, a whole number or a FixedPoint. The three below take the same.
 
 ```lua
 Camera.MoveBackward(stepAmount)
 ```
-Moves the camera backward based on it's rotation and a fixed point number stepAmount
+Moves the camera backward along its rotation.
 
 ```lua
 Camera.MoveLeft(stepAmount)
 ```
-Moves the camera left based on it's rotation and a fixed point number stepAmount
+Moves the camera left along its rotation.
 
 ```lua
 Camera.MoveRight(stepAmount)
 ```
-Moves the camera right based on it's rotation and a fixed point number stepAmount
+Moves the camera right along its rotation.
 
 ```lua
 Camera.GetForward()
@@ -468,7 +504,7 @@ Camera.SetH(h)
 ```
 Set the projection H register. Clamped to 1-1024. Use this to change the field of view at runtime.
 
-The relationship between H and vertical FOV is: $\text{vFOV} = 2 \cdot \arctan\left(\frac{120}{H}\right)$
+The vertical field of view is `2 * arctan(120 / H)`.
 
 | H | Approx. Vertical FOV |
 |---|-----|
@@ -486,11 +522,11 @@ Point the follow camera at any [actor](#actor) instead of the player. The camera
 keeps its usual orbit behaviour; only the thing it orbits changes.
 
 ```lua
-Camera.GetFollowTarget()   -- -> actor handle, or nil if following nothing
+Camera.GetFollowTarget()   -- -> actor handle: the player, or the last target set
 Camera.ClearFollowTarget() -- stop following; the camera holds its last transform
 ```
 
-This is how you hand the camera to a vehicle or a spectator target.
+This is how you hand the camera to a vehicle or a spectator target. `GetFollowTarget` keeps giving the last target after `ClearFollowTarget`; `Camera.FollowPsxPlayer(true)` makes it the player again.
 
 !!! warning "Navigation controller override"
     In scenes with a Player and navigation regions, the navigation controller continuously overrides camera position and rotation. Manual camera changes via these functions will be overwritten on the next frame. The Camera API is primarily useful during cutscenes, which temporarily suspend the navigation controller.
@@ -499,7 +535,7 @@ This is how you hand the camera to a vehicle or a spectator target.
 Camera.LookAt(x, y, z)
 Camera.LookAt(vec3)
 ```
-Turn the camera toward a world point. It sets the camera's rotation once; call it each frame to keep tracking.
+Turn the camera toward a world point, in whole numbers or FixedPoints. It sets the camera's rotation once; call it each frame to keep tracking.
 
 !!! tip "Check out the example script"
     "Lua Free Cam" in the patterns section uses these camera functions.
@@ -576,7 +612,10 @@ Returns the player's position as Vec3 `{x, y, z}`.
 Player.SetPosition(x, y, z)
 Player.SetPosition(Vec3) -- {x, y, z}
 ```
-Set player position. Accepts three numbers or a Vec3 table.
+Set player position. Accepts a Vec3 table or three values.
+
+!!! warning "Three whole numbers are 1/4096ths of a unit"
+    `Player.SetPosition(1, 2, 3)` puts the player almost at 0, 0, 0: a whole number in the three-value form counts 1/4096ths of a unit, the same as the `_raw` of a FixedPoint. A FixedPoint there, and any number in a Vec3, is in units. Use `Player.SetPosition(Vec3.new(1, 2, 3))`.
 
 ```lua
 Player.GetRotation()
@@ -590,6 +629,97 @@ Set players rotation. Accepts Vec3
 
 !!! tip "Check out the example script"
     "Player Position and Rotation" in [Patterns](patterns.md).
+
+### Third person
+
+What a script needs to put the camera behind the player. The editor's **Third person** project template is built on it.
+
+```lua
+Player.SetMoveYaw(yaw)
+```
+Walk by this yaw instead of the way the player faces: forward goes that way, and right to the right of it. Give it the camera's yaw every frame, in the units of `SetRotation` (1 is 180 degrees). `nil` goes back to the player's own facing, and so does the next scene.
+
+```lua
+Player.GetMoveDirection()
+```
+The yaw the controls walked the player toward in the last frame, from -1 to 1, for a body mesh to turn to. `nil` when nothing was held. A wall in the way does not change it.
+
+```lua
+Player.IsGrounded()
+Player.GetVerticalSpeed()
+Player.SetVerticalSpeed(speed)
+```
+`IsGrounded` is `false` in a jump or a fall. The vertical speed is in engine units per second, up positive, and 0 on the ground; setting one above 0 takes the player off the ground, in the air too. In a scene without [navigation](../editor/navigation-rooms.md) the player does not fall: `IsGrounded` is always `true` and setting a speed does nothing. A double jump:
+
+```lua
+local jumped = false
+
+function onButtonPress(self, button, player)
+    if button ~= Input.CROSS or player ~= 1 then return end
+    if Player.IsGrounded() then
+        jumped = false                      -- the built-in jump follows
+    elseif not jumped then
+        jumped = true
+        Player.SetVerticalSpeed(Player.GetProperty(PlayerProperty.JumpVelocity))
+    end
+end
+```
+
+To turn the camera with the right stick or L1 and R1, take them from the player first: `Player.SetAction(PlayerAction.TurnLeft, nil)`, and the same for `TurnRight`, `LookUp` and `LookDown`.
+
+### Actions
+
+```lua
+Player.SetAction(action, inputs)
+```
+Choose what drives one of the player's actions. `action` is one of `PlayerAction.Forward`,
+`Back`, `StrafeLeft`, `StrafeRight`, `TurnLeft`, `TurnRight`, `LookUp`, `LookDown`, `Jump`,
+`Sprint` and `Interact`. `inputs` is a list of `Input` constants, one constant, or `nil` to switch the
+action off:
+
+```lua
+Player.SetAction(PlayerAction.StrafeLeft, {Input.L1})
+Player.SetAction(PlayerAction.StrafeRight, {Input.R1})
+Player.SetAction(PlayerAction.Jump, nil)                 -- no jumping
+Player.SetAction(PlayerAction.TurnLeft, nil)             -- turning off, walking still works
+Player.SetAction(PlayerAction.TurnRight, nil)
+Player.SetAction(PlayerAction.Forward, {Input.UP, Input.RSUP})
+```
+
+A stick direction bound to a movement or turning action stays analog: pushed halfway, it
+moves at half speed. A button moves at full speed and turns at 70% of the turn speed.
+
+Until a script sets an action, it keeps its usual binding for the pad that is plugged in:
+the D-pad and left stick move, the right stick turns and looks (L1/R1 turn on a digital
+pad), Cross jumps, and L3 sprints (Square on a digital pad). `Interact` has no usual
+binding: until a script sets it, each interactable object answers to the button chosen for it
+in the editor. Once set, the listed inputs use whichever object is in range, and `nil` turns
+interaction off. See [Interact](#interact).
+
+```lua
+Player.GetAction(action)     -- the inputs it reads now, as a list (nil for Interact while unset)
+Player.ResetActions()        -- every action back to its usual binding
+```
+
+Actions reset when a scene loads.
+
+### Properties
+
+```lua
+Player.SetProperty(property, value)
+Player.GetProperty(property)
+```
+
+| `PlayerProperty` | Value |
+|------------------|-------|
+| `MoveSpeed` | Walking speed per frame (at 30 fps), in engine units, a FixedPoint (same unit as `Agent.SetSpeed`) |
+| `SprintSpeed` | Sprinting speed, same unit |
+| `TurnSpeed` | Turning and looking speed at full stick, per frame, in the units of `SetRotation` (1 is 180 degrees) |
+| `SprintMode` | `PlayerSprint.Hold`: sprint while the button is held. `PlayerSprint.Toggle`: a press starts it, and a second press or stopping ends it |
+| `JumpVelocity` | Launch speed of a jump, engine units per second |
+| `Gravity` | Engine units per second squared |
+
+The scene sets them all from the Player component when it loads.
 
 ---
 
@@ -611,7 +741,7 @@ UI.IsCanvasVisible(nameOrIndex)          -- Check visibility -> boolean
 UI.FindElement(canvasIndex, name)        -- Find element by name -> handle or -1
 UI.GetElementCount(canvasIndex)          -- Number of elements in canvas
 UI.GetElementByIndex(canvasIndex, i)     -- Get element by position -> handle
-UI.GetElementType(handle)               -- 0=Image, 1=Box, 2=Text, 3=Progress, 4=Line
+UI.GetElementType(handle)               -- 0=Image, 1=Box, 2=Text, 3=Progress, 4=Line, 5=Triangle
 ```
 
 ### Visibility
@@ -663,13 +793,13 @@ UI.SetSize(handle, w, h)
 UI.GetSize(handle)                       -- Returns w, h
 ```
 
-!!! warning "These are ANCHOR-relative, not screen coordinates"
-    `x` and `y` are the element's offset from its anchor, which is what the
-    splashpack stores; the runtime adds the anchor's own position when it draws.
-    For a centre-anchored canvas on a 320x240 display that is a (160, 120)
-    difference. `GetPosition` and `SetPosition` speak the same space, so reading
-    a position and writing it back is exact - but passing a screen coordinate to
-    `SetPosition` is not.
+Positions are screen pixels from the top left corner, also for an element with
+an anchor set in the editor: `SetPosition` takes the element off its anchor.
+`GetPosition` and `GetSize` give what is drawn, with the anchor added and the
+part outside the screen cut away, so do not write back what you read from an
+element that is partly off the screen. A Line element is drawn between its own
+two end points and does not move with `SetPosition`. `SetPosition` on an element stretched between two anchors
+also ends the stretch, so give it a size with `SetSize` afterwards.
 
 ### Immediate-Mode Drawing
 
@@ -734,7 +864,7 @@ Play a clip. Returns channel number (0-23) or -1 if all voices busy.
 Audio.Find(name)         -- Find clip by name -> handle or nil
 Audio.Find(clip, bank)   -- Find a sound bank's clip -> handle or nil
 Audio.Stop(channel)      -- Stop a specific channel
-Audio.SetVolume(channel, volume, pan)  -- Adjust mid-playback
+Audio.SetVolume(channel, volume, pan)  -- Adjust mid-playback; without pan it goes back to the center
 Audio.StopAll()          -- Stop all channels
 ```
 
@@ -757,6 +887,52 @@ end
 -- later
 Audio.UnloadBank("forest")
 ```
+
+### Sounds with a place in the scene
+
+```lua
+Audio.PlayAt(nameOrIndex, where, options)
+```
+Play a clip from a place in the scene, as heard from the camera: it gets quieter with the distance, and moves left and right. Returns channel number (0-23), or -1 if all voices are busy, the clip is unknown, or `where` is not a place.
+
+- `nameOrIndex`: clip name (string) or index (number)
+- `where`: an entity or the player (`Actor.GetPlayer()`), which the sound then follows, or a Vec3
+- `options`: optional table:
+    - `near`: full volume up to this distance (default: the clip's Near in the editor, 2 m unless you change it)
+    - `far`: silence from this distance on (default: the clip's Far, 12 m)
+    - `volume`: 0-128, the loudest the sound gets (default 100)
+    - `falloff`: `"linear"` (default) or `"squared"`, which drops faster close by
+    - `pan`: `false` keeps the sound in the middle (default `true`)
+
+```lua
+local METRE = FixedPoint.new(1) / 100     -- at a GTE scaling of 100
+
+local growl = Audio.PlayAt("growl", self, {
+    near = 2 * METRE, far = 12 * METRE, volume = 100, falloff = "squared"
+})
+
+Audio.PlayAt("splash", Vec3.new(3 * METRE, 0, 5 * METRE))
+```
+
+`near` and `far` are in world units, like positions: metres divided by the scene's [GTE scaling](../editor/scene-settings.md#rendering). `near = 2` is 200 m at the default scaling. Given alone, a `far` that is not more than the clip's Near sets `near` to a sixth of it, and a `near` that is not less than the clip's Far sets `far` to six times it.
+
+- A clip that does not loop is not played when it starts beyond `far`: the call returns -1 and takes no voice.
+- A looping clip keeps its voice while it is out of range, and is heard again when the camera comes back.
+- Every call takes its own voice, so ten enemies can play the same clip at once.
+- When the entity is switched off or goes back to its [spawn pool](#spawn-pools), the sound goes on from where it last was. `Audio.Stop` ends it.
+- An entity that is inactive when the sound starts is not followed: the sound stays where the entity is at that moment, also when it is switched on later. `Audio.Attach` makes it follow then.
+- Close to the camera (0.005, 0.5 m, or `near` when that is more) left and right fade to the middle, so a sound that passes does not jump from ear to ear.
+
+```lua
+Audio.Attach(channel, where)  -- Move the source to another entity, the player or a Vec3
+Audio.Detach(channel)         -- Stop following: the sound keeps the volume it has
+```
+Both work on a sound of `Audio.PlayAt` only. `Audio.Attach` also takes up a sound again after `Audio.Detach`.
+
+`Audio.SetVolume(channel, volume)` on such a sound sets the loudest it gets, and its `pan` is not used. After `Audio.Detach` it sets volume and pan as for any other sound.
+
+!!! note "While the scene is being created"
+    A camera that follows the player is put in its place at the end of the first frame. In `onCreate`, `onSceneCreationStart` and `onSceneCreationEnd`, and in the first `onUpdate`, a clip that does not loop is measured from where the camera was before. Looping clips are right from the end of the first frame.
 
 ### CD-DA Playback
 
@@ -785,7 +961,7 @@ Stop CD-DA playback entirely.
 ```lua
 Audio.TellCDDA(callback)
 ```
-Query the current playback position. The result is returned asynchronously through a callback function. The callback receives a single fixed-point value representing the playback position in seconds.
+Query the current playback position. The result is returned asynchronously through a callback function. The callback receives a single fixed-point value representing the playback position in seconds. It is not called when no track is playing.
 
 ```lua
 Audio.TellCDDA(function(position)
@@ -796,7 +972,7 @@ end)
 ```lua
 Audio.SetCDDAVolume(left, right)
 ```
-Set the CD-DA output volume for left and right channels independently.
+Set the CD-DA output volume for left and right channels independently. Give both.
 
 !!! warning "No CD-DA from the editor"
     CD-DA needs audio tracks on the disc. Play and Run on hardware load files over PCdrv, and the disc image the editor writes has one data track. Use [audio clips](../editor/audio.md) for music. A scene with [world streaming](../editor/world-streaming.md) on ignores `Audio.PlayCDDA` as well.
@@ -874,6 +1050,52 @@ Scene.GetIndex()
 ```
 Returns the current scene's index (0-based, the position in the [build list](../editor/scene-settings.md#build-scenes)).
 
+### Spawn pools
+
+Objects cannot be created while the game runs. A [spawn pool](../editor/objects.md#spawn-pools) is the way to make bullets, pickups or enemies appear: the scene is exported with a number of hidden copies of an object, and these functions take one out and put it back.
+
+```lua
+Scene.Spawn(poolName, x, y, z [, rotationY])  -- -> object, or nil
+```
+Take a copy out of the pool: it moves to the position, turns to `rotationY` (pi-units, as in `Entity.SetRotationY`) when given, and switches on, which runs its `onEnable`. `nil` when all copies are out, or when no pool has that name. The object works with every `Entity` function.
+
+```lua
+Scene.Despawn(object)  -- -> bool
+```
+Put a copy back: it switches off, which runs its `onDisable`, and the next `Scene.Spawn` can hand it out again. `false`, and nothing happens, for anything that is not a copy that is out. `Entity.SetActive(object, false)` puts it back as well.
+
+A copy comes out as it went back, but for its position: what scripts changed on it (its textures, its script's variables) stays changed until its `onEnable` sets it again.
+
+```lua
+Scene.PoolCount(poolName)  -- -> active, capacity
+```
+How many copies are out, and how many the pool has. Both are 0 for a name no pool has.
+
+```lua
+-- A script on any object: Square drops a rock where the player stands. "rocks" is a pool of 8.
+function onButtonPress(self, button)
+    if button ~= Input.SQUARE then return end
+    local p = Player.GetPosition()
+    if not Scene.Spawn("rocks", p.x, p.y, p.z) then
+        Debug.Log("all 8 rocks are out")
+    end
+end
+
+-- The rock's own script. Every copy runs it, with its own `life`.
+local life = 0
+
+function onEnable(self)
+    life = 60                       -- a copy keeps its old values: set them here
+end
+
+function onUpdate(self, dt)
+    life = life - 1
+    if life <= 0 then Scene.Despawn(self) end
+end
+```
+
+`onCreate` runs once for every copy when the scene loads, not at each spawn. A copy keeps its rotation from the last time it was out when `rotationY` is left out.
+
 ---
 
 ## Room
@@ -892,7 +1114,7 @@ Room.SetVisible(room, visible, force)
 - `visible` true: the room is drawn as usual again, when the camera is in it or sees it through a portal.
 - `visible` and `force` true: the room is drawn whenever it is in view, whether or not a portal leads to it.
 
-`visible` and `force` count as `false` when left out, so `Room.SetVisible(room)` hides the room. A `room` that is not a room number does nothing. Every room is back to normal when a scene loads.
+`visible` and `force` count as `false` when left out, so `Room.SetVisible(room)` hides the room. A `room` that is not a room number does nothing. When a scene loads, every room is as its **At start** says.
 
 ```lua
 Room.IsVisible(room)    -- -> boolean or nil
@@ -905,6 +1127,8 @@ Room.GetCurrent()       -- -> room or nil
 The room the camera is in, or `nil` when it is in none (or only in the catch-all). It is `nil` in `onSceneCreationStart` and `onCreate`; from `onSceneCreationEnd` it is the room the player starts in, and from the first frame drawn on it follows the camera.
 
 When the current room changes, the scene script's [`onRoomChange(oldRoom, newRoom)`](events.md#scene-callbacks) runs.
+
+A cutscene or animation can do what `Room.SetVisible` does at a frame, with a [Room Visibility track](../editor/timeline.md#room-and-lua-event-tracks).
 
 ```lua
 -- Keep the cellar dark until the lever is pulled
@@ -926,12 +1150,12 @@ end
 Cross-scene persistent data storage. Survives scene loads but is lost on power-off.
 
 ```lua
-Persist.Set(key, value)   -- Store a number with a string key
+Persist.Set(key, value)   -- Store a whole number with a string key; nil removes it
 Persist.Get(key)          -- Retrieve -> number or nil if not set
 ```
 
 !!! warning "Limits"
-    Maximum **16 key-value pairs**. Values are numbers only. Silently fails if the table is full.
+    Maximum **16 key-value pairs**, with keys of up to 31 characters. Values are whole numbers: store a FixedPoint as its raw value (`Convert.FpToInt`) and turn it back with `Convert.IntToFp`. `true` is kept as `1`; `false` removes the key, as `nil` does, so `if Persist.Get("door") then` works. When a value cannot be kept, the console names its key and the old value stays.
 
 !!! tip "RAM vs. memory card"
     `Persist` keeps data only until power-off. To write a real save that survives a reboot and shows up in the BIOS, use [`MemCard`](#memcard).
@@ -1033,6 +1257,42 @@ Cutscene.Play(name, {
 })
 Cutscene.Stop()                -- Stop current cutscene
 Cutscene.IsPlaying()           -- Check if any cutscene is playing -> boolean
+Cutscene.Pause()               -- Hold the cutscene where it is
+Cutscene.Resume()              -- Let it go on
+Cutscene.IsPaused()            -- True while it is held -> boolean
+```
+
+A paused cutscene keeps its place, its `onComplete` and its loop, and `Cutscene.IsPlaying` stays `true`. The camera stays where the cutscene had it. Controller vibration and camera shake stop until it goes on; a sound it has started plays to its end.
+
+---
+
+## Music
+
+[Songs](../editor/audio.md#songs) on the sound chip. A song's `name` is its file name without the extension: 1 to 8 letters, digits or `_`, with lower case read as upper case.
+
+```lua
+Music.Play(name)            -- -> true, or false for a name no song can have
+```
+Play the song from its start, once this frame is over. It repeats until `Music.Stop` or another song, and plays on through `Scene.Load`. If it is already playing, nothing changes. A song that is not on the disc, or does not fit in sound RAM beside the scene's clips, leaves silence and a line in the log. A CD audio track stops for a song.
+
+```lua
+Music.Stop()
+Music.SetVolume(volume)     -- 0 to 128 (the start value), kept from song to song
+Music.IsPlaying()           -- -> true while a song plays
+Music.IsPlaying(name)       -- -> true while that song plays
+```
+
+```lua
+local order, row = Music.Position()
+```
+Where the song is: the position in its order list, from 0, and the row of the pattern there. Nothing when no song plays. Use it to time things to the music:
+
+```lua
+function onUpdate()
+    local order, row = Music.Position()
+    if row and row % 8 == 0 and row ~= last then flash() end
+    last = row
+end
 ```
 
 ---
@@ -1123,7 +1383,13 @@ Animation.Play(name, {
 Animation.Stop(name)           -- Stop all instances of named animation
 Animation.Stop()               -- Stop ALL animations
 Animation.IsPlaying(name)     -- True if any instance is active -> boolean
+Animation.Pause(name)          -- Hold every instance of the named animation
+Animation.Pause()              -- Hold ALL animations
+Animation.Resume(name)         -- Let them go on; without a name, all
+Animation.IsPaused(name)       -- True if an instance is held -> boolean
 ```
+
+A paused animation keeps its place, its `onComplete` and its loop, and `Animation.IsPlaying` stays `true`. `Animation.Play` of a paused animation starts a second instance; use `Animation.Resume` to go on with the first.
 
 ---
 
@@ -1131,13 +1397,13 @@ Animation.IsPlaying(name)     -- True if any instance is active -> boolean
 
 Control bone-based skinned mesh animations. See [Skinned Animation](../editor/skinned-animation.md).
 
-Each skinned object can play one clip at a time. Clips are referenced by the **object name** (the object with the Skinned animation component) and the **clip name** (the `name` inside the `.anim` file, which is the animation's name in the model file).
+Each skinned object can play one clip at a time. `object` is the object with the Skinned animation component: its handle (`self`, `Entity.Find`, `Scene.Spawn`) or its name. A name stands for the first object that has it, so use the handle for the copies of a [spawn pool](#spawn-pools). The **clip name** is the `name` inside the `.anim` file, which is the animation's name in the model file.
 
 ### SkinnedAnim.Play
 
 ```lua
-SkinnedAnim.Play(objectName, clipName)
-SkinnedAnim.Play(objectName, clipName, {
+SkinnedAnim.Play(object, clipName)
+SkinnedAnim.Play(object, clipName, {
     loop = true,                -- Loop the animation (default: false)
     fade = 8,                   -- Crossfade frames at 30 fps from the current pose (default: 0, snap)
     onComplete = function()     -- Called when a non-looping clip finishes
@@ -1163,7 +1429,7 @@ SkinnedAnim.Play("MyCharacter", "attack", {
 ### SkinnedAnim.Stop
 
 ```lua
-SkinnedAnim.Stop(objectName)
+SkinnedAnim.Stop(object)
 ```
 
 Stop the skinned animation on the given object. The mesh freezes at its current pose. Also releases any `onComplete` callback.
@@ -1171,18 +1437,29 @@ Stop the skinned animation on the given object. The mesh freezes at its current 
 ### SkinnedAnim.IsPlaying
 
 ```lua
-SkinnedAnim.IsPlaying(objectName) -- -> boolean
+SkinnedAnim.IsPlaying(object) -- -> boolean
 ```
 
-Returns `true` if the named skinned object is currently playing an animation.
+Returns `true` if the named skinned object is currently playing an animation, paused or not.
+
+### SkinnedAnim.Pause
+
+```lua
+SkinnedAnim.Pause(object)    -- Hold one object's clip
+SkinnedAnim.Pause()          -- Hold every clip
+SkinnedAnim.Resume(object)   -- Let it go on; without a name, all
+SkinnedAnim.IsPaused(object) -- -> boolean
+```
+
+Holds the pose, a crossfade included. Unlike `SkinnedAnim.Stop` it keeps the `onComplete` callback. A new clip, from `SkinnedAnim.Play`, a cutscene or an agent's state, is not paused.
 
 ### SkinnedAnim.GetClip
 
 ```lua
-SkinnedAnim.GetClip(objectName) -- -> string or nil
+SkinnedAnim.GetClip(object) -- -> string or nil
 ```
 
-Returns the name of the currently active clip, or `nil` if the object is not playing or not found.
+Returns the name of the clip the object plays or played last, or `nil` if there is no such skinned object. Before anything has played it is the object's first clip. Ask [`SkinnedAnim.IsPlaying`](#skinnedanimisplaying) whether it is still playing.
 
 ```lua
 local clip = SkinnedAnim.GetClip("MyCharacter")
@@ -1194,8 +1471,8 @@ end
 ### SkinnedAnim.GetBone
 
 ```lua
-local pos, rot = SkinnedAnim.GetBone(objectName, bone)  -- bone: name or index
-local pos, rot = SkinnedAnim.GetBone(objectName, bone, offset, rotation)
+local pos, rot = SkinnedAnim.GetBone(object, bone)  -- bone: name or index
+local pos, rot = SkinnedAnim.GetBone(object, bone, offset, rotation)
 ```
 
 Returns where a bone is right now: its world position as a Vec3, and its world rotation as a Vec3 (the same convention as `Entity.GetRotation`). Returns `nil` if the object is not skinned or the bone does not exist. Use it to attach a weapon or an effect to a hand.
@@ -1207,7 +1484,8 @@ local hand = SkinnedAnim.GetBone("Hero", "hand_r")
 if hand then Entity.SetPosition(Entity.Find("Sword"), hand) end
 
 -- A muzzle point 0.1 units along the hand bone's Y axis, and the gun held at a quarter turn.
-local muzzle, rot = SkinnedAnim.GetBone("Hero", "hand_r", Vec3.new(0, 0.1, 0), Vec3.new(0, 0, 0.5))
+local one = FixedPoint.new(1)
+local muzzle, rot = SkinnedAnim.GetBone("Hero", "hand_r", Vec3.new(0, one / 10, 0), Vec3.new(0, 0, one / 2))
 ```
 
 Objects placed from `GetBone` in `onUpdate` draw one frame behind the skinned mesh, because the skin pose is computed before `onUpdate` runs.
@@ -1243,7 +1521,7 @@ Controls.SetEnabledPlayer2(false)
 
 ## Interact
 
-Enable/disable interaction on specific objects.
+Interactable objects: enable or disable them, change their reach, ask if the player is near.
 
 ```lua
 Interact.SetEnabled(object, bool)       -- Enable/disable + hide prompt
@@ -1252,6 +1530,25 @@ Interact.SetRadius(object, radius)      -- How close the player must be, in worl
 Interact.GetRadius(object)              -- -> radius
 Interact.SetFacingAngle(object, angle)  -- How far off-centre the player may face it
 Interact.GetFacingAngle(object)         -- -> angle (1 when the facing check is off)
+Interact.IsInside(object)               -- Is the player within the radius? -> boolean
+Interact.GetTarget()                    -- The object a press would use now -> object or nil
+```
+
+`IsInside` only looks at the radius; [`onInteractEnter` and `onInteractExit`](events.md#player-interaction) run when it changes. `GetTarget` is the object the interact button uses this frame: the closest one in range, faced if it asks for that, with its cooldown over. Between them a script can draw any prompt it likes:
+
+```lua
+function onUpdate(self, dt)
+    UI.SetVisible(prompt, Interact.GetTarget() == self)
+end
+```
+
+The button that uses an object is set per object in the editor. A script can replace it for
+every object at once with `Player.SetAction(PlayerAction.Interact, inputs)`, stick directions
+included, or turn interaction off with `nil`; `Player.ResetActions()` goes back to the editor's
+buttons:
+
+```lua
+Player.SetAction(PlayerAction.Interact, {Input.TRIANGLE, Input.LSUP})
 ```
 
 Radius and facing angle start at the values set in the editor and take effect on the next interaction check, so they can change while the game runs (a weapon swap changing its reach, for example). Radii above about 724 units are clamped.
@@ -1268,6 +1565,76 @@ end
 
 ---
 
+## Trigger
+
+Trigger boxes. A box is its index in the scene, the number `onTriggerEnter` gets; `TriggerBoxes.<object name>` is that index by name.
+
+```lua
+Trigger.IsInside(index)                         -- Is the player in the box? -> boolean
+Trigger.GetInside()                             -- The index of every box the player is in, or nothing
+Trigger.SetEnabled(index, bool)                 -- Turn the box off or on
+Trigger.SetEnabled(index, bool, fireEvents)     -- false: without calling the box's script
+Trigger.IsEnabled(index)                        -- Check state -> boolean
+```
+
+`TriggerBoxes` is a table the export makes for scenes whose scripts use it, from the names of the objects the Trigger boxes are on. Use it rather than a number: indexes change when a Trigger is added or removed. A name that is not one word goes in brackets. Two boxes on objects of one name: it has the first, and the export says so.
+
+```lua
+if Trigger.IsInside(TriggerBoxes.Lava) and not Trigger.IsInside(TriggerBoxes["Stone bridge"]) then
+    applyDamage(1)
+end
+```
+
+A box that is off calls nothing, never has the player inside, and its reverb is off too. Turning it off with the player in it calls its `onTriggerExit`, and turning it on with the player in it calls `onTriggerEnter`, on the next check; pass `false` as `fireEvents` for a change without the call. A box that works once:
+
+```lua
+function onTriggerEnter(index)
+    Trigger.SetEnabled(index, false, false)
+    Audio.Play("ambush")
+end
+```
+
+`GetInside` returns the indexes as separate values, lowest first, so `local first = Trigger.GetInside()` is one of them or `nil`, and `{Trigger.GetInside()}` is all of them.
+
+---
+
+## Collision
+
+The groups of [Hit boxes](../editor/objects.md#hit-box), for objects that touch each other. Events: [`onCollision`, `onCollisionEnd`](events.md#touching-other-objects).
+
+```lua
+Collision.InGroup(object, groups)      -- Is it in one of these groups?
+Collision.IsTouching(object, other)    -- Do the two touch now?
+Collision.GetGroups(object)            -- The groups it is in
+Collision.SetGroups(object, groups)
+Collision.GetHits(object)              -- The groups it hits
+Collision.SetHits(object, groups)
+```
+
+`CollisionGroup.A` to `CollisionGroup.G` are the groups; add them up to name several. `CollisionGroup.Player` is for `SetHits` only.
+
+```lua
+function onCollision(self, other)
+    if Collision.InGroup(other, CollisionGroup.B) then      -- a player's shot
+        takeDamage(self)
+    end
+end
+```
+
+`IsTouching` only knows pairs where one hits a group of the other. An object without a Hit box is in no group and touches nothing.
+
+`SetHits` decides what the object itself is told, `SetGroups` what others are told about it. Both forget what the object touches now, without an `onCollisionEnd`; from the next frame, what still matches is a new touch and calls `onCollision` again. An enemy that cannot be hurt for a while:
+
+```lua
+Collision.SetHits(enemy, 0)
+-- later: a shot still inside it hits it now
+Collision.SetHits(enemy, CollisionGroup.B)
+```
+
+Shots that react to the enemy still do. With `Collision.SetGroups(enemy, 0)` as well, they fly through it.
+
+---
+
 ## Timer
 
 Frame counting.
@@ -1281,7 +1648,7 @@ Returns the number of frames since the current scene loaded. Resets to 0 on each
 
 ## PSXMath
 
-Integer math utilities.
+Math on whole numbers and FixedPoints.
 
 ```lua
 PSXMath.Clamp(value, min, max)     -- Clamp to range
@@ -1292,7 +1659,7 @@ PSXMath.Min(a, b)                  -- Minimum
 PSXMath.Max(a, b)                  -- Maximum
 ```
 
-All operate on fixed-point numbers. Use `FixedPoint.new(1) / 2` for fractional arguments like `t` in Lerp.
+With whole numbers only, the result is a whole number. With a FixedPoint among the arguments the result is a FixedPoint, except for `Sign`, which always gives a whole number. A fraction such as `t` in Lerp must be a FixedPoint: `PSXMath.Lerp(0, 10, FixedPoint.new(1) / 2)` is 5.
 
 ### Trigonometry
 
@@ -1301,7 +1668,7 @@ PSXMath.Cos(degrees)               -- Cosine, angle in DEGREES (0-360)
 PSXMath.Sin(degrees)               -- Sine, angle in DEGREES (0-360)
 ```
 
-These take the angle in **degrees** (a plain integer, not pi-units) and return a fixed-point value using the PS1's hardware trig tables. Convenient for circular/oscillating motion:
+These take the angle in **degrees** (a whole number or a FixedPoint, not pi-units) and return a fixed-point value using the PS1's hardware trig tables. Convenient for circular/oscillating motion:
 
 ```lua
 -- Bob an object up and down
@@ -1315,15 +1682,15 @@ end
 ### Projection
 
 ```lua
-PSXMath.Convert3DTo2D(vec3)        -- Returns screenX, screenY (two numbers)
+PSXMath.Convert3DTo2D(vec3)        -- Returns screenX, screenY, visible
 ```
-Project a 3D world position through the **current camera** to 2D screen coordinates (320x240 space). Returns two numbers. Useful for pinning UI or [immediate-mode lines](#ui) onto a moving 3D object - for example, drawing a marker over an enemy's head.
+Project a 3D world position through the **current camera** to 2D screen coordinates, in pixels of the scene's video mode. `visible` is `false` when the point is behind the camera, and both numbers are 0 then; a point in front of the camera can still be outside the screen. Useful for pinning UI or [immediate-mode lines](#ui) onto a moving 3D object - for example, drawing a marker over an enemy's head.
 
 ```lua
 local enemy = Entity.Find("Enemy")
 local p = Entity.GetPosition(enemy)
-local sx, sy = PSXMath.Convert3DTo2D(p)
-UI.DrawLine({sx - 4, sy}, {sx + 4, sy}, {255, 0, 0})
+local sx, sy, visible = PSXMath.Convert3DTo2D(p)
+if visible then UI.DrawLine({sx - 4, sy}, {sx + 4, sy}, {255, 0, 0}) end
 ```
 
 ---
@@ -1410,7 +1777,7 @@ Development tools.
 ```lua
 Debug.Log(message)
 ```
-Print to the console. Visible in PCSX-Redux stdout when running on emulator.
+Print any value to the console. Visible in PCSX-Redux stdout when running on emulator.
 
 ```lua
 Debug.DrawLine(fromVec3, toVec3 [, colorVec3])
@@ -1418,8 +1785,7 @@ Debug.DrawBox(centerVec3, sizeVec3 [, colorVec3])
 ```
 
 !!! warning "The draw calls are accepted but nothing is drawn"
-    Both functions validate their arguments and return without queueing anything.
-    They are safe to leave in a script - they simply have no visible effect yet.
+    Both functions return without queueing anything. They are safe to leave in a script - they simply have no visible effect yet.
     See [Known Issues](../reference/known-issues.md).
 
 ---
@@ -1472,8 +1838,10 @@ The same position as **two plain integers**, in pixels, on the ground plane.
 
 ```lua
 Actor.GetNavRegion(actor)         -- current nav region index, or nil
-Actor.FindPath(actor, x, y, z)    -- path to a point
+Actor.FindPath(actor, target)     -- path to a point or an actor, or nil
 ```
+
+`target` is one table: a Vec3 or an actor handle. The path is a list of `{x, y, z}` points: the centre of each region the actor has to enter, then the target. It is `nil` when no way leads there, when the path crosses more than 32 regions, or when the scene has no navigation regions or more than 256.
 
 ---
 
@@ -1585,12 +1953,12 @@ Hearing range as a whole number of engine units: see the warning below.
 ```lua
 Agent.SetAlertTimeout(actor, frames)
 ```
-Frames after it last sensed the target before `onTargetLost` runs.
+Frames after it last sensed the target before `onTargetLost` runs. An agent made by a script starts with 90.
 
 ```lua
 Agent.GetLastKnownPos(actor)  -- -> {x, y, z} or nil
 ```
-Where it last saw or heard its target, or nil.
+Where it last saw or heard its target, or nil when it never did. A new target from `Agent.SetTarget` starts at nil again.
 
 !!! warning "The getters return whole numbers"
     `GetSpeed`, `GetVisionRange` and `GetHearingRange` return a plain number, the engine value with its fraction dropped: at the default GTE scaling an 8 m vision range (0.08 engine units) reads back as 0. Keep your own copy of a value you set.
@@ -1814,7 +2182,7 @@ Whether the straight line between two pixels crosses only walkable cells, for li
 ```lua
 Tile.MoveActor(actor, dx, dz, ignoreWalls)  -- -> x, z
 ```
-Moves an actor (an `Actor.Find` or `Actor.GetPlayer` handle) by `dx`, `dz` pixels on its world X and Z, and returns where it ends up, in whole units. X is tried first, then Z, each on its own: a wall stops the move on that axis, so the actor slides along it. The actor's height is left alone. Pass `true` as `ignoreWalls` to move without looking at the map; without a tilemap the whole move is always made. Given something that is not an actor it returns a single null userdata, which is not `nil`.
+Moves an actor (an `Actor.Find` or `Actor.GetPlayer` handle) by `dx`, `dz` pixels on its world X and Z, and returns where it ends up, in whole units. X is tried first, then Z, each on its own: a wall stops the move on that axis, so the actor slides along it. The actor's height is left alone. Pass `true` as `ignoreWalls` to move without looking at the map; without a tilemap the whole move is always made. Given something that is not an actor it returns `nil`.
 
 ### Objects
 
@@ -1828,5 +2196,4 @@ Tile.ObjectAt(i)  -- -> kind, id, x, z
 ```
 Object `i`, counted **from 1**: its kind, its id and the centre of its tile in pixels. Kinds and ids are the numbers set on the brush in the editor; the engine gives them no meaning.
 
-!!! warning "Do not ask past the count"
-    For an index outside 1 to `Tile.ObjectCount()`, `ObjectAt` returns a single value that is **not** `nil` (a null userdata), so `if Tile.ObjectAt(i) then` does not find the end. Loop with `for i = 1, Tile.ObjectCount() do`.
+It is `nil` for an index outside 1 to `Tile.ObjectCount()`.

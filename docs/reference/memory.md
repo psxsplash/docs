@@ -1,3 +1,7 @@
+---
+description: "PS1 memory and performance limits in psxsplash: status bar meters, fixed pools, the profiler overlay and how to stay within budget."
+---
+
 # Memory & Performance
 
 The PS1 has little of everything, and psxsplash games run into the same walls. The editor shows where you stand against each wall while you work.
@@ -19,7 +23,7 @@ At the bottom of the editor, for the scene as it would export right now:
 | Meter | Counts |
 |-------|--------|
 | **VRAM** | Out of 1024 KB: two 320 x 240 framebuffers, the font column, texture atlases and their palettes ([CLUTs](glossary.md#clut-color-look-up-table)) |
-| **SPU RAM** | Out of 512 KB: your [audio clips](../editor/audio.md) |
+| **SPU RAM** | Out of 512 KB: your [audio clips](../editor/audio.md), the largest [song](../editor/audio.md#songs) of the project, and what is kept for reverb |
 | **RAM** | Main RAM left for the scene after the engine: scene data, render buffers, streaming slots, and a per-object cost |
 | **Triangles** | Triangles in the scene (not the number visible at once) |
 
@@ -31,6 +35,7 @@ The numbers come from the same export Play uses, so they follow every edit. The 
 - **Render buffers**: two [ordering tables](glossary.md#ot-ordering-table) and two [primitive buffers](glossary.md#bump-allocator), sized from the scene. See [Render buffers](../editor/scene-settings.md#render-buffers).
 - **Per object**: every object costs RAM at load whether or not it has a script: a few hundred bytes for its runtime state, plus two Lua tables. A scene of a thousand-plus objects can run out of RAM on that alone. The editor warns **Too many objects for RAM** and can select the biggest group. Merging objects (the **Merge meshes** import setting) fixes it.
 - **Streaming slots**, when [world streaming](../editor/world-streaming.md) is on.
+- **A [song](../editor/audio.md#songs)**: its patterns while it plays. In a scene whose scripts call `Music.Play`, also its samples, which pass through main RAM as it starts.
 - **Lua VM and engine state.**
 
 ### Fixed pools
@@ -45,6 +50,7 @@ The engine reserves fixed-size pools for these, which is also why the editor enf
 | Animations | 8 playing at once |
 | Rooms | 31 per scene |
 | Runtime lights | 16 per scene, 4 per mesh |
+| Hit boxes | 128 per scene |
 | `Persist` entries | 16 numbers |
 
 ## The profiler overlay
@@ -56,7 +62,7 @@ A psxsplash built with `make PROFILER=1` draws a pie chart and a table in the co
 | **PF** | The whole game tick, in milliseconds: everything the CPU does for one frame, from the start of animation to the end of the frame's work. It does not include waiting for vblank. At 30 fps a frame has 33.3 ms, at 60 fps 16.7 ms, so a PF above that drops frames. |
 | **AN** | Animation: cutscenes, object animations, screen effects and skinned meshes. |
 | **RN** | Rendering: transforming, clipping and sorting the visible triangles, sprites and UI into the frame's draw list. |
-| **CL** | Collision: the player's box against the scene's colliders, `onCollideWithPlayer` events, trigger boxes and reverb zones. |
+| **CL** | Collision: the player's box against the scene's colliders, `onCollideWithPlayer` events, trigger boxes, reverb zones and hit boxes. |
 | **LU** | Lua: every active object's `onUpdate`. |
 | **CT** | Controls: button events to scripts, interactions and the player's movement input. |
 | **NV** | Navigation: gravity, jumping and keeping the player on the nav regions. |
@@ -68,7 +74,7 @@ To lower each one:
 
 - **RN** is usually the biggest. Draw fewer triangles at once: split indoor scenes into [rooms and portals](../editor/navigation-rooms.md#rooms-and-portals), use fog to shorten the view, and simplify meshes the camera sees from far away. The status bar's triangle meter counts what a frame can see.
 - **LU**: move work out of `onUpdate` into events, and remove `onUpdate` from objects that do not need it.
-- **CL**: fewer colliders and trigger boxes, or simpler boxes.
+- **CL**: fewer colliders and trigger boxes, or simpler boxes. Hit boxes cost by the pairs whose groups match.
 - **AN**: fewer skinned meshes playing at once, and fewer bones.
 - **CT**: button callbacks run every time a button changes, so keep them short.
 - **NV**: fewer, larger nav regions.
@@ -86,7 +92,7 @@ To lower each one:
 
 1. **Use rooms and portals** for indoor scenes, so only visible rooms are drawn. See [Rooms and portals](../editor/navigation-rooms.md#rooms-and-portals).
 2. **Use fog** to shorten how far the console draws.
-3. **Watch the primitive buffer.** If a frame needs more than it holds, the game stops with "Out of memory". The settings show the busiest frame under Play.
+3. **Watch the primitive buffer.** A frame that needs more than it holds leaves triangles out, and stops with "Out of memory" if sprites or text do not fit. The settings show the busiest frame under Play. When that stays far below the buffer's size, type a smaller one: it saves twice the difference in RAM.
 4. **Check FPS** with **Build > Performance Overlay**.
 
 ### Skinned meshes (RAM)

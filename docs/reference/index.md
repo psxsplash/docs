@@ -1,3 +1,7 @@
+---
+description: "Reference material on PS1 development with psxsplash: memory and performance, known issues, a glossary, contributing and the changelog."
+---
+
 # Reference
 
 | Page | Contents |
