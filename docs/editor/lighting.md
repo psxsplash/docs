@@ -43,9 +43,9 @@ A **point** light can instead run on the console, so scripts can move it, recolo
 |---------|-----------|
 | **Auto** | Lit if a runtime light's range reaches the mesh at export. Each triangle gets one shade. |
 | **On** | Always lit, in the same way. Use it for meshes that move into a light's range. |
-| **Smooth** | Always lit, at every vertex, so the light runs across the surface without steps. About three times the cost. |
+| **Smooth** | Always lit, at every vertex, so the light runs across the surface without steps. About three times the cost while a light is changing. |
 | **Off** | Never lit at runtime. |
 
 Use **Smooth** where the single shades show: walls and floors of big triangles, and round shapes. Leave small props on **Auto**.
 
-Every lit triangle costs CPU time. Keep ranges small, and leave lights that never move baked.
+A mesh keeps its lit colours until it or a light reaching it moves, switches or changes colour, so a light that is only switched on and off costs little between switches. A light that moves or flickers lights every triangle again every frame: keep its range small. Leave lights that never change baked.
