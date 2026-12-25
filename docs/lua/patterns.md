@@ -765,3 +765,41 @@ end
 -- Random.GeneratorNumber(52)
 -- Random.GeneratorRange(1,100)
 ```
+
+## What a Line of Lua Costs
+
+A frame at 60 fps is about 564,000 CPU cycles, for the engine and all scripts together. Every name in a script is looked up while it runs, and a dot is one more lookup. Measured on a console:
+
+| Line | Cycles |
+|---|---|
+| `n = n + 1`, `n` is a `local` | 340 |
+| `count = count + 1`, `count` is a global | 1,030 |
+| `g.b.c = 42`, `g` is a global | 1,150 |
+| `y.c = 42`, after `local y = g.b` | 470 |
+| calling `Entity.Something(self)` | 2,090 |
+| calling it through a `local` | 770 |
+
+That is nothing in `onInteract`. In an `onUpdate` that runs on twenty objects it adds up, so look things up once, at the top of the script:
+
+```lua
+local getPosition, setPosition = Entity.GetPosition, Entity.SetPosition
+local step = FixedPoint.new(1) / 64
+local limits = nil
+
+function onCreate(self)
+    limits = Settings.enemies.limits   -- a table another script made
+end
+
+function onUpdate(self, dt)
+    local pos = getPosition(self)
+    if pos.x < limits.right then
+        pos.x = pos.x + step
+        setPosition(self, pos)
+    end
+end
+```
+
+- A `local` holds the value it had when that line ran. If a script later puts another table in `Settings.enemies.limits`, `limits` still has the old one; changes inside the same table are seen.
+- The engine's functions never change, so a `local` for one of them is always safe.
+- A position or a rotation is a new table every time. Ask once per frame and keep it in a `local`: `Entity.GetPosition(self).x` and `Entity.GetPosition(self).z` do all of it twice.
+- Events are cheaper than asking every frame. `onTriggerEnter` runs no Lua until it happens.
