@@ -920,10 +920,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#dynamic-lighting" class="md-nav__link">
+  <a href="#runtime-lighting-on-a-mesh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dynamic lighting
+        Runtime lighting on a mesh
       
     </span>
   </a>
@@ -2163,10 +2163,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#dynamic-lighting" class="md-nav__link">
+  <a href="#runtime-lighting-on-a-mesh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dynamic lighting
+        Runtime lighting on a mesh
       
     </span>
   </a>
@@ -2235,17 +2235,17 @@
 <p>The switch on the component header turns it off. The viewport's <strong>PS1</strong> view shows the baked result on the walls and floor, so you see a light's effect as you move it.</p>
 <h2 id="baked-lighting">Baked lighting<a class="headerlink" href="#baked-lighting" title="Permanent link">&para;</a></h2>
 <p>A mesh with <strong>Lighting: Baked vertex</strong> (the default) gets the scene's lights baked into its vertex colours when the scene exports. It costs nothing at runtime, and it is what the courtyard example uses. Triangles are lit per vertex, so large triangles shade smoothly only if the mesh has vertices to carry it: split big floors and walls if a light looks blotchy.</p>
-<p><strong>Smooth normals</strong> on the mesh changes whether the bake treats surfaces as flat or curved. See <a href="../materials/#mesh-colours-and-lighting">Materials &amp; Bit Depth</a>.</p>
+<p><strong>Smooth normals</strong> on the mesh changes whether the bake, and <a href="#runtime-lighting-on-a-mesh"><strong>Smooth</strong> runtime lighting</a>, treat surfaces as flat or curved. See <a href="../materials/#mesh-colours-and-lighting">Materials &amp; Bit Depth</a>.</p>
 <h2 id="runtime-lights">Runtime lights<a class="headerlink" href="#runtime-lights" title="Permanent link">&para;</a></h2>
-<p>A <strong>point</strong> light can instead run on the console, so scripts can move it, recolour it and switch it on and off with the <a href="../../lua/api-reference/#light"><code>Light</code> API</a>, and <a href="../timeline/#tracks">timeline tracks</a> can animate it. In the scene file this is <code>"runtime": true</code> on the light component (see the scene format notes in the editor's repository); the inspector does not show a switch for it yet.</p>
+<p>A <strong>point</strong> light can instead run on the console, so scripts can move it, recolour it and switch it on and off with the <a href="../../lua/api-reference/#light"><code>Light</code> API</a>, and <a href="../timeline/#tracks">timeline tracks</a> can animate it. Turn on <strong>Runtime</strong> on the light.</p>
 <ul>
 <li>At most <strong>16</strong> runtime lights per scene.</li>
 <li>At most <strong>4</strong> reach one mesh. Extra lights are left out.</li>
 <li>Skinned meshes are not lit at runtime.</li>
 <li>A mesh lit at runtime leaves runtime lights out of its baked colours; every other mesh bakes them in.</li>
 </ul>
-<h3 id="dynamic-lighting">Dynamic lighting<a class="headerlink" href="#dynamic-lighting" title="Permanent link">&para;</a></h3>
-<p>Which meshes runtime lights affect is set per mesh and starts from the model's import settings, <strong>Lighting for new objects</strong>:</p>
+<h3 id="runtime-lighting-on-a-mesh">Runtime lighting on a mesh<a class="headerlink" href="#runtime-lighting-on-a-mesh" title="Permanent link">&para;</a></h3>
+<p><strong>Runtime lighting</strong> on the mesh picks what these lights do to it. A new object takes it from the model's import settings, <strong>Lighting for new objects</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -2256,15 +2256,15 @@
 <tbody>
 <tr>
 <td><strong>Auto</strong></td>
-<td>Lit if a runtime light's range reaches the mesh at export.</td>
+<td>Lit if a runtime light's range reaches the mesh at export. Each triangle gets one shade.</td>
 </tr>
 <tr>
 <td><strong>On</strong></td>
-<td>Always lit. Use it for meshes that move into a light's range.</td>
+<td>Always lit, in the same way. Use it for meshes that move into a light's range.</td>
 </tr>
 <tr>
 <td><strong>Smooth</strong></td>
-<td>Lit per vertex. Smoother on big triangles, at about nine times the cost.</td>
+<td>Always lit, at every vertex, so the light runs across the surface without steps. About three times the cost while a light is changing.</td>
 </tr>
 <tr>
 <td><strong>Off</strong></td>
@@ -2272,7 +2272,8 @@
 </tr>
 </tbody>
 </table>
-<p>Every lit triangle costs CPU time. Keep ranges small, and leave lights that never move baked.</p>
+<p>Use <strong>Smooth</strong> where the single shades show: walls and floors of big triangles, and round shapes. Leave small props on <strong>Auto</strong>.</p>
+<p>A mesh keeps its lit colours until it or a light reaching it moves, switches or changes colour, so a light that is only switched on and off costs little between switches. A light that moves or flickers lights every triangle again every frame: keep its range small. Leave lights that never change baked.</p>
 
 
 
