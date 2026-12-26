@@ -60,7 +60,7 @@ These are the four modes of the PS1's GPU; there is no opacity slider. A darker 
 | **Flat** | One flat colour. |
 | **Mesh colours** | The colours stored in the model file. A model with none shows flat grey (127, 127, 127), and the inspector says so with a **Use baked lighting** fix. |
 
-**Smooth normals** (Baked vertex only) bakes the lighting as if the surface were smoothly curved. Off keeps the model's own normals, for hard edges.
+**Smooth normals** lights the surface as if it were smoothly curved, for **Baked vertex** and for [**Smooth** runtime lighting](lighting.md#runtime-lighting-on-a-mesh). Off keeps the model's own normals, for hard edges.
 
 ## Limits worth knowing
 
