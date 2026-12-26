@@ -33,7 +33,7 @@ Lighting is baked into the grid's points, so the ground is shaded by every baked
 
 ## What it costs
 
-- **RAM:** about 4 bytes a cell, plus 1 KB a layer. 64 x 64 cells with three layers take 20 KB; as a mesh they would take over 400 KB.
+- **RAM:** about 4 bytes a cell, plus 1 KB a layer. 64 x 64 cells with three layers take 20 KB; as a mesh they take over 100 KB.
 - **Triangles:** at most about 2000 a frame at a detail distance of 12, however big the terrain is, and usually under 1600. A longer distance costs more.
 
 The inspector shows both for the selected terrain. Bigger cells cost nothing extra: for more ground, raise the size before the resolution.
