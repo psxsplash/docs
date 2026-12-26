@@ -32,6 +32,7 @@ The numbers come from the same export Play uses, so they follow every edit. The 
 ## Where main RAM goes
 
 - **Scene data**: objects, meshes, collision, navigation, UI, cutscenes, animations, skinned clips, Lua bytecode.
+- **Triangles**, part of the scene data: 52 bytes each up to about 2,500 in a scene. Above that the export lets the triangles of a mesh share their corners, and most take 12 to 20 bytes. Skinned, shiny and streamed meshes stay at 52, and so does a mesh lit at runtime with **Smooth**.
 - **Render buffers**: two [ordering tables](glossary.md#ot-ordering-table) and two [primitive buffers](glossary.md#bump-allocator), sized from the scene. See [Render buffers](../editor/scene-settings.md#render-buffers).
 - **Per object**: every object costs RAM at load whether or not it has a script: a few hundred bytes for its runtime state, plus two Lua tables. A scene of a thousand-plus objects can run out of RAM on that alone. The editor warns **Too many objects for RAM** and can select the biggest group. Merging objects (the **Merge meshes** import setting) fixes it.
 - **Streaming slots**, when [world streaming](../editor/world-streaming.md) is on.

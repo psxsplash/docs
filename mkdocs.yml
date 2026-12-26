@@ -83,6 +83,7 @@ nav:
     - Objects & Components: editor/objects.md
     - Importing Models & Textures: editor/importing.md
     - Materials & Bit Depth: editor/materials.md
+    - Terrain: editor/terrain.md
     - Lighting: editor/lighting.md
     - Shadows: editor/shadows.md
     - The Lua Editor: editor/lua-editor.md
