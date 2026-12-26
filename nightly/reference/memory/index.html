@@ -676,6 +676,8 @@
       
         
       
+        
+      
     
     
     
@@ -803,6 +805,34 @@
     
   
     Materials & Bit Depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/terrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terrain
   
 
     
@@ -2429,6 +2459,7 @@
 <h2 id="where-main-ram-goes">Where main RAM goes<a class="headerlink" href="#where-main-ram-goes" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Scene data</strong>: objects, meshes, collision, navigation, UI, cutscenes, animations, skinned clips, Lua bytecode.</li>
+<li><strong>Triangles</strong>, part of the scene data: 52 bytes each up to about 2,500 in a scene. Above that the export lets the triangles of a mesh share their corners, and most take 12 to 20 bytes. Skinned, shiny and streamed meshes stay at 52, and so does a mesh lit at runtime with <strong>Smooth</strong>.</li>
 <li><strong>Render buffers</strong>: two <a href="../glossary/#ot-ordering-table">ordering tables</a> and two <a href="../glossary/#bump-allocator">primitive buffers</a>, sized from the scene. See <a href="../../editor/scene-settings/#render-buffers">Render buffers</a>.</li>
 <li><strong>Per object</strong>: every object costs RAM at load whether or not it has a script: a few hundred bytes for its runtime state, plus two Lua tables. A scene of a thousand-plus objects can run out of RAM on that alone. The editor warns <strong>Too many objects for RAM</strong> and can select the biggest group. Merging objects (the <strong>Merge meshes</strong> import setting) fixes it.</li>
 <li><strong>Streaming slots</strong>, when <a href="../../editor/world-streaming/">world streaming</a> is on.</li>
