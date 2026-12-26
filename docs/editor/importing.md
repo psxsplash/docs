@@ -34,7 +34,7 @@ Select a model file in the Project panel and the inspector shows its **Import se
 | **Smoothing angle** | With Recompute: faces meeting at less than this angle are shaded smooth across the edge. |
 | **Merge meshes** | On: each placed copy is one object drawing a single mesh. Off: the file's parts become child objects. |
 | **Bit depth for new objects** | The [texture bit depth](materials.md#texture-bit-depth) of objects made from this model from now on. |
-| **Lighting for new objects** | Whether runtime lights light these objects; see [Lighting](lighting.md#dynamic-lighting). |
+| **Lighting for new objects** | Whether runtime lights light these objects; see [Lighting](lighting.md#runtime-lighting-on-a-mesh). |
 
 Merging objects also cuts the RAM each object costs at load. A scene with over a thousand objects can run out of RAM on object count alone, and the scene settings then offer to select the biggest group. **Merge meshes** is the fix.
 
