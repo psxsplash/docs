@@ -1,3 +1,7 @@
+---
+description: "Definitions of PS1 terms used in psxsplash, such as ordering table, GTE, CLUT, SPU, PCdrv, Unirom and BVH."
+---
+
 # Glossary
 
 Terms used in these docs that assume PS1 background.

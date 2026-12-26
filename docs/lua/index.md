@@ -1,3 +1,7 @@
+---
+description: "An introduction to Lua scripting for PlayStation games in psxsplash: where scripts go, their environments and how it differs from standard Lua."
+---
+
 # Lua Scripting
 
 Lua runs all game logic in psxsplash. Scripts move objects, show UI, play sounds, run cutscenes and load scenes. You can write the Lua yourself in the [Lua editor](../editor/lua-editor.md), or build the same logic from blocks in the [block editor](../editor/block-editor.md), which writes Lua for you. A scene can mix both.

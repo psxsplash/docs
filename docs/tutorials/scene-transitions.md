@@ -1,3 +1,7 @@
+---
+description: "How to load another level from a trigger in a psxsplash PS1 game using the build list, Scene.Load and Persist."
+---
+
 # Tutorial: Scene Transitions
 
 A trigger that moves the player from one scene to another.

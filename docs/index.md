@@ -1,3 +1,7 @@
+---
+description: "psxsplash is a PlayStation 1 game maker with the editor, engine and pcsx-redux emulator in one download, for emulator, console or disc."
+---
+
 # psxsplash
 
 psxsplash makes PlayStation 1 games. One download holds the editor, the psxsplash engine and the pcsx-redux emulator: build a scene, press Play, and it boots in the emulator. The same scene runs on a real console over a serial cable, or burns to a disc.

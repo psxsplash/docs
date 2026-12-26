@@ -1,3 +1,7 @@
+---
+description: "The psxsplash scene settings for a PS1 game: scene script, loading screen, build list, VRAM layout, disc, render buffers and memory card."
+---
+
 # Scene Settings
 
 Select nothing (**Edit > Select None**, or click empty space in the viewport) and the inspector shows the scene's settings, one section after another.
@@ -42,6 +46,14 @@ A map of the 1024 x 512 VRAM: the two framebuffers, the font column (x 960) and 
 
 **Volume label** and **Licence** for exported disc images. See [Play, Hardware and Discs](../getting-started/play-and-export.md#export-a-disc-image).
 
+## Fonts and the project file
+
+A project made with a current SplashEdit has one file at its top, `<folder>.psxsplashproj`, that holds the build list, the VRAM areas, the disc and player settings, and the fonts scenes share. Open it with **File > Open...**, drop it on the window, or double-click it: on Linux once `install-desktop-entry.sh` has run, on macOS once SplashEdit has been started, on Windows after picking `splashedit.exe` in **Open with** once.
+
+An older project keeps the same settings in `scenes.list`, `disc.json`, `vram.json` and `player.json`, and goes on working. **Make a project file**, at the bottom of the Project settings tab, moves them into one file. Everyone who works on the project then needs a SplashEdit from after that change.
+
+**Fonts** lists the fonts scenes share. A scene shares one with the link button in its [Scene fonts](ui-canvas.md), and another scene adds it there with **From project**. A change to a shared font reaches every scene that has it once the scene you made it in is saved. The **x** stops sharing a font, and each scene that has it keeps a copy.
+
 ## Render buffers
 
 Two sizes the console allocates for drawing. Both start at **auto**, sized from the scene; type a number to override, and the undo arrow goes back to auto.
@@ -49,7 +61,9 @@ Two sizes the console allocates for drawing. Both start at **auto**, sized from 
 | Buffer | Meaning |
 |--------|---------|
 | **Ordering table** | Depth slots the renderer sorts triangles into, back to front. One slot per depth step, so this is also how far the camera sees: anything wholly beyond it is not drawn. 8 bytes of RAM per slot. |
-| **Primitive buffer** | Bytes of GPU commands one frame can build: every triangle drawn, plus sprites and text. If a frame needs more, the game stops with "Out of memory". It costs twice its size in RAM, once per frame being drawn. |
+| **Primitive buffer** | Bytes of GPU commands one frame can build: every triangle drawn, plus sprites and text. When it runs out, the triangles that do not fit are not drawn; sprites, text and effects that do not fit stop the game with "Out of memory". It costs twice its size in RAM, once per frame being drawn. |
+
+Auto gives the primitive buffer room for every triangle of a small scene. Past 64 KB of them, about 950 textured triangles, it adds half, as a view seldom shows a whole level and what faces away from the camera is never drawn. If Play reports triangles left out because the buffer was full, type a larger number.
 
 While the game runs under Play, the settings add the peaks it actually reached: the farthest depth drawn and the busiest frame's bytes. The section warns when the scene may cut off or run out.
 

@@ -1,3 +1,7 @@
+---
+description: "Paint 2D tile maps for a PlayStation game in psxsplash, with brushes that mark walkable cells and objects such as spawn points."
+---
+
 # Tilemaps
 
 A **tilemap** is a grid of tiles drawn from the cells of one [sprite sheet](sprites.md), the sheet's cell size being the tile size. The engine draws it as a 2D floor behind every sprite, and Lua asks it two things: which pixels can be walked on, and where its tagged **objects** are (a spawn point, a pickup, a switch). A scene has at most one tilemap.

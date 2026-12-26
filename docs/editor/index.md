@@ -1,3 +1,7 @@
+---
+description: "A tour of the psxsplash PS1 editor window: title bar, Scene panel, viewport, Inspector, Project panel and status bar."
+---
+
 # The Editor
 
 ![The editor with the courtyard example](../assets/images/tour.png)
@@ -36,7 +40,7 @@ The tree is for organising. At export the hierarchy is flattened into world posi
 
 The toolbar at the top left picks the transform tool: **Hand** (++q++), **Move** (++w++), **Rotate** (++e++) and **Scale** (++r++). Next to them:
 
-- **Snap** to a 0.25 m grid. With snap off, hold ++ctrl++ while dragging to snap.
+- **Snap** (the magnet): moved objects land on a 0.25 m grid, rotations on steps of 15 degrees and scales on steps of 0.1. The arrow beside it sets the three steps; the editor remembers them. With snap off, hold ++ctrl++ while dragging to snap.
 - **Overlays**: trigger boxes, interaction radii and navigation regions.
 
 At the top right, **Perspective** / **Orthographic** and the view mode:

@@ -1,3 +1,7 @@
+---
+description: "The psxsplash Lua API reference for PS1 games: functions for objects, input, camera, player, UI and multiplayer networking."
+---
+
 # Lua API Reference
 
 Every function the engine gives your Lua scripts, as of the current psxsplash source. Numbers that carry fractions are [fixed-point](fixed-point.md).
@@ -105,6 +109,16 @@ Show or hide an object. Fires `onEnable` or `onDisable` callbacks.
 Entity.IsActive(object)
 ```
 Returns `true` if the object is active.
+
+```lua
+Entity.SetVisible(object, bool)
+```
+With `false` the object is no longer drawn and has no shadow, but it stays active: it still collides, triggers and runs its script. An object whose mesh is marked [Hidden](../editor/objects.md#transform) starts that way.
+
+```lua
+Entity.IsVisible(object)
+```
+Returns `false` for an object hidden with `SetVisible` or marked Hidden, `true` otherwise. It says nothing about being active or on the screen.
 
 ### Position
 
@@ -343,8 +357,9 @@ Returns `true` **every frame** while the button is held down.
 Input.GetAnalog(player, stick)
 ```
 Read an analog stick. `stick` 0 = left stick, 1 = right stick. Returns two values,
-`x, y`, as fixed-point numbers from about -1.0 to 1.0 (0 = centered). On a digital pad the D-pad stands in for
-the left stick, and a mouse gives `0, 0`.
+`x, y`, as fixed-point numbers from about -1.0 to 1.0 (0 = centered). Right and down are positive, so
+the left stick pushed forward gives a negative `y`. On a digital pad the D-pad stands in for
+the left stick and L1 and R1 for the right stick's `x`, and a mouse gives `0, 0`.
 
 ```lua
 Input.GetDevice(player)
@@ -489,7 +504,7 @@ Camera.SetH(h)
 ```
 Set the projection H register. Clamped to 1-1024. Use this to change the field of view at runtime.
 
-The relationship between H and vertical FOV is: $\text{vFOV} = 2 \cdot \arctan\left(\frac{120}{H}\right)$
+The vertical field of view is `2 * arctan(120 / H)`.
 
 | H | Approx. Vertical FOV |
 |---|-----|
@@ -614,6 +629,43 @@ Set players rotation. Accepts Vec3
 
 !!! tip "Check out the example script"
     "Player Position and Rotation" in [Patterns](patterns.md).
+
+### Third person
+
+What a script needs to put the camera behind the player. The editor's **Third person** project template is built on it.
+
+```lua
+Player.SetMoveYaw(yaw)
+```
+Walk by this yaw instead of the way the player faces: forward goes that way, and right to the right of it. Give it the camera's yaw every frame, in the units of `SetRotation` (1 is 180 degrees). `nil` goes back to the player's own facing, and so does the next scene.
+
+```lua
+Player.GetMoveDirection()
+```
+The yaw the controls walked the player toward in the last frame, from -1 to 1, for a body mesh to turn to. `nil` when nothing was held. A wall in the way does not change it.
+
+```lua
+Player.IsGrounded()
+Player.GetVerticalSpeed()
+Player.SetVerticalSpeed(speed)
+```
+`IsGrounded` is `false` in a jump or a fall. The vertical speed is in engine units per second, up positive, and 0 on the ground; setting one above 0 takes the player off the ground, in the air too. In a scene without [navigation](../editor/navigation-rooms.md) the player does not fall: `IsGrounded` is always `true` and setting a speed does nothing. A double jump:
+
+```lua
+local jumped = false
+
+function onButtonPress(self, button, player)
+    if button ~= Input.CROSS or player ~= 1 then return end
+    if Player.IsGrounded() then
+        jumped = false                      -- the built-in jump follows
+    elseif not jumped then
+        jumped = true
+        Player.SetVerticalSpeed(Player.GetProperty(PlayerProperty.JumpVelocity))
+    end
+end
+```
+
+To turn the camera with the right stick or L1 and R1, take them from the player first: `Player.SetAction(PlayerAction.TurnLeft, nil)`, and the same for `TurnRight`, `LookUp` and `LookDown`.
 
 ### Actions
 
@@ -815,6 +867,52 @@ Audio.SetVolume(channel, volume, pan)  -- Adjust mid-playback; without pan it go
 Audio.StopAll()          -- Stop all channels
 ```
 
+### Sounds with a place in the scene
+
+```lua
+Audio.PlayAt(nameOrIndex, where, options)
+```
+Play a clip from a place in the scene, as heard from the camera: it gets quieter with the distance, and moves left and right. Returns channel number (0-23), or -1 if all voices are busy, the clip is unknown, or `where` is not a place.
+
+- `nameOrIndex`: clip name (string) or index (number)
+- `where`: an entity or the player (`Actor.GetPlayer()`), which the sound then follows, or a Vec3
+- `options`: optional table:
+    - `near`: full volume up to this distance (default: the clip's Near in the editor, 2 m unless you change it)
+    - `far`: silence from this distance on (default: the clip's Far, 12 m)
+    - `volume`: 0-128, the loudest the sound gets (default 100)
+    - `falloff`: `"linear"` (default) or `"squared"`, which drops faster close by
+    - `pan`: `false` keeps the sound in the middle (default `true`)
+
+```lua
+local METRE = FixedPoint.new(1) / 100     -- at a GTE scaling of 100
+
+local growl = Audio.PlayAt("growl", self, {
+    near = 2 * METRE, far = 12 * METRE, volume = 100, falloff = "squared"
+})
+
+Audio.PlayAt("splash", Vec3.new(3 * METRE, 0, 5 * METRE))
+```
+
+`near` and `far` are in world units, like positions: metres divided by the scene's [GTE scaling](../editor/scene-settings.md#rendering). `near = 2` is 200 m at the default scaling. Given alone, a `far` that is not more than the clip's Near sets `near` to a sixth of it, and a `near` that is not less than the clip's Far sets `far` to six times it.
+
+- A clip that does not loop is not played when it starts beyond `far`: the call returns -1 and takes no voice.
+- A looping clip keeps its voice while it is out of range, and is heard again when the camera comes back.
+- Every call takes its own voice, so ten enemies can play the same clip at once.
+- When the entity is switched off or goes back to its [spawn pool](#spawn-pools), the sound goes on from where it last was. `Audio.Stop` ends it.
+- An entity that is inactive when the sound starts is not followed: the sound stays where the entity is at that moment, also when it is switched on later. `Audio.Attach` makes it follow then.
+- Close to the camera (0.005, 0.5 m, or `near` when that is more) left and right fade to the middle, so a sound that passes does not jump from ear to ear.
+
+```lua
+Audio.Attach(channel, where)  -- Move the source to another entity, the player or a Vec3
+Audio.Detach(channel)         -- Stop following: the sound keeps the volume it has
+```
+Both work on a sound of `Audio.PlayAt` only. `Audio.Attach` also takes up a sound again after `Audio.Detach`.
+
+`Audio.SetVolume(channel, volume)` on such a sound sets the loudest it gets, and its `pan` is not used. After `Audio.Detach` it sets volume and pan as for any other sound.
+
+!!! note "While the scene is being created"
+    A camera that follows the player is put in its place at the end of the first frame. In `onCreate`, `onSceneCreationStart` and `onSceneCreationEnd`, and in the first `onUpdate`, a clip that does not loop is measured from where the camera was before. Looping clips are right from the end of the first frame.
+
 ### CD-DA Playback
 
 Play music tracks burned onto the disc as CD-DA audio. CD-DA only works when running from a disc image, and the editor writes no CD-DA tracks into the images it makes (see [Audio](../editor/audio.md#cd-da)). Track numbers start at 2 because track 1 is the data track.
@@ -931,6 +1029,52 @@ Scene.GetIndex()
 ```
 Returns the current scene's index (0-based, the position in the [build list](../editor/scene-settings.md#build-scenes)).
 
+### Spawn pools
+
+Objects cannot be created while the game runs. A [spawn pool](../editor/objects.md#spawn-pools) is the way to make bullets, pickups or enemies appear: the scene is exported with a number of hidden copies of an object, and these functions take one out and put it back.
+
+```lua
+Scene.Spawn(poolName, x, y, z [, rotationY])  -- -> object, or nil
+```
+Take a copy out of the pool: it moves to the position, turns to `rotationY` (pi-units, as in `Entity.SetRotationY`) when given, and switches on, which runs its `onEnable`. `nil` when all copies are out, or when no pool has that name. The object works with every `Entity` function.
+
+```lua
+Scene.Despawn(object)  -- -> bool
+```
+Put a copy back: it switches off, which runs its `onDisable`, and the next `Scene.Spawn` can hand it out again. `false`, and nothing happens, for anything that is not a copy that is out. `Entity.SetActive(object, false)` puts it back as well.
+
+A copy comes out as it went back, but for its position: what scripts changed on it (its textures, its script's variables) stays changed until its `onEnable` sets it again.
+
+```lua
+Scene.PoolCount(poolName)  -- -> active, capacity
+```
+How many copies are out, and how many the pool has. Both are 0 for a name no pool has.
+
+```lua
+-- A script on any object: Square drops a rock where the player stands. "rocks" is a pool of 8.
+function onButtonPress(self, button)
+    if button ~= Input.SQUARE then return end
+    local p = Player.GetPosition()
+    if not Scene.Spawn("rocks", p.x, p.y, p.z) then
+        Debug.Log("all 8 rocks are out")
+    end
+end
+
+-- The rock's own script. Every copy runs it, with its own `life`.
+local life = 0
+
+function onEnable(self)
+    life = 60                       -- a copy keeps its old values: set them here
+end
+
+function onUpdate(self, dt)
+    life = life - 1
+    if life <= 0 then Scene.Despawn(self) end
+end
+```
+
+`onCreate` runs once for every copy when the scene loads, not at each spawn. A copy keeps its rotation from the last time it was out when `rotationY` is left out.
+
 ---
 
 ## Room
@@ -949,7 +1093,7 @@ Room.SetVisible(room, visible, force)
 - `visible` true: the room is drawn as usual again, when the camera is in it or sees it through a portal.
 - `visible` and `force` true: the room is drawn whenever it is in view, whether or not a portal leads to it.
 
-`visible` and `force` count as `false` when left out, so `Room.SetVisible(room)` hides the room. A `room` that is not a room number does nothing. Every room is back to normal when a scene loads.
+`visible` and `force` count as `false` when left out, so `Room.SetVisible(room)` hides the room. A `room` that is not a room number does nothing. When a scene loads, every room is as its **At start** says.
 
 ```lua
 Room.IsVisible(room)    -- -> boolean or nil
@@ -1092,6 +1236,42 @@ Cutscene.Play(name, {
 })
 Cutscene.Stop()                -- Stop current cutscene
 Cutscene.IsPlaying()           -- Check if any cutscene is playing -> boolean
+Cutscene.Pause()               -- Hold the cutscene where it is
+Cutscene.Resume()              -- Let it go on
+Cutscene.IsPaused()            -- True while it is held -> boolean
+```
+
+A paused cutscene keeps its place, its `onComplete` and its loop, and `Cutscene.IsPlaying` stays `true`. The camera stays where the cutscene had it. Controller vibration and camera shake stop until it goes on; a sound it has started plays to its end.
+
+---
+
+## Music
+
+[Songs](../editor/audio.md#songs) on the sound chip. A song's `name` is its file name without the extension: 1 to 8 letters, digits or `_`, with lower case read as upper case.
+
+```lua
+Music.Play(name)            -- -> true, or false for a name no song can have
+```
+Play the song from its start, once this frame is over. It repeats until `Music.Stop` or another song, and plays on through `Scene.Load`. If it is already playing, nothing changes. A song that is not on the disc, or does not fit in sound RAM beside the scene's clips, leaves silence and a line in the log. A CD audio track stops for a song.
+
+```lua
+Music.Stop()
+Music.SetVolume(volume)     -- 0 to 128 (the start value), kept from song to song
+Music.IsPlaying()           -- -> true while a song plays
+Music.IsPlaying(name)       -- -> true while that song plays
+```
+
+```lua
+local order, row = Music.Position()
+```
+Where the song is: the position in its order list, from 0, and the row of the pattern there. Nothing when no song plays. Use it to time things to the music:
+
+```lua
+function onUpdate()
+    local order, row = Music.Position()
+    if row and row % 8 == 0 and row ~= last then flash() end
+    last = row
+end
 ```
 
 ---
@@ -1182,7 +1362,13 @@ Animation.Play(name, {
 Animation.Stop(name)           -- Stop all instances of named animation
 Animation.Stop()               -- Stop ALL animations
 Animation.IsPlaying(name)     -- True if any instance is active -> boolean
+Animation.Pause(name)          -- Hold every instance of the named animation
+Animation.Pause()              -- Hold ALL animations
+Animation.Resume(name)         -- Let them go on; without a name, all
+Animation.IsPaused(name)       -- True if an instance is held -> boolean
 ```
+
+A paused animation keeps its place, its `onComplete` and its loop, and `Animation.IsPlaying` stays `true`. `Animation.Play` of a paused animation starts a second instance; use `Animation.Resume` to go on with the first.
 
 ---
 
@@ -1190,13 +1376,13 @@ Animation.IsPlaying(name)     -- True if any instance is active -> boolean
 
 Control bone-based skinned mesh animations. See [Skinned Animation](../editor/skinned-animation.md).
 
-Each skinned object can play one clip at a time. Clips are referenced by the **object name** (the object with the Skinned animation component) and the **clip name** (the `name` inside the `.anim` file, which is the animation's name in the model file).
+Each skinned object can play one clip at a time. `object` is the object with the Skinned animation component: its handle (`self`, `Entity.Find`, `Scene.Spawn`) or its name. A name stands for the first object that has it, so use the handle for the copies of a [spawn pool](#spawn-pools). The **clip name** is the `name` inside the `.anim` file, which is the animation's name in the model file.
 
 ### SkinnedAnim.Play
 
 ```lua
-SkinnedAnim.Play(objectName, clipName)
-SkinnedAnim.Play(objectName, clipName, {
+SkinnedAnim.Play(object, clipName)
+SkinnedAnim.Play(object, clipName, {
     loop = true,                -- Loop the animation (default: false)
     fade = 8,                   -- Crossfade frames at 30 fps from the current pose (default: 0, snap)
     onComplete = function()     -- Called when a non-looping clip finishes
@@ -1222,7 +1408,7 @@ SkinnedAnim.Play("MyCharacter", "attack", {
 ### SkinnedAnim.Stop
 
 ```lua
-SkinnedAnim.Stop(objectName)
+SkinnedAnim.Stop(object)
 ```
 
 Stop the skinned animation on the given object. The mesh freezes at its current pose. Also releases any `onComplete` callback.
@@ -1230,15 +1416,26 @@ Stop the skinned animation on the given object. The mesh freezes at its current 
 ### SkinnedAnim.IsPlaying
 
 ```lua
-SkinnedAnim.IsPlaying(objectName) -- -> boolean
+SkinnedAnim.IsPlaying(object) -- -> boolean
 ```
 
-Returns `true` if the named skinned object is currently playing an animation.
+Returns `true` if the named skinned object is currently playing an animation, paused or not.
+
+### SkinnedAnim.Pause
+
+```lua
+SkinnedAnim.Pause(object)    -- Hold one object's clip
+SkinnedAnim.Pause()          -- Hold every clip
+SkinnedAnim.Resume(object)   -- Let it go on; without a name, all
+SkinnedAnim.IsPaused(object) -- -> boolean
+```
+
+Holds the pose, a crossfade included. Unlike `SkinnedAnim.Stop` it keeps the `onComplete` callback. A new clip, from `SkinnedAnim.Play`, a cutscene or an agent's state, is not paused.
 
 ### SkinnedAnim.GetClip
 
 ```lua
-SkinnedAnim.GetClip(objectName) -- -> string or nil
+SkinnedAnim.GetClip(object) -- -> string or nil
 ```
 
 Returns the name of the clip the object plays or played last, or `nil` if there is no such skinned object. Before anything has played it is the object's first clip. Ask [`SkinnedAnim.IsPlaying`](#skinnedanimisplaying) whether it is still playing.
@@ -1253,8 +1450,8 @@ end
 ### SkinnedAnim.GetBone
 
 ```lua
-local pos, rot = SkinnedAnim.GetBone(objectName, bone)  -- bone: name or index
-local pos, rot = SkinnedAnim.GetBone(objectName, bone, offset, rotation)
+local pos, rot = SkinnedAnim.GetBone(object, bone)  -- bone: name or index
+local pos, rot = SkinnedAnim.GetBone(object, bone, offset, rotation)
 ```
 
 Returns where a bone is right now: its world position as a Vec3, and its world rotation as a Vec3 (the same convention as `Entity.GetRotation`). Returns `nil` if the object is not skinned or the bone does not exist. Use it to attach a weapon or an effect to a hand.
@@ -1377,6 +1574,43 @@ end
 ```
 
 `GetInside` returns the indexes as separate values, lowest first, so `local first = Trigger.GetInside()` is one of them or `nil`, and `{Trigger.GetInside()}` is all of them.
+
+---
+
+## Collision
+
+The groups of [Hit boxes](../editor/objects.md#hit-box), for objects that touch each other. Events: [`onCollision`, `onCollisionEnd`](events.md#touching-other-objects).
+
+```lua
+Collision.InGroup(object, groups)      -- Is it in one of these groups?
+Collision.IsTouching(object, other)    -- Do the two touch now?
+Collision.GetGroups(object)            -- The groups it is in
+Collision.SetGroups(object, groups)
+Collision.GetHits(object)              -- The groups it hits
+Collision.SetHits(object, groups)
+```
+
+`CollisionGroup.A` to `CollisionGroup.G` are the groups; add them up to name several. `CollisionGroup.Player` is for `SetHits` only.
+
+```lua
+function onCollision(self, other)
+    if Collision.InGroup(other, CollisionGroup.B) then      -- a player's shot
+        takeDamage(self)
+    end
+end
+```
+
+`IsTouching` only knows pairs where one hits a group of the other. An object without a Hit box is in no group and touches nothing.
+
+`SetHits` decides what the object itself is told, `SetGroups` what others are told about it. Both forget what the object touches now, without an `onCollisionEnd`; from the next frame, what still matches is a new touch and calls `onCollision` again. An enemy that cannot be hurt for a while:
+
+```lua
+Collision.SetHits(enemy, 0)
+-- later: a shot still inside it hits it now
+Collision.SetHits(enemy, CollisionGroup.B)
+```
+
+Shots that react to the enemy still do. With `Collision.SetGroups(enemy, 0)` as well, they fly through it.
 
 ---
 

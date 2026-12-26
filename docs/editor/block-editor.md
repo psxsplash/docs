@@ -1,3 +1,7 @@
+---
+description: "Visual scripting for PS1 games in psxsplash: snap blocks into stacks, use variables, and turn them into the Lua that runs on the console."
+---
+
 # The Block Editor
 
 ![The block editor: palette, canvas, variables and the generated Lua](../assets/images/blocks.png)
@@ -32,7 +36,7 @@ Rounded and pointed blocks (**Operators**, **Variables**, positions) are values.
 
 | Category | Blocks |
 |----------|--------|
-| **Events** | when created, every frame, when the player touches me, when the player interacts, when the player comes in range, when the player goes out of range, when *button* is pressed, when *button* is released, when enabled, when disabled, when the scene starts, when the player enters the trigger, when the player leaves the trigger, when timeline event *name* fires |
+| **Events** | when created, every frame, when the player touches me, when the player interacts, when the player comes in range, when the player goes out of range, when this hits something, when this stops touching it, when this leaves the walkable floor, when *button* is pressed, when *button* is released, when enabled, when disabled, when the scene starts, when the player enters the trigger, when the player leaves the trigger, when timeline event *name* fires |
 | **Control** | wait *n* seconds, if, if/else, repeat, while, repeat until, wait until, stop this script |
 | **Objects** | show, hide, move by, move to, x/y/z position of, start particles, stop particles, burst particles, turn trigger on/off, player in trigger?, player in range of? |
 | **Sound and scenes** | play sound, play cutscene, load scene, event's number |

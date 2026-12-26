@@ -1,3 +1,7 @@
+---
+description: "How to make cutscenes and animations for PS1 in psxsplash with timeline tracks and keys for camera, objects, lights, UI and sound."
+---
+
 # Cutscenes & Animations
 
 ![The timeline under the viewport](../assets/images/timeline.webp)

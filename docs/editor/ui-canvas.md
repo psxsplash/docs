@@ -1,3 +1,7 @@
+---
+description: "Build HUDs, menus and prompts for a PS1 game on psxsplash UI canvases, edited at 320 x 240 and driven from scripts."
+---
+
 # UI Canvases
 
 ![The UI tab with the courtyard HUD](../assets/images/ui.png)
@@ -22,14 +26,16 @@ A scene can have up to 24 canvases and 256 elements in total (255 in one canvas)
 | **Image** | A texture from the project |
 | **Progress bar** | A bar filled from 0 to 100 |
 | **Line** | A line between two points, with a handle at each end |
+| **Triangle** | Three points of its rectangle, plain or with a texture |
 
 All elements have a **Name** (what Lua and timeline tracks find them by), **Visible**, **Position** and **Size** in pixels, an **Anchor** (what the position stays relative to if the screen size changes; stretched sides follow both edges) and a **Colour**.
 
 Per type:
 
-- **Text** has the **Text** itself and a **Font**: the built-in system font (8 x 16, fixed width), or one of the scene's fonts. Fonts live in the scene file; see the scene format notes in the editor's repository. At most 3 fonts per scene. A font with **Grey levels** on keeps up to 15 shades of grey instead of only white: a bitmap font's brightness, or a TrueType font's antialiasing. The text colour still tints them, and the font takes one more row of VRAM for its palette.
+- **Text** has the **Text** itself and a **Font**: the built-in system font (8 x 16, fixed width), or one of the scene's fonts. Fonts are added and edited under **Scene fonts**, in the canvas's own settings, at most 3 per scene. They belong to the scene, or are [shared by the project's scenes](scene-settings.md#fonts-and-the-project-file). A font with **Grey levels** on keeps up to 15 shades of grey instead of only white: a bitmap font's brightness, or a TrueType font's antialiasing. The text colour still tints them, and the font takes one more row of VRAM for its palette.
 - **Image** has a **Texture** (**Browse** copies a file from outside the project into `textures/`), **Native size**, **Bit depth** (4 and 8 bpp use a palette and less VRAM) and **Cutout** (transparent texels, alpha under half, are left out instead of drawn black). Set **Sheet** to one of the scene's [sprite sheets](sprites.md) and the Image shows a single cell instead: click the cell in the picker, and **Snap size** sets the size to one cell. Renaming the sheet carries the Images along. A **Colour** of `#808080` draws the texture as it is; brighter values brighten it, up to double at white.
 - **Progress bar** has a **Value**, 0 to 100.
+- **Triangle** has **Point A**, **B** and **C**, in pixels from the top-left corner of its rectangle: type them or drag the round handles. Moving or resizing the rectangle takes the points along. **Colour A** to **C** shade it from point to point (`#808080` changes nothing). With a **Texture** or a **Sheet** cell, the picture lies over the rectangle and the points cut their triangle out of it; set **Texel A** to **C** to put other parts of the picture under the points, and **Lay over the rect** to go back.
 
 ## Canvases
 
