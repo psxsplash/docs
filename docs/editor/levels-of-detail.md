@@ -25,6 +25,7 @@ The editor cannot always make a simpler mesh: it keeps texture seams, the edges 
 ## On the console
 
 - All levels are in RAM all the time. Levels save time per frame, not memory. The triangle meter counts them all, and **in view** the largest of each object.
+- An object with levels is drawn or left out as a whole, where other meshes are cut down to the parts in view. So give levels to separate objects, not to one mesh that is the whole scene.
 - The levels move, turn and switch on and off with their object. They have no script and no collider: collisions always use the object's own.
 - A script sees one object, not one per level. Moving, turning and scrolling the texture show on every level; other changes to its look, such as a new texture, show on its own mesh only.
 - Past **Hide from** its blob shadow is gone too, and so is a decal once everything it lies on is hidden. On the simpler levels a decal stays where it is on the object's own mesh.
