@@ -754,7 +754,7 @@ UI.IsVisible(handle)
 ### Text
 
 ```lua
-UI.SetText(handle, text)                -- Max 63 characters
+UI.SetText(handle, text)                -- Max 63 characters; keeps the element's Align
 UI.GetText(handle)                      -- Returns string
 ```
 
