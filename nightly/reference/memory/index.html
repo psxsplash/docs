@@ -678,6 +678,8 @@
       
         
       
+        
+      
     
     
     
@@ -889,6 +891,34 @@
     
   
     Shadows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/levels-of-detail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Levels of Detail
   
 
     
@@ -2557,7 +2587,7 @@
 <p>Each row shows milliseconds and its share of PF. The pie shows the same shares.</p>
 <p>To lower each one:</p>
 <ul>
-<li><strong>RN</strong> is usually the biggest. Draw fewer triangles at once: split indoor scenes into <a href="../../editor/navigation-rooms/#rooms-and-portals">rooms and portals</a>, use fog to shorten the view, and simplify meshes the camera sees from far away. The status bar's triangle meter counts what a frame can see.</li>
+<li><strong>RN</strong> is usually the biggest. Draw fewer triangles at once: split indoor scenes into <a href="../../editor/navigation-rooms/#rooms-and-portals">rooms and portals</a>, use fog to shorten the view, and give objects you see from far away <a href="../../editor/levels-of-detail/">levels of detail</a>. The status bar's triangle meter counts what a frame can see.</li>
 <li><strong>LU</strong>: move work out of <code>onUpdate</code> into events, and remove <code>onUpdate</code> from objects that do not need it.</li>
 <li><strong>CL</strong>: fewer colliders and trigger boxes, or simpler boxes. Hit boxes cost by the pairs whose groups match.</li>
 <li><strong>AN</strong>: fewer skinned meshes playing at once, and fewer bones.</li>
