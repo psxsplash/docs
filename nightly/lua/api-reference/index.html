@@ -4977,7 +4977,7 @@ Moves the camera right along its rotation.</p>
 Returns the camera's forward vector as Vec3 <code>{x, y, z}</code></p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">GetH</span><span class="p">()</span>
 </code></pre></div>
-Returns the current projection plane distance (H register). Default is 120. Higher values = narrower FOV (more telephoto), lower = wider FOV.</p>
+Returns the current projection plane distance (H register). Default is 120, or the scene's <a href="../../editor/scene-settings/#rendering">Field of view</a>. Higher values = narrower FOV (more telephoto), lower = wider FOV.</p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="nv">Camera</span><span class="p">.</span><span class="nf">SetH</span><span class="p">(</span><span class="nv">h</span><span class="p">)</span>
 </code></pre></div>
 Set the projection H register. Clamped to 1-1024. Use this to change the field of view at runtime.</p>

@@ -2476,6 +2476,10 @@
 <td>On by default. Distant objects fade in from the background colour as they come within drawing distance, instead of appearing all at once. Works with fog on or off.</td>
 </tr>
 <tr>
+<td><strong>Field of view</strong></td>
+<td>How tall the view is when the scene starts, in degrees, with the projection distance H beside it (90 is H 120, the default). <code>Camera.SetH</code>, a Fixed camera and a cutscene's Camera H change it while playing. A scene left at 90 starts at what an earlier scene's <code>Camera.SetH</code> set, unless a scene in between had its own value.</td>
+</tr>
+<tr>
 <td><strong>GTE scaling</strong></td>
 <td>Editor units per PS1 unit, default 100. Positions export as value divided by this, in 16-bit fixed point, so everything must sit within 8 x the scaling of the origin: 800 m at 100. Smaller is finer, larger reaches farther.</td>
 </tr>
