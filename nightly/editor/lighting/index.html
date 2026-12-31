@@ -940,6 +940,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#painted-lighting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Painted lighting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#runtime-lights" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2211,6 +2222,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#painted-lighting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Painted lighting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#runtime-lights" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2296,6 +2318,48 @@
 <h2 id="baked-lighting">Baked lighting<a class="headerlink" href="#baked-lighting" title="Permanent link">&para;</a></h2>
 <p>A mesh with <strong>Lighting: Baked vertex</strong> (the default) gets the scene's lights baked into its vertex colours when the scene exports. It costs nothing at runtime, and it is what the courtyard example uses. Triangles are lit per vertex, so large triangles shade smoothly only if the mesh has vertices to carry it: split big floors and walls if a light looks blotchy.</p>
 <p><strong>Smooth normals</strong> on the mesh changes whether the bake, and <a href="#runtime-lighting-on-a-mesh"><strong>Smooth</strong> runtime lighting</a>, treat surfaces as flat or curved. See <a href="../materials/#mesh-colours-and-lighting">Materials &amp; Bit Depth</a>.</p>
+<h2 id="painted-lighting">Painted lighting<a class="headerlink" href="#painted-lighting" title="Permanent link">&para;</a></h2>
+<p>A mesh with <strong>Lighting: Painted</strong> exports vertex colours you paint yourself. Select one or more meshes, pick the brush in the viewport's toolbar (<span class="keys"><kbd class="key-b">B</kbd></span>) and drag over them. The first stroke switches a mesh to <strong>Painted</strong>, starting from the colours it had. A stroke is one undo step.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colour</td>
+<td>The brush colour. <span class="keys"><kbd class="key-control">Ctrl</kbd></span> + click in the viewport picks up the colour under the cursor.</td>
+</tr>
+<tr>
+<td><strong>Radius</strong></td>
+<td>The brush size in metres.</td>
+</tr>
+<tr>
+<td><strong>Strength</strong></td>
+<td>How far a stroke takes a vertex towards the colour, 0 to 1. Going over it again in the same stroke adds nothing.</td>
+</tr>
+<tr>
+<td><strong>Falloff</strong></td>
+<td>0 is a hard edge, 1 fades from the centre to the rim.</td>
+</tr>
+<tr>
+<td><strong>Fill</strong></td>
+<td>Sets every vertex of the selected meshes to the brush colour.</td>
+</tr>
+<tr>
+<td><strong>Bake occlusion</strong></td>
+<td>Darkens the selected meshes where other geometry closes in around them, on top of the colours they have. <strong>Distance</strong> is how far away geometry still counts, <strong>Strength</strong> how dark it gets.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Only vertices take colour, so a big triangle needs to be split before it can hold detail.</li>
+<li>Painted colours do not follow the scene's ambient colour or its baked lights afterwards.</li>
+<li><strong>Clear paint</strong> on the Mesh component removes the colours and goes back to <strong>Baked vertex</strong>. If the model later has a different number of vertices, the paint no longer fits: the mesh exports baked lighting and the inspector says so.</li>
+<li>Skinned meshes cannot be painted. For an object in a prefab instance, open the prefab and paint it there. A terrain has <a href="../terrain/">its own tools</a>.</li>
+</ul>
 <h2 id="runtime-lights">Runtime lights<a class="headerlink" href="#runtime-lights" title="Permanent link">&para;</a></h2>
 <p>A <strong>point</strong> light can instead run on the console, so scripts can move it, recolour it and switch it on and off with the <a href="../../lua/api-reference/#light"><code>Light</code> API</a>, and <a href="../timeline/#tracks">timeline tracks</a> can animate it. Turn on <strong>Runtime</strong> on the light.</p>
 <ul>
