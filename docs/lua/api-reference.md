@@ -497,7 +497,7 @@ Returns the camera's forward vector as Vec3 `{x, y, z}`
 ```lua
 Camera.GetH()
 ```
-Returns the current projection plane distance (H register). Default is 120. Higher values = narrower FOV (more telephoto), lower = wider FOV.
+Returns the current projection plane distance (H register). Default is 120, or the scene's [Field of view](../editor/scene-settings.md#rendering). Higher values = narrower FOV (more telephoto), lower = wider FOV.
 
 ```lua
 Camera.SetH(h)

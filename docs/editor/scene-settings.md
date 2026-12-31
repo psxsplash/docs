@@ -22,6 +22,7 @@ Every cutscene and animation in the scene, each with **Edit in timeline**. See [
 | **Fog** | Fades distant triangles to the background colour, and culls anything wholly past the fog wall. |
 | **Density** | Fog density, 1 to 10. Kept while fog is off. |
 | **Edge fade** | On by default. Distant objects fade in from the background colour as they come within drawing distance, instead of appearing all at once. Works with fog on or off. |
+| **Field of view** | How tall the view is when the scene starts, in degrees, with the projection distance H beside it (90 is H 120, the default). `Camera.SetH`, a Fixed camera and a cutscene's Camera H change it while playing. A scene left at 90 starts at what an earlier scene's `Camera.SetH` set, unless a scene in between had its own value. |
 | **GTE scaling** | Editor units per PS1 unit, default 100. Positions export as value divided by this, in 16-bit fixed point, so everything must sit within 8 x the scaling of the origin: 800 m at 100. Smaller is finer, larger reaches farther. |
 | **Scene type** | Exterior or Interior. Stored in the scene, but the engine does not read it: culling follows [Room objects](navigation-rooms.md#rooms-and-portals). |
 

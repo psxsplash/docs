@@ -55,7 +55,7 @@ The axis widget at the top right shows the camera's orientation.
 | Left click | Select (with Hand, left drag pans) |
 | Right drag | Look around; hold ++w++ ++a++ ++s++ ++d++ ++q++ ++e++ to fly, wheel sets the fly speed |
 | Middle drag | Pan |
-| Wheel | Move in and out |
+| Wheel | Move in and out. In the Player view, where the camera is the player's, it enlarges the picture around the pointer instead: a pan drag moves it, the percentage button goes back to 100% |
 | ++alt++ + left drag | Orbit |
 | ++alt++ + right drag | Zoom |
 | ++f++ | Frame the selection; ++shift+f++ keeps following it |
