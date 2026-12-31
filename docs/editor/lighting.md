@@ -26,6 +26,24 @@ A mesh with **Lighting: Baked vertex** (the default) gets the scene's lights bak
 
 **Smooth normals** on the mesh changes whether the bake, and [**Smooth** runtime lighting](#runtime-lighting-on-a-mesh), treat surfaces as flat or curved. See [Materials & Bit Depth](materials.md#mesh-colours-and-lighting).
 
+## Painted lighting
+
+A mesh with **Lighting: Painted** exports vertex colours you paint yourself. Select one or more meshes, pick the brush in the viewport's toolbar (++b++) and drag over them. The first stroke switches a mesh to **Painted**, starting from the colours it had. A stroke is one undo step.
+
+| Control | Does |
+|---------|------|
+| Colour | The brush colour. ++ctrl++ + click in the viewport picks up the colour under the cursor. |
+| **Radius** | The brush size in metres. |
+| **Strength** | How far a stroke takes a vertex towards the colour, 0 to 1. Going over it again in the same stroke adds nothing. |
+| **Falloff** | 0 is a hard edge, 1 fades from the centre to the rim. |
+| **Fill** | Sets every vertex of the selected meshes to the brush colour. |
+| **Bake occlusion** | Darkens the selected meshes where other geometry closes in around them, on top of the colours they have. **Distance** is how far away geometry still counts, **Strength** how dark it gets. |
+
+- Only vertices take colour, so a big triangle needs to be split before it can hold detail.
+- Painted colours do not follow the scene's ambient colour or its baked lights afterwards.
+- **Clear paint** on the Mesh component removes the colours and goes back to **Baked vertex**. If the model later has a different number of vertices, the paint no longer fits: the mesh exports baked lighting and the inspector says so.
+- Skinned meshes cannot be painted. For an object in a prefab instance, open the prefab and paint it there. A terrain has [its own tools](terrain.md).
+
 ## Runtime lights
 
 A **point** light can instead run on the console, so scripts can move it, recolour it and switch it on and off with the [`Light` API](../lua/api-reference.md#light), and [timeline tracks](timeline.md#tracks) can animate it. Turn on **Runtime** on the light.

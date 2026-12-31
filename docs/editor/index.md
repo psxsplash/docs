@@ -38,7 +38,7 @@ The tree is for organising. At export the hierarchy is flattened into world posi
 
 ## Viewport
 
-The toolbar at the top left picks the transform tool: **Hand** (++q++), **Move** (++w++), **Rotate** (++e++) and **Scale** (++r++). Next to them:
+The toolbar at the top left picks the transform tool: **Hand** (++q++), **Move** (++w++), **Rotate** (++e++) and **Scale** (++r++). The brush (++b++) [paints vertex colours](lighting.md#painted-lighting). Next to them:
 
 - **Snap** (the magnet): moved objects land on a 0.25 m grid, rotations on steps of 15 degrees and scales on steps of 0.1. The arrow beside it sets the three steps; the editor remembers them. With snap off, hold ++ctrl++ while dragging to snap.
 - **Overlays**: trigger boxes, interaction radii and navigation regions.
