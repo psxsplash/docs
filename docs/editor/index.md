@@ -42,8 +42,12 @@ The toolbar at the top left picks the transform tool: **Hand** (++q++), **Move**
 
 - **Snap** (the magnet): moved objects land on a 0.25 m grid, rotations on steps of 15 degrees and scales on steps of 0.1. The arrow beside it sets the three steps; the editor remembers them. With snap off, hold ++ctrl++ while dragging to snap.
 - **Overlays**: trigger boxes, interaction radii and navigation regions.
+- **Particle emitters**: plays every emitter in the scene. See [Particle Emitters](particles.md#scene-view-preview).
+- **Cull back faces**: meshes show only the side the console draws.
+- **Wireframe**: meshes drawn as edges.
+- **UI**: each click goes to the next of three states: UI hidden, UI over the scene, UI only. It shows the canvases that are visible when the scene starts, without the loading screen, in the game's 4:3 frame. Edit them in the [UI tab](ui-canvas.md).
 
-At the top right, **Perspective** / **Orthographic** and the view mode:
+At the top right, the camera (**Perspective**, **Orthographic** or [**Player**](#player-view)) and the view mode:
 
 - **PS1** draws the scene the way the console will: 320x240, 15-bit colour with dithering, affine texture mapping, the exported vertex lighting and fog. The caption at the bottom left says so.
 - **Clean** draws it plainly, for placing things.
@@ -60,6 +64,14 @@ The axis widget at the top right shows the camera's orientation.
 | ++alt++ + right drag | Zoom |
 | ++f++ | Frame the selection; ++shift+f++ keeps following it |
 | ++ctrl+shift+f++ | Move the selection to the camera (Align with View) |
+
+### Player view
+
+**Player** in the camera menu looks through the player's eyes at the place where the player starts, as the game does. What falls outside the game's 4:3 picture is shaded. You can still select and move objects. Pick **Perspective** to get your own camera back.
+
+The scene needs an active player object; the caption at the bottom left names the one it uses. With a cutscene that moves the camera open in the [timeline](timeline.md), the view shows that camera at the playhead.
+
+The slider at the bottom right tries out another projection distance H (`Camera.SetH`): higher is narrower, lower is wider. The value stays in the editor and does not change the scene. The button beside it resets it.
 
 ## Middle panel tabs
 
