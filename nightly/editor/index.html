@@ -2122,6 +2122,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Viewport">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#player-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Player view
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2243,8 +2260,12 @@
 <ul>
 <li><strong>Snap</strong> (the magnet): moved objects land on a 0.25 m grid, rotations on steps of 15 degrees and scales on steps of 0.1. The arrow beside it sets the three steps; the editor remembers them. With snap off, hold <span class="keys"><kbd class="key-control">Ctrl</kbd></span> while dragging to snap.</li>
 <li><strong>Overlays</strong>: trigger boxes, interaction radii and navigation regions.</li>
+<li><strong>Particle emitters</strong>: plays every emitter in the scene. See <a href="particles/#scene-view-preview">Particle Emitters</a>.</li>
+<li><strong>Cull back faces</strong>: meshes show only the side the console draws.</li>
+<li><strong>Wireframe</strong>: meshes drawn as edges.</li>
+<li><strong>UI</strong>: each click goes to the next of three states: UI hidden, UI over the scene, UI only. It shows the canvases that are visible when the scene starts, without the loading screen, in the game's 4:3 frame. Edit them in the <a href="ui-canvas/">UI tab</a>.</li>
 </ul>
-<p>At the top right, <strong>Perspective</strong> / <strong>Orthographic</strong> and the view mode:</p>
+<p>At the top right, the camera (<strong>Perspective</strong>, <strong>Orthographic</strong> or <a href="#player-view"><strong>Player</strong></a>) and the view mode:</p>
 <ul>
 <li><strong>PS1</strong> draws the scene the way the console will: 320x240, 15-bit colour with dithering, affine texture mapping, the exported vertex lighting and fog. The caption at the bottom left says so.</li>
 <li><strong>Clean</strong> draws it plainly, for placing things.</li>
@@ -2292,6 +2313,10 @@
 </tr>
 </tbody>
 </table>
+<h3 id="player-view">Player view<a class="headerlink" href="#player-view" title="Permanent link">&para;</a></h3>
+<p><strong>Player</strong> in the camera menu looks through the player's eyes at the place where the player starts, as the game does. What falls outside the game's 4:3 picture is shaded. You can still select and move objects. Pick <strong>Perspective</strong> to get your own camera back.</p>
+<p>The scene needs an active player object; the caption at the bottom left names the one it uses. With a cutscene that moves the camera open in the <a href="timeline/">timeline</a>, the view shows that camera at the playhead.</p>
+<p>The slider at the bottom right tries out another projection distance H (<code>Camera.SetH</code>): higher is narrower, lower is wider. The value stays in the editor and does not change the scene. The button beside it resets it.</p>
 <h2 id="middle-panel-tabs">Middle panel tabs<a class="headerlink" href="#middle-panel-tabs" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Scene</strong>: the viewport.</li>
