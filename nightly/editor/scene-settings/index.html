@@ -682,6 +682,8 @@
       
         
       
+        
+      
     
     
     
@@ -1006,6 +1008,34 @@
     
   
     UI Canvases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../languages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Languages
   
 
     
@@ -2496,6 +2526,7 @@
 <p class="admonition-title">The progress bar must be named <code>loading</code></p>
 <p>The engine fills only a progress bar whose <strong>Name</strong> is exactly <code>loading</code>, from 0 to 100 as the scene loads. A bar with any other name stays at its initial value, and the settings warn you. The loading screen is drawn directly while the scene loads, so animation tracks and <code>UI.SetProgress</code> do not run on it. <strong>Line</strong> elements are not drawn on it either.</p>
 </div>
+<p>Texts with a key show the player's language, except on the first one after power-on. See <a href="../languages/#loading-screens">Languages</a>.</p>
 <h2 id="build-scenes">Build scenes<a class="headerlink" href="#build-scenes" title="Permanent link">&para;</a></h2>
 <p>The scenes that Play and Export write, in order. <strong>Add scene</strong> picks from the <code>.scene</code> files in the project; the arrows reorder and the <strong>x</strong> takes one out. Play and Export start at scene 0, and <code>Scene.Load(i)</code> opens scene <em>i</em> of this list. With an empty list, the open scene is written alone.</p>
 <h2 id="vram-layout">VRAM layout<a class="headerlink" href="#vram-layout" title="Permanent link">&para;</a></h2>
