@@ -65,6 +65,8 @@ The other way, `n + 0.0` makes a FixedPoint of a whole number, and `FixedPoint.n
 
 A `for i = first, last, step` loop counts in whole numbers only.
 
+A FixedPoint is a value, like a whole number: `y = x` copies it. Scripts for an older psxsplash could write to its `_raw` field. That is an error now, so write `x = FixedPoint.newFromRaw(n)` where it says `x._raw = n`. Reading `x._raw` still works, and is the same as `x:raw()`.
+
 ## Rotation Values
 
 Rotations use **pi-units**: 1024 internal units = pi radians = 180 degrees.
