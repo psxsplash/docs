@@ -99,6 +99,7 @@ nav:
     - Skinned Animation: editor/skinned-animation.md
     - Player, Navigation & Rooms: editor/navigation-rooms.md
     - Agents (NPCs): editor/agents.md
+    - Paths: editor/paths.md
     - Audio: editor/audio.md
     - Scene Settings: editor/scene-settings.md
     - World Streaming: editor/world-streaming.md

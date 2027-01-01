@@ -2119,6 +2119,38 @@ Drawing order, 0 (front) to 11; a higher number is drawn as 11. All sprites are 
 
 ---
 
+## Path
+
+Objects, agents and the camera on a [path](../editor/paths.md). A scene without a Path component doesn't have this table.
+
+A path is named by its object's name, or given as the object (`self`, `Entity.Find("Mine track")`). Where it says `who`, the object of a follower also works, for that one alone, and the `Camera` table, for the camera's ride. Progress is a whole number of percent, from 0 to 100.
+
+```lua
+Path.Start(path)                    -- Starts its followers; nothing while they ride
+Path.Stop(path)                     -- They stay where they are
+Path.IsRunning(who)                 -- -> boolean
+Path.GetProgress(who)               -- -> number, or nil for an unknown path or a camera that rides none
+Path.SetProgress(who, percent)
+Path.RideCamera(path, faceAlong)    -- The camera leaves the player and rides, looking along the path
+Path.StopCamera()                   -- Back to the player
+```
+
+After `Stop`, `Start` sends objects back to their start offset; agents walk on from where they are. To go on from the same place, keep the progress:
+
+```lua
+local at = Path.GetProgress("Mine track")
+Path.Stop("Mine track")
+-- later
+Path.SetProgress("Mine track", at)
+Path.Start("Mine track")
+```
+
+`SetProgress` keeps the start offsets: with `50`, a follower with an offset of 0.25 goes to 75. Given a follower, it puts that one at `percent`, and the others of the same speed move with it. On a stopped path it sets where `Start` begins.
+
+With `faceAlong` `false` the camera keeps the way it looks.
+
+---
+
 ## Particles
 
 Billboard particles from [particle emitters](../editor/particles.md), authored in the editor. Emitters are not made here: a script starts, stops and counts the ones the scene has. An emitter is named by its **object's name**, or by the number `Particles.Find` returned for it. Most emitters sit on objects with no mesh, which have no `Entity` handle to pass, so the name is the way in.
