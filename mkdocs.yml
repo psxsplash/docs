@@ -90,6 +90,7 @@ nav:
     - The Lua Editor: editor/lua-editor.md
     - The Block Editor: editor/block-editor.md
     - UI Canvases: editor/ui-canvas.md
+    - Languages: editor/languages.md
     - Sprite Sheets: editor/sprites.md
     - Particle Emitters: editor/particles.md
     - Tilemaps: editor/tilemaps.md
