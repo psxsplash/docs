@@ -35,6 +35,8 @@ A caption underneath says which culling the scene will use.
 !!! note "The progress bar must be named `loading`"
     The engine fills only a progress bar whose **Name** is exactly `loading`, from 0 to 100 as the scene loads. A bar with any other name stays at its initial value, and the settings warn you. The loading screen is drawn directly while the scene loads, so animation tracks and `UI.SetProgress` do not run on it. **Line** elements are not drawn on it either.
 
+Texts with a key show the player's language, except on the first one after power-on. See [Languages](languages.md#loading-screens).
+
 ## Build scenes
 
 The scenes that Play and Export write, in order. **Add scene** picks from the `.scene` files in the project; the arrows reorder and the **x** takes one out. Play and Export start at scene 0, and `Scene.Load(i)` opens scene *i* of this list. With an empty list, the open scene is written alone.
