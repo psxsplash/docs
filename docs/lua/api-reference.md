@@ -774,7 +774,19 @@ UI.SetFrame(handle, cell)                -- cell 0-255, row by row from the top 
 UI.GetFrame(handle)                      -- Returns the cell, or -1 for a plain Image
 ```
 
-`SetFrame` does nothing on an Image that is not backed by a sheet.
+`SetFrame` does nothing on an Image that is not backed by a sheet. It ends the animation the Image was playing.
+
+### Sheet Animation
+
+An Image backed by a sheet can play the sheet's animations:
+
+```lua
+UI.PlayAnim(handle, name, restart)       -- an animation of the Image's sheet, returns true when it plays
+UI.StopAnim(handle)                      -- the Image keeps the cell it shows
+UI.IsAnimPlaying(handle)                 -- false once an animation that does not loop has ended
+```
+
+Without `name`, `PlayAnim` plays the animation picked in the editor, or the one played last. With `restart` `true` it begins at the first frame, also when it is playing already. It returns `false` for a plain Image, a name no sheet has, or an animation of another sheet. Calling it again for the animation that is playing changes nothing, so a script can call it every frame. An Image that is hidden, or on a hidden canvas, stands still and goes on when it is shown.
 
 ### Color
 

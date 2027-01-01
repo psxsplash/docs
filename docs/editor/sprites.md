@@ -101,3 +101,5 @@ Every function, with its arguments and ranges, is in the [`Sprite` API](../lua/a
 ### HUD sprites
 
 A [UI canvas](ui-canvas.md) Image can show one cell of a sprite sheet instead of its own texture: pick the sheet in the Image's **Sheet** field and click a cell. It draws on the canvas like any element, and Lua switches cells with [`UI.SetFrame`](../lua/api-reference.md#sheet-cell). The sheet is packed once, whether Lua sprites, Images or both use it.
+
+The Image can also play one of the sheet's animations: pick it in **Animation**, below the cells. It plays while the Image is shown, and stands still while the Image or its canvas is hidden. Whether it loops is the animation's own **Loop**. With **Play at start** off the Image shows the cell until a script calls [`UI.PlayAnim`](../lua/api-reference.md#sheet-animation). On the canvas in the editor and on a loading screen the cell is shown, not the animation.
