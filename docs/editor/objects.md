@@ -30,6 +30,14 @@ New objects appear in front of the camera, after the selected object. Dropping a
 
 **Add component** at the bottom of the inspector (or **Object > Add Component...**) adds a component to the selected object. Each component type can be added once per object. Collider and Skinned animation need a Mesh first.
 
+### Copying a component
+
+**Copy component** in the **...** menu of a component's header copies it with all its values. Select another object, or several, and a **Paste** button named after it sits beside **Add component**. ++ctrl+v++ does the same. One undo takes the paste back from all of them.
+
+- An object that has the component already gets a prompt first: **Replace** or **Cancel**.
+- The button is greyed out when none of the objects can take the component, and its tooltip says why. With several selected, those that can take it get it, and the status bar names how many were left out.
+- Files stay shared: a pasted Script runs the same Lua file. A Terrain gets a data file of its own, so sculpting one leaves the other as it is. A Fixed camera comes without its bake, which shows the view from where the first one stands.
+
 ## Transform
 
 **Position** in metres and **Rotation** in degrees, both relative to the parent, and **Scale** per axis. Drag the viewport gizmo or type values. At export, positions are divided by the scene's **GTE scaling** (see [Scene Settings](scene-settings.md#rendering)) into PS1 units, so everything has to sit within 8 x the scaling of the origin: 800 m at the default of 100.
