@@ -81,7 +81,7 @@ The slider at the bottom right tries out another projection distance H (`Camera.
 
 ## Inspector
 
-The selected object's name, its **Start active** switch, then one section per component. Most sections have a switch to turn the component off, and a **...** menu with **Remove component**. **Add component** at the bottom adds another. See [Objects & Components](objects.md).
+The selected object's name, its **Start active** switch, then one section per component. Most sections have a switch to turn the component off, and a **...** menu with **Copy component** and **Remove component**. **Add component** at the bottom adds another. See [Objects & Components](objects.md).
 
 The lock at the top right pins the inspector to the current object, so you can select others (for example to drag them into a field) while it stays put.
 
