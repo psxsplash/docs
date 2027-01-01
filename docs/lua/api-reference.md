@@ -1387,7 +1387,11 @@ Animation.Pause(name)          -- Hold every instance of the named animation
 Animation.Pause()              -- Hold ALL animations
 Animation.Resume(name)         -- Let them go on; without a name, all
 Animation.IsPaused(name)       -- True if an instance is held -> boolean
+Animation.GetFrame(name)       -- The frame it is at, 30 a second, or -1 when it isn't playing -> number
+Animation.SetFrame(name, frame) -- Go on from that frame, paused or not
 ```
+
+`SetFrame` moves what the animation moves at once. Sounds, skin clips and events before that frame are skipped. An animation that isn't playing stays off, so call `Play` first: `Animation.Play("Lift") Animation.SetFrame("Lift", 45)` starts it a second and a half in.
 
 A paused animation keeps its place, its `onComplete` and its loop, and `Animation.IsPlaying` stays `true`. `Animation.Play` of a paused animation starts a second instance; use `Animation.Resume` to go on with the first.
 
