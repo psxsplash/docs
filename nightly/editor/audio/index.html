@@ -1351,6 +1351,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-sound-on-a-prop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A sound on a prop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#playing-a-clip" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2246,6 +2257,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-sound-on-a-prop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A sound on a prop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#playing-a-clip" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2349,8 +2371,16 @@
 <td>The clip is resampled to this at export. Lower takes less sound RAM and sounds duller. 22050 is a good middle.</td>
 </tr>
 <tr>
+<td><strong>Play on start</strong></td>
+<td>The clip plays from the object when the scene starts, without a script, and follows it.</td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td>How loud a <strong>Play on start</strong> sound is up to <strong>Near</strong>, 0 to 128.</td>
+</tr>
+<tr>
 <td><strong>Near</strong>, <strong>Far</strong></td>
-<td>For sounds with a place in the scene (<a href="../../lua/api-reference/#sounds-with-a-place-in-the-scene"><code>Audio.PlayAt</code></a>): full volume up to <strong>Near</strong>, silence from <strong>Far</strong> on, both in metres from the camera. The Scene view shows them as two rings around the selected object. A script can give its own.</td>
+<td>For <strong>Play on start</strong> and sounds a script gives a place in the scene (<a href="../../lua/api-reference/#sounds-with-a-place-in-the-scene"><code>Audio.PlayAt</code></a>): full volume up to <strong>Near</strong>, silence from <strong>Far</strong> on, both in metres from the camera. The Scene view shows them as two rings around the selected object. A script can give its own.</td>
 </tr>
 <tr>
 <td><strong>Loop</strong></td>
@@ -2362,6 +2392,14 @@
 </tr>
 </tbody>
 </table>
+<h2 id="a-sound-on-a-prop">A sound on a prop<a class="headerlink" href="#a-sound-on-a-prop" title="Permanent link">&para;</a></h2>
+<p>For a fire that crackles or a machine that hums, put an <strong>Audio clip</strong> on the object and turn on <strong>Play on start</strong> and <strong>Loop</strong>. It gets quieter with the distance from the camera and moves left and right, and needs no script.</p>
+<ul>
+<li>Each one keeps one of the 24 voices for the whole scene, also where it can't be heard.</li>
+<li>A clip without <strong>Loop</strong> plays once, and only if the camera is closer than <strong>Far</strong> when the scene starts.</li>
+<li>When the object is switched off, the sound goes on from where it was.</li>
+<li>An object that is off when the scene starts plays nothing, and neither do the copies of a <a href="../../lua/api-reference/#spawn-pools">spawn pool</a>. Play those with <code>Audio.PlayAt</code> in <code>onEnable</code>.</li>
+</ul>
 <h2 id="playing-a-clip">Playing a clip<a class="headerlink" href="#playing-a-clip" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">Audio</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="s2">"creak"</span><span class="p">)</span><span class="w">                 </span><span class="c1">-- volume 100, centre</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">Audio</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="s2">"creak"</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">         </span><span class="c1">-- loudest, hard left</span>
