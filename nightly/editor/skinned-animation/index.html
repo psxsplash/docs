@@ -2279,7 +2279,7 @@
 <h1 id="skinned-animation">Skinned Animation<a class="headerlink" href="#skinned-animation" title="Permanent link">&para;</a></h1>
 <p>A skinned mesh is a model with a skeleton. The PS1 skins it <strong>rigidly</strong>: each vertex follows the one joint that influences it most, and the engine draws at most 64 joints per model.</p>
 <h2 id="getting-one-in">Getting one in<a class="headerlink" href="#getting-one-in" title="Permanent link">&para;</a></h2>
-<p>Import a glTF or FBX with a skin (see <a href="../importing/">Importing</a>). The editor keeps the skeleton in the <code>.mesh</code> and writes one <code>models/&lt;name&gt;/&lt;clip&gt;.anim</code> file per animation in the model file. Each clip's <code>name</code> is what Lua plays it by, 1 to 24 characters and unique per object. FBX animations are baked at 30 Hz.</p>
+<p>Import a glTF or FBX with a skin (see <a href="../importing/">Importing</a>). The editor keeps the skeleton in the <code>.mesh</code> and writes one <code>meshes/&lt;name&gt;/&lt;clip&gt;.anim</code> file per animation in the model file. Each clip's <code>name</code> is what Lua plays it by, 1 to 24 characters and unique per object. FBX animations are baked at 30 Hz.</p>
 <p>Place the model, then <strong>Add component &gt; Skinned animation</strong> (it needs a Mesh with a skeleton first).</p>
 <h2 id="the-component">The component<a class="headerlink" href="#the-component" title="Permanent link">&para;</a></h2>
 <table>

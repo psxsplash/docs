@@ -2280,20 +2280,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>models/&lt;name&gt;.mesh</code></td>
+<td><code>meshes/&lt;name&gt;/&lt;name&gt;.mesh</code></td>
 <td>The whole model baked into one mesh, one submesh per material</td>
 </tr>
 <tr>
-<td><code>models/&lt;name&gt;/&lt;node&gt;.mesh</code></td>
+<td><code>meshes/&lt;name&gt;/&lt;node&gt;.mesh</code></td>
 <td>One mesh per node of the model, for placing the parts as separate objects</td>
 </tr>
 <tr>
-<td><code>models/&lt;name&gt;_&lt;n&gt;.png</code></td>
-<td>The base colour textures its materials use</td>
+<td><code>meshes/&lt;name&gt;/&lt;clip&gt;.anim</code></td>
+<td>One file per animation in the file, for <a href="../skinned-animation/">skinned models</a></td>
 </tr>
 <tr>
-<td><code>models/&lt;name&gt;/&lt;clip&gt;.anim</code></td>
-<td>One file per animation in the file, for <a href="../skinned-animation/">skinned models</a></td>
+<td><code>textures/&lt;name&gt;/&lt;name&gt;.png</code></td>
+<td>The base colour texture its materials use, or <code>&lt;name&gt;_&lt;n&gt;.png</code> for several</td>
 </tr>
 <tr>
 <td><code>models/&lt;name&gt;.&lt;ext&gt;.import.json</code></td>
@@ -2301,6 +2301,8 @@
 </tr>
 </tbody>
 </table>
+<p>Folders inside <code>models/</code> carry over: <code>models/weapons/knife.glb</code> writes to <code>meshes/weapons/knife/</code> and <code>textures/weapons/knife/</code>. When those folders hold files already, the import takes <code>knife_2</code>. The place is kept in the import settings, so a renamed or moved model goes on writing there.</p>
+<p>A model imported by an older editor wrote its meshes and textures into <code>models/</code>, and still does when it is imported again.</p>
 <p>Textures larger than 256 texels on a side are scaled down to fit a PS1 texture page. A texture the importer cannot find is a warning, not an error.</p>
 <h3 id="import-settings">Import settings<a class="headerlink" href="#import-settings" title="Permanent link">&para;</a></h3>
 <p>Select a model file in the Project panel and the inspector shows its <strong>Import settings</strong>. Each change re-imports the model and every copy placed in the scene.</p>
