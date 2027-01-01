@@ -8,7 +8,7 @@ A skinned mesh is a model with a skeleton. The PS1 skins it **rigidly**: each ve
 
 ## Getting one in
 
-Import a glTF or FBX with a skin (see [Importing](importing.md)). The editor keeps the skeleton in the `.mesh` and writes one `models/<name>/<clip>.anim` file per animation in the model file. Each clip's `name` is what Lua plays it by, 1 to 24 characters and unique per object. FBX animations are baked at 30 Hz.
+Import a glTF or FBX with a skin (see [Importing](importing.md)). The editor keeps the skeleton in the `.mesh` and writes one `meshes/<name>/<clip>.anim` file per animation in the model file. Each clip's `name` is what Lua plays it by, 1 to 24 characters and unique per object. FBX animations are baked at 30 Hz.
 
 Place the model, then **Add component > Skinned animation** (it needs a Mesh with a skeleton first).
 
