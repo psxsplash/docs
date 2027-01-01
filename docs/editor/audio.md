@@ -16,9 +16,20 @@ Sound effects and music are **audio clips**: WAV files the editor converts to th
 | **Source** | The WAV as it is, and the sound RAM the exported clip takes. |
 | **Name** | What scripts play it by. Starts as the object's name. |
 | **Sample rate** | The clip is resampled to this at export. Lower takes less sound RAM and sounds duller. 22050 is a good middle. |
-| **Near**, **Far** | For sounds with a place in the scene ([`Audio.PlayAt`](../lua/api-reference.md#sounds-with-a-place-in-the-scene)): full volume up to **Near**, silence from **Far** on, both in metres from the camera. The Scene view shows them as two rings around the selected object. A script can give its own. |
+| **Play on start** | The clip plays from the object when the scene starts, without a script, and follows it. |
+| **Volume** | How loud a **Play on start** sound is up to **Near**, 0 to 128. |
+| **Near**, **Far** | For **Play on start** and sounds a script gives a place in the scene ([`Audio.PlayAt`](../lua/api-reference.md#sounds-with-a-place-in-the-scene)): full volume up to **Near**, silence from **Far** on, both in metres from the camera. The Scene view shows them as two rings around the selected object. A script can give its own. |
 | **Loop** | Plays again from the start when it ends, until stopped. |
 | **Trim silence** | Cuts the quiet part at the start, so the sound starts the moment it is triggered. |
+
+## A sound on a prop
+
+For a fire that crackles or a machine that hums, put an **Audio clip** on the object and turn on **Play on start** and **Loop**. It gets quieter with the distance from the camera and moves left and right, and needs no script.
+
+- Each one keeps one of the 24 voices for the whole scene, also where it can't be heard.
+- A clip without **Loop** plays once, and only if the camera is closer than **Far** when the scene starts.
+- When the object is switched off, the sound goes on from where it was.
+- An object that is off when the scene starts plays nothing, and neither do the copies of a [spawn pool](../lua/api-reference.md#spawn-pools). Play those with `Audio.PlayAt` in `onEnable`.
 
 ## Playing a clip
 
