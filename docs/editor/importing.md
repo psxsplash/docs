@@ -14,11 +14,15 @@ To bring a model in, drop the file on the viewport, on a row in the Scene tree (
 
 | File | What it is |
 |------|------------|
-| `models/<name>.mesh` | The whole model baked into one mesh, one submesh per material |
-| `models/<name>/<node>.mesh` | One mesh per node of the model, for placing the parts as separate objects |
-| `models/<name>_<n>.png` | The base colour textures its materials use |
-| `models/<name>/<clip>.anim` | One file per animation in the file, for [skinned models](skinned-animation.md) |
+| `meshes/<name>/<name>.mesh` | The whole model baked into one mesh, one submesh per material |
+| `meshes/<name>/<node>.mesh` | One mesh per node of the model, for placing the parts as separate objects |
+| `meshes/<name>/<clip>.anim` | One file per animation in the file, for [skinned models](skinned-animation.md) |
+| `textures/<name>/<name>.png` | The base colour texture its materials use, or `<name>_<n>.png` for several |
 | `models/<name>.<ext>.import.json` | The import settings, beside the source file |
+
+Folders inside `models/` carry over: `models/weapons/knife.glb` writes to `meshes/weapons/knife/` and `textures/weapons/knife/`. When those folders hold files already, the import takes `knife_2`. The place is kept in the import settings, so a renamed or moved model goes on writing there.
+
+A model imported by an older editor wrote its meshes and textures into `models/`, and still does when it is imported again.
 
 Textures larger than 256 texels on a side are scaled down to fit a PS1 texture page. A texture the importer cannot find is a warning, not an error.
 
