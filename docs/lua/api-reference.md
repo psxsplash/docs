@@ -1851,7 +1851,7 @@ Actor.GetNavRegion(actor)         -- current nav region index, or nil
 Actor.FindPath(actor, target)     -- path to a point or an actor, or nil
 ```
 
-`target` is one table: a Vec3 or an actor handle. The path is a list of `{x, y, z}` points: the centre of each region the actor has to enter, then the target. It is `nil` when no way leads there, when the path crosses more than 32 regions, or when the scene has no navigation regions or more than 256.
+`target` is one table: a Vec3 or an actor handle. The path is a list of `{x, y, z}` points: the corners of the shortest way there, then the target. With nothing in between it's the target alone. It is `nil` when no way leads there, when the path crosses more than 32 regions, or when the scene has no navigation regions or more than 256.
 
 ---
 
