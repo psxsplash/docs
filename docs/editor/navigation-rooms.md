@@ -40,8 +40,10 @@ How high the player jumps is its **Jump height**. Blocks no taller than **Step h
 
 A platform that a [path](paths.md), an [animation or a cutscene](timeline.md) moves takes the player along: lifts, ferries, moving steps. It is set up the same way, with a **Static** collider and the **Platform** switch. The export sees that something moves it and gives its top a region of its own.
 
-- The player jumps onto it and off it. Jumping straight up on a moving platform lands on it again.
-- Its sides don't push the player, and the ground below it stays walkable, so don't let it sweep through places where the player stands.
+- The player jumps onto it and off it, or walks when its top is level with the floor. Jumping straight up on a moving platform lands on it again.
+- Its sides stop the player, and push them out of the way when it moves sideways.
+- The ground below it stays walkable. A lift that comes down on the player pushes them out to the side, so leave room there.
+- Agents don't ride on it, and they walk through its sides.
 - Turning and scaling don't carry the player, only moving does.
 - While the object is switched off, its top is gone too.
 - A scene can have 16 of them. The export warns when a top is too small to stand on.
