@@ -29,6 +29,8 @@ Add it from **Add component** at the bottom of an object's inspector. The object
 | **Start colour** | The tint at birth. 50% grey (`#7F7F7F`) draws the sheet's own colours; brighter doubles them. |
 | **End colour** | The tint at the end of the life. The colour changes evenly from start to end. |
 | **Size** | The billboard's width in metres, 0.01 to 20. Its height follows the cell's shape. |
+| **End size** | The width at the end of the life, 0 to 20. The size changes evenly from **Size** to it. Equal to **Size**, as at first, a particle keeps its size. |
+| **Blend** | How a particle mixes with what is behind it: **Opaque**, **50% (half)**, **Add** (brightens, for fire, sparks and light), **Subtract** (darkens, for smoke and shadow) or **Add 25%**. With **Add**, **Subtract** and **Add 25%**, a particle fades out when its end colour is black. |
 | **Max particles** | The pool: how many of this emitter's particles can be alive at once, 1 to 256. A spawn into a full pool is dropped. |
 | **Looping** | On: emits until `Particles.Stop`. Off: a one-shot emitter that emits for **Duration** each time it plays. |
 | **Duration** | Seconds a one-shot emitter spawns for, 0 to 600. Only shown with **Looping** off. |
