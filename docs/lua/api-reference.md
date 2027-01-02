@@ -2168,9 +2168,19 @@ Particles.Stop(emitter)
 Stops spawning. The live particles finish their lives.
 
 ```lua
+Particles.StopAll()
+```
+Stops every emitter of the scene, as `Stop` does for one.
+
+```lua
 Particles.Clear(emitter)
 ```
 Removes every live particle at once. A playing emitter keeps spawning.
+
+```lua
+Particles.ClearAll()
+```
+Removes the live particles of every emitter.
 
 ```lua
 Particles.Burst(emitter, count)
