@@ -2439,7 +2439,7 @@
 <p>The event hats are the same events as in Lua: <strong>when created</strong> is <code>onCreate</code>, <strong>when the player interacts</strong> is <code>onInteract</code>, and so on. See <a href="../../lua/events/">Event Callbacks</a>. <strong>wait</strong> blocks pause the stack and let the rest of the game run.</p>
 <h2 id="variables">Variables<a class="headerlink" href="#variables" title="Permanent link">&para;</a></h2>
 <p><strong>Make a variable</strong> in the Variables panel, type its name and pick its kind: <strong>Number</strong>, <strong>True-false</strong> or <strong>Text</strong>. A variable belongs to this script. Names take letters, digits and <code>_</code> and cannot start with a digit; names that would clash with Lua keywords, the API tables or the event function names are refused.</p>
-<p>Numbers with decimals are fine in blocks. The generated Lua writes <code>0.5</code> as a fixed-point value for you; see <a href="../../lua/fixed-point/">Fixed-Point Math</a>.</p>
+<p>Numbers with decimals are fine in blocks, from -524287.9998 to 524287.9998. They are <a href="../../lua/fixed-point/">fixed-point numbers</a> in the generated Lua.</p>
 <h2 id="convert-to-lua">Convert to Lua<a class="headerlink" href="#convert-to-lua" title="Permanent link">&para;</a></h2>
 <p>Right-click the script's tab and pick <strong>Convert to Lua...</strong> to turn a blocks file into a Lua file. Every reference to the script follows. It is one way: the editor cannot turn Lua back into blocks, though <strong>Ctrl+Z</strong> undoes the conversion. Do it when a script outgrows blocks.</p>
 <h2 id="what-blocks-do-not-cover">What blocks do not cover<a class="headerlink" href="#what-blocks-do-not-cover" title="Permanent link">&para;</a></h2>

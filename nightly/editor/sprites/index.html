@@ -2473,7 +2473,7 @@
 <p>The engine counts vsyncs at 60 a second from real time, whatever frame rate the scene runs at: a frame time of 6 is 100 ms a cell, a frame time of 2 is 33 ms.</p>
 <p>The preview at the bottom shows the whole sheet with its grid and the selected animation's cells outlined, and next to it the cell the engine would show now, played at the engine's timing. It uses the converted texture, so it shows the PS1 colours at the sheet's bit depth. Every change in the section is one undo step.</p>
 <h2 id="transparency">Transparency<a class="headerlink" href="#transparency" title="Permanent link">&para;</a></h2>
-<p>Sheet textures are converted with cutout on: a texel with alpha below half is transparent, everything else is opaque. There is no partial transparency. At 4 bpp and 8 bpp one palette entry is spent on transparency, so a 4 bpp sheet keeps 15 colours for the picture and an 8 bpp one 255.</p>
+<p>Sheet textures are converted with cutout on: a texel with alpha below half is transparent, everything else is opaque. There is no partial transparency. A sheet without an alpha channel can have a <a href="../materials/#see-through-texels"><strong>Transparent colour</strong></a>. At 4 bpp and 8 bpp one palette entry is spent on transparency, so a 4 bpp sheet keeps 15 colours for the picture and an 8 bpp one 255.</p>
 <h2 id="limits-and-build-errors">Limits and build errors<a class="headerlink" href="#limits-and-build-errors" title="Permanent link">&para;</a></h2>
 <p>The section lists what the build would refuse as you type, and the build stops on the same errors. The last one is only found when the build packs VRAM:</p>
 <ul>

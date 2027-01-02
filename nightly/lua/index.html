@@ -2218,13 +2218,12 @@
 <h1 id="lua-scripting">Lua Scripting<a class="headerlink" href="#lua-scripting" title="Permanent link">&para;</a></h1>
 <p>Lua runs all game logic in psxsplash. Scripts move objects, show UI, play sounds, run cutscenes and load scenes. You can write the Lua yourself in the <a href="../editor/lua-editor/">Lua editor</a>, or build the same logic from blocks in the <a href="../editor/block-editor/">block editor</a>, which writes Lua for you. A scene can mix both.</p>
 <h2 id="this-is-not-standard-lua">This is not standard Lua<a class="headerlink" href="#this-is-not-standard-lua" title="Permanent link">&para;</a></h2>
-<p>The Lua VM on the PS1 uses <strong>fixed-point numbers</strong> instead of floating-point. The PS1 has no floating-point hardware. This changes how you write math:</p>
+<p>The PS1 has no floating-point hardware, so a number with a fraction is a <strong>fixed-point number</strong> here, in steps of 1/4096. This changes how you write math:</p>
 <ul>
-<li><strong>There are no decimal literals.</strong> <code>0.5</code> does not exist.</li>
-<li><strong>Integer division gives integers.</strong> <code>1/2</code> equals <code>0</code>, not <code>0.5</code>.</li>
-<li><strong>Use <code>FixedPoint.new()</code> for fractional values.</strong> It is the only way to get a non-integer number.</li>
+<li><strong>A number with a point has a fraction.</strong> <code>0.5</code> is a half, and <code>1.0</code> is a one that divides into fractions.</li>
+<li><strong>A number without one is a whole number.</strong> <code>1/2</code> equals <code>0</code>, not <code>0.5</code>. Write <code>1.0/2</code> or <code>0.5</code>.</li>
 </ul>
-<p>Read <a href="fixed-point/">Fixed-Point Math</a> before writing scripts. Blocks do this for you: type <code>0.5</code> into a block and the generated Lua uses <code>FixedPoint.new</code>.</p>
+<p><a href="fixed-point/">Fixed-Point Math</a> has the rest.</p>
 <h2 id="where-scripts-go">Where scripts go<a class="headerlink" href="#where-scripts-go" title="Permanent link">&para;</a></h2>
 <p>There are three places a script attaches, and each has its own events.</p>
 <table>

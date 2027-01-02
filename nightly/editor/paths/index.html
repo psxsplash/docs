@@ -2403,7 +2403,7 @@
 <ul>
 <li>The object needs a mesh, and its children stay where they are on the console.</li>
 <li>Don't move the same object with an animation or a cutscene as well.</li>
-<li>An object that moves does not carry the player standing on it.</li>
+<li>To let the player ride on it, give it a <strong>Static</strong> collider with the <a href="../navigation-rooms/#platforms-that-move"><strong>Platform</strong> switch</a> on.</li>
 </ul>
 <p>On the console the object is moved by an <a href="../timeline/">animation</a> that the export makes, with up to 64 keys for one lap. Four objects can share one. A scene holds 16 animations and plays 8 at once, yours included, and the export warns when the paths need more.</p>
 <h3 id="agents">Agents<a class="headerlink" href="#agents" title="Permanent link">&para;</a></h3>

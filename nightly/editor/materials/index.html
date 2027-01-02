@@ -894,6 +894,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#see-through-texels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See-through texels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#blending" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2288,6 +2299,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#see-through-texels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See-through texels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#blending" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2383,6 +2405,10 @@
 </blockquote>
 <p><strong>Convert to 4 bpp</strong> applies it in one undo step. The scene tree marks the object with a warning sign until you do. The suggestion never appears for textures with more than 16 colours; those would lose colour at 4 bpp, and the PS1 preview under the texture field shows exactly how much.</p>
 <p>To change the depth the other way, set <strong>Bit depth for new objects</strong> in the model's <a href="../importing/#import-settings">import settings</a> and re-place the model.</p>
+<h2 id="see-through-texels">See-through texels<a class="headerlink" href="#see-through-texels" title="Permanent link">&para;</a></h2>
+<p>Texels with less than half alpha are not drawn. A mesh does this by itself when its texture has such texels, and so do decals and <a href="../sprites/">sprite sheets</a>; a UI Image needs its <strong>Cutout</strong> switch. At 4 and 8 bpp it takes one palette entry.</p>
+<p>An image without an alpha channel can name a colour that is see-through instead. Set <strong>Transparent colour</strong> under the texture: pick a colour, press <strong>Use #ff00ff</strong> for magenta, or take the colour from the source image with the eyedropper. Only texels of exactly that colour count, so save the image as a PNG without smoothed edges against it.</p>
+<p>The colour belongs to the image: every mesh, sheet, UI image, bitmap font and decal that uses it gets it. SplashEdit keeps it beside the image, in <code>&lt;image&gt;.texture.json</code>. Move or rename the image in the Project panel and the file goes along; keep the two together when you copy them yourself.</p>
 <h2 id="blending">Blending<a class="headerlink" href="#blending" title="Permanent link">&para;</a></h2>
 <p><strong>Blend</strong> sets how a material mixes with what is behind it, for glass, water, smoke or light. It is per material, so a bottle can blend while the label on it stays opaque.</p>
 <table>

@@ -1330,6 +1330,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#platforms-that-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platforms that move
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2315,6 +2326,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#platforms-that-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platforms that move
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2385,6 +2407,17 @@
 <li>The top needs room to stand: wider than twice the player's <strong>Radius</strong> in both directions, or the bake leaves no region on it.</li>
 </ul>
 <p>How high the player jumps is its <strong>Jump height</strong>. Blocks no taller than <strong>Step height</strong> need no switch: the player walks up onto them.</p>
+<h3 id="platforms-that-move">Platforms that move<a class="headerlink" href="#platforms-that-move" title="Permanent link">&para;</a></h3>
+<p>A platform that a <a href="../paths/">path</a>, an <a href="../timeline/">animation or a cutscene</a> moves takes the player along: lifts, ferries, moving steps. It is set up the same way, with a <strong>Static</strong> collider and the <strong>Platform</strong> switch. The export sees that something moves it and gives its top a region of its own.</p>
+<ul>
+<li>The player jumps onto it and off it, or walks when its top is level with the floor. Jumping straight up on a moving platform lands on it again.</li>
+<li>Its sides stop the player, and push them out of the way when it moves sideways.</li>
+<li>The ground below it stays walkable. A lift that comes down on the player pushes them out to the side, so leave room there.</li>
+<li>Agents don't ride on it, and they walk through its sides.</li>
+<li>Turning and scaling don't carry the player, only moving does.</li>
+<li>While the object is switched off, its top is gone too.</li>
+<li>A scene can have 16 of them. The export warns when a top is too small to stand on.</li>
+</ul>
 <h2 id="colliders-and-triggers">Colliders and triggers<a class="headerlink" href="#colliders-and-triggers" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

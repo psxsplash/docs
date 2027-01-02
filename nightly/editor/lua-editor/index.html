@@ -2466,7 +2466,7 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kr">end</span>
 </code></pre></div>
 <h2 id="fixed-point-numbers">Fixed-point numbers<a class="headerlink" href="#fixed-point-numbers" title="Permanent link">&para;</a></h2>
-<p>The PS1 has no floating-point unit, so a decimal like <code>0.5</code> is not a number in these scripts. Read <a href="../../lua/fixed-point/">Fixed-Point Math</a> first. The compile check accepts what the compiler accepts, so it will not flag a script that does the wrong arithmetic.</p>
+<p>The PS1 has no floating-point unit. <code>0.5</code> is a fixed-point number in these scripts, and <code>1/2</code>, two whole numbers, is 0. Read <a href="../../lua/fixed-point/">Fixed-Point Math</a> first: the compile check does not flag a script that does the wrong arithmetic.</p>
 
 
 
