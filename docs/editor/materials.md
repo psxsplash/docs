@@ -30,6 +30,14 @@ When every texture on a mesh has 16 colours or fewer, and 4 bpp would use less V
 
 To change the depth the other way, set **Bit depth for new objects** in the model's [import settings](importing.md#import-settings) and re-place the model.
 
+## See-through texels
+
+Texels with less than half alpha are not drawn. A mesh does this by itself when its texture has such texels, and so do decals and [sprite sheets](sprites.md); a UI Image needs its **Cutout** switch. At 4 and 8 bpp it takes one palette entry.
+
+An image without an alpha channel can name a colour that is see-through instead. Set **Transparent colour** under the texture: pick a colour, press **Use #ff00ff** for magenta, or take the colour from the source image with the eyedropper. Only texels of exactly that colour count, so save the image as a PNG without smoothed edges against it.
+
+The colour belongs to the image: every mesh, sheet, UI image, bitmap font and decal that uses it gets it. SplashEdit keeps it beside the image, in `<image>.texture.json`. Move or rename the image in the Project panel and the file goes along; keep the two together when you copy them yourself.
+
 ## Blending
 
 **Blend** sets how a material mixes with what is behind it, for glass, water, smoke or light. It is per material, so a bottle can blend while the label on it stays opaque.
