@@ -684,6 +684,8 @@
       
         
       
+        
+      
     
     
     
@@ -1346,6 +1348,34 @@
     
   
     Agents (NPCs)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paths
   
 
     
@@ -2302,7 +2332,7 @@
 </tbody>
 </table>
 <p>Folders inside <code>models/</code> carry over: <code>models/weapons/knife.glb</code> writes to <code>meshes/weapons/knife/</code> and <code>textures/weapons/knife/</code>. When those folders hold files already, the import takes <code>knife_2</code>. The place is kept in the import settings, so a renamed or moved model goes on writing there.</p>
-<p>A model imported by an older editor wrote its meshes and textures into <code>models/</code>, and still does when it is imported again.</p>
+<p>A model imported by an older editor wrote its meshes and textures into <code>models/</code>, and still does when it is imported again. To move them, right-click the model in the Project panel, or a folder such as <code>models/</code> for everything in it, and pick <strong>Move imported files to meshes/ and textures/</strong>. Every scene and prefab that uses the files is updated, and Ctrl+Z puts them back.</p>
 <p>Textures larger than 256 texels on a side are scaled down to fit a PS1 texture page. A texture the importer cannot find is a warning, not an error.</p>
 <h3 id="import-settings">Import settings<a class="headerlink" href="#import-settings" title="Permanent link">&para;</a></h3>
 <p>Select a model file in the Project panel and the inspector shows its <strong>Import settings</strong>. Each change re-imports the model and every copy placed in the scene.</p>

@@ -684,6 +684,8 @@
       
         
       
+        
+      
     
     
     
@@ -1401,6 +1403,34 @@
     
   
     Agents (NPCs)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paths
   
 
     
@@ -2488,6 +2518,7 @@
 <p>Every function, with its arguments and ranges, is in the <a href="../../lua/api-reference/#sprite"><code>Sprite</code> API</a>.</p>
 <h3 id="hud-sprites">HUD sprites<a class="headerlink" href="#hud-sprites" title="Permanent link">&para;</a></h3>
 <p>A <a href="../ui-canvas/">UI canvas</a> Image can show one cell of a sprite sheet instead of its own texture: pick the sheet in the Image's <strong>Sheet</strong> field and click a cell. It draws on the canvas like any element, and Lua switches cells with <a href="../../lua/api-reference/#sheet-cell"><code>UI.SetFrame</code></a>. The sheet is packed once, whether Lua sprites, Images or both use it.</p>
+<p>The Image can also play one of the sheet's animations: pick it in <strong>Animation</strong>, below the cells. It plays while the Image is shown, and stands still while the Image or its canvas is hidden. Whether it loops is the animation's own <strong>Loop</strong>. With <strong>Play at start</strong> off the Image shows the cell until a script calls <a href="../../lua/api-reference/#sheet-animation"><code>UI.PlayAnim</code></a>. On the canvas in the editor and on a loading screen the cell is shown, not the animation.</p>
 
 
 
