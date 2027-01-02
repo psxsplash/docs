@@ -2052,6 +2052,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#parts-of-the-engine-a-game-doesnt-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parts of the engine a game doesn't use
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixed-pools" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2366,6 +2377,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#parts-of-the-engine-a-game-doesnt-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parts of the engine a game doesn't use
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixed-pools" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2556,6 +2578,76 @@
 <li><strong>A <a href="../../editor/audio/#songs">song</a></strong>: its patterns while it plays. In a scene whose scripts call <code>Music.Play</code>, also its samples, which pass through main RAM as it starts.</li>
 <li><strong>Lua VM and engine state.</strong></li>
 </ul>
+<h3 id="parts-of-the-engine-a-game-doesnt-use">Parts of the engine a game doesn't use<a class="headerlink" href="#parts-of-the-engine-a-game-doesnt-use" title="Permanent link">&para;</a></h3>
+<p>The engine has every feature in it. When a game starts, the memory of the ones it doesn't use goes to the heap, where the scene and its scripts can have it:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>RAM</th>
+<th>It is used when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Networking</td>
+<td>39 KB</td>
+<td>a script names <code>Net</code></td>
+</tr>
+<tr>
+<td>Movies</td>
+<td>31 KB</td>
+<td>a script names <code>Movie</code></td>
+</tr>
+<tr>
+<td>Shadows</td>
+<td>18 KB</td>
+<td>an object has a shadow</td>
+</tr>
+<tr>
+<td>Skinned meshes</td>
+<td>16 KB</td>
+<td>an object has a skin, or a script names <code>SkinnedAnim</code></td>
+</tr>
+<tr>
+<td>Terrain</td>
+<td>15 KB</td>
+<td>the scene has terrain</td>
+</tr>
+<tr>
+<td>Cutscenes and animations</td>
+<td>14 KB</td>
+<td>the scene has one, or a script names <code>Cutscene</code> or <code>Animation</code></td>
+</tr>
+<tr>
+<td>Songs</td>
+<td>14 KB</td>
+<td>a script names <code>Music</code></td>
+</tr>
+<tr>
+<td>Sprites and tilemaps</td>
+<td>12 KB</td>
+<td>the scene has a sprite sheet or a tilemap, or a script names <code>Sprite</code> or <code>Tile</code></td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>11 KB</td>
+<td>an object has an agent, or a script names <code>Agent</code></td>
+</tr>
+<tr>
+<td>Particles</td>
+<td>5 KB</td>
+<td>an object has an emitter, or a script names <code>Particles</code></td>
+</tr>
+<tr>
+<td>Memory card</td>
+<td>4 KB</td>
+<td>a script names <code>MemCard</code>, or the scene has localised strings</td>
+</tr>
+</tbody>
+</table>
+<p>It counts for the whole game: one scene that uses a feature keeps it for all of them. Comments in a script don't count. The boot logo's 48 KB always go to the heap once it has played.</p>
+<p>The <strong>RAM</strong> meter includes all this, and its tooltip lists the features your game doesn't use. An edit during <strong>Play</strong> that needs one of them isn't sent to the running game. Stop it and press Play again.</p>
 <h3 id="fixed-pools">Fixed pools<a class="headerlink" href="#fixed-pools" title="Permanent link">&para;</a></h3>
 <p>The engine reserves fixed-size pools for these, which is also why the editor enforces the limits:</p>
 <table>
