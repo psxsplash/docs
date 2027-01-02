@@ -774,7 +774,19 @@ UI.SetFrame(handle, cell)                -- cell 0-255, row by row from the top 
 UI.GetFrame(handle)                      -- Returns the cell, or -1 for a plain Image
 ```
 
-`SetFrame` does nothing on an Image that is not backed by a sheet.
+`SetFrame` does nothing on an Image that is not backed by a sheet. It ends the animation the Image was playing.
+
+### Sheet Animation
+
+An Image backed by a sheet can play the sheet's animations:
+
+```lua
+UI.PlayAnim(handle, name, restart)       -- an animation of the Image's sheet, returns true when it plays
+UI.StopAnim(handle)                      -- the Image keeps the cell it shows
+UI.IsAnimPlaying(handle)                 -- false once an animation that does not loop has ended
+```
+
+Without `name`, `PlayAnim` plays the animation picked in the editor, or the one played last. With `restart` `true` it begins at the first frame, also when it is playing already. It returns `false` for a plain Image, a name no sheet has, or an animation of another sheet. Calling it again for the animation that is playing changes nothing, so a script can call it every frame. An Image that is hidden, or on a hidden canvas, stands still and goes on when it is shown.
 
 ### Color
 
@@ -1387,7 +1399,11 @@ Animation.Pause(name)          -- Hold every instance of the named animation
 Animation.Pause()              -- Hold ALL animations
 Animation.Resume(name)         -- Let them go on; without a name, all
 Animation.IsPaused(name)       -- True if an instance is held -> boolean
+Animation.GetFrame(name)       -- The frame it is at, 30 a second, or -1 when it isn't playing -> number
+Animation.SetFrame(name, frame) -- Go on from that frame, paused or not
 ```
+
+`SetFrame` moves what the animation moves at once. Sounds, skin clips and events before that frame are skipped. An animation that isn't playing stays off, so call `Play` first: `Animation.Play("Lift") Animation.SetFrame("Lift", 45)` starts it a second and a half in.
 
 A paused animation keeps its place, its `onComplete` and its loop, and `Animation.IsPlaying` stays `true`. `Animation.Play` of a paused animation starts a second instance; use `Animation.Resume` to go on with the first.
 
@@ -2100,6 +2116,38 @@ Drawing order, 0 (front) to 11; a higher number is drawn as 11. All sprites are 
 
 !!! tip "Unscaled sprites are cheapest"
     A sprite at its cell size and not flipped is drawn as a single GPU sprite. Flipping or a size other than the cell's makes it a textured quad.
+
+---
+
+## Path
+
+Objects, agents and the camera on a [path](../editor/paths.md). A scene without a Path component doesn't have this table.
+
+A path is named by its object's name, or given as the object (`self`, `Entity.Find("Mine track")`). Where it says `who`, the object of a follower also works, for that one alone, and the `Camera` table, for the camera's ride. Progress is a whole number of percent, from 0 to 100.
+
+```lua
+Path.Start(path)                    -- Starts its followers; nothing while they ride
+Path.Stop(path)                     -- They stay where they are
+Path.IsRunning(who)                 -- -> boolean
+Path.GetProgress(who)               -- -> number, or nil for an unknown path or a camera that rides none
+Path.SetProgress(who, percent)
+Path.RideCamera(path, faceAlong)    -- The camera leaves the player and rides, looking along the path
+Path.StopCamera()                   -- Back to the player
+```
+
+After `Stop`, `Start` sends objects back to their start offset; agents walk on from where they are. To go on from the same place, keep the progress:
+
+```lua
+local at = Path.GetProgress("Mine track")
+Path.Stop("Mine track")
+-- later
+Path.SetProgress("Mine track", at)
+Path.Start("Mine track")
+```
+
+`SetProgress` keeps the start offsets: with `50`, a follower with an offset of 0.25 goes to 75. Given a follower, it puts that one at `percent`, and the others of the same speed move with it. On a stopped path it sets where `Start` begins.
+
+With `faceAlong` `false` the camera keeps the way it looks.
 
 ---
 

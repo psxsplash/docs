@@ -22,7 +22,7 @@ To bring a model in, drop the file on the viewport, on a row in the Scene tree (
 
 Folders inside `models/` carry over: `models/weapons/knife.glb` writes to `meshes/weapons/knife/` and `textures/weapons/knife/`. When those folders hold files already, the import takes `knife_2`. The place is kept in the import settings, so a renamed or moved model goes on writing there.
 
-A model imported by an older editor wrote its meshes and textures into `models/`, and still does when it is imported again.
+A model imported by an older editor wrote its meshes and textures into `models/`, and still does when it is imported again. To move them, right-click the model in the Project panel, or a folder such as `models/` for everything in it, and pick **Move imported files to meshes/ and textures/**. Every scene and prefab that uses the files is updated, and Ctrl+Z puts them back.
 
 Textures larger than 256 texels on a side are scaled down to fit a PS1 texture page. A texture the importer cannot find is a warning, not an error.
 
