@@ -8,13 +8,12 @@ Lua runs all game logic in psxsplash. Scripts move objects, show UI, play sounds
 
 ## This is not standard Lua
 
-The Lua VM on the PS1 uses **fixed-point numbers** instead of floating-point. The PS1 has no floating-point hardware. This changes how you write math:
+The PS1 has no floating-point hardware, so a number with a fraction is a **fixed-point number** here, in steps of 1/4096. This changes how you write math:
 
-- **There are no decimal literals.** `0.5` does not exist.
-- **Integer division gives integers.** `1/2` equals `0`, not `0.5`.
-- **Use `FixedPoint.new()` for fractional values.** It is the only way to get a non-integer number.
+- **A number with a point has a fraction.** `0.5` is a half, and `1.0` is a one that divides into fractions.
+- **A number without one is a whole number.** `1/2` equals `0`, not `0.5`. Write `1.0/2` or `0.5`.
 
-Read [Fixed-Point Math](fixed-point.md) before writing scripts. Blocks do this for you: type `0.5` into a block and the generated Lua uses `FixedPoint.new`.
+[Fixed-Point Math](fixed-point.md) has the rest.
 
 ## Where scripts go
 

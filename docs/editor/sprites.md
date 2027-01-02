@@ -39,7 +39,7 @@ The preview at the bottom shows the whole sheet with its grid and the selected a
 
 ## Transparency
 
-Sheet textures are converted with cutout on: a texel with alpha below half is transparent, everything else is opaque. There is no partial transparency. At 4 bpp and 8 bpp one palette entry is spent on transparency, so a 4 bpp sheet keeps 15 colours for the picture and an 8 bpp one 255.
+Sheet textures are converted with cutout on: a texel with alpha below half is transparent, everything else is opaque. There is no partial transparency. A sheet without an alpha channel can have a [**Transparent colour**](materials.md#see-through-texels). At 4 bpp and 8 bpp one palette entry is spent on transparency, so a 4 bpp sheet keeps 15 colours for the picture and an 8 bpp one 255.
 
 ## Limits and build errors
 

@@ -34,7 +34,7 @@ Add a **Follow path** component to the object and pick the **Path**.
 
 - The object needs a mesh, and its children stay where they are on the console.
 - Don't move the same object with an animation or a cutscene as well.
-- An object that moves does not carry the player standing on it.
+- To let the player ride on it, give it a **Static** collider with the [**Platform** switch](navigation-rooms.md#platforms-that-move) on.
 
 On the console the object is moved by an [animation](timeline.md) that the export makes, with up to 64 keys for one lap. Four objects can share one. A scene holds 16 animations and plays 8 at once, yours included, and the export warns when the paths need more.
 

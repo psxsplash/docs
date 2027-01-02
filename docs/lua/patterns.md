@@ -268,7 +268,7 @@ function onButtonPress(self, button)
     if not selected then return end
 
     local pos = self.position
-    local step = FixedPoint.new(1) / 64
+    local step = 1.0 / 64
 
     if button == Input.UP then
         Entity.SetPosition(self, Vec3.new(pos.x, pos.y, pos.z + step))
@@ -284,8 +284,7 @@ function onButtonPress(self, button)
         Entity.SetPosition(self, Vec3.new(pos.x, pos.y - step, pos.z))
     elseif button == Input.SQUARE then
         local rot = Entity.GetRotationY(self)
-        local one = FixedPoint.new(1)
-        Entity.SetRotationY(self, rot + one / 2)  -- Rotate 90 degrees
+        Entity.SetRotationY(self, rot + 0.5)  -- Rotate 90 degrees
     elseif button == Input.TRIANGLE then
         selected = false
         Controls.SetEnabledPlayer1(true)
@@ -318,8 +317,8 @@ Only use onUpdate if you really need to. This example script just demonstrates h
 -- the Player will overwrite these values
 --
 
-local camRotStep = FixedPoint.new(1) / 128
-local camMoveStep = FixedPoint.new(1) / 1024
+local camRotStep = 1.0 / 128
+local camMoveStep = 1.0 / 1024
 
 local savedCamRotation = Vec3.new(0,0,0)
 local savedCamPosition = Vec3.new(0,0,0)
@@ -400,7 +399,7 @@ local savedPlayerPos = Vec3.new(0,0,0)
 local savedPlayerRot = Vec3.new(0,0,0)
 
 -- 1 is 180 Degrees
-local rotStep = FixedPoint.new(1) / 4 
+local rotStep = 0.25
 -- rotStep is 45 degrees
 
 -- Location in world coordinates (int)
@@ -600,7 +599,7 @@ end
 On the shot:
 
 ```lua
-local speed = FixedPoint.new(6) / 1000    -- 0.6 m each 30 fps frame, at a GTE scaling of 100
+local speed = 0.006    -- 0.6 m each 30 fps frame, at a GTE scaling of 100
 local life = 0
 
 function onEnable(self)
@@ -700,9 +699,9 @@ How to convert between the Fixed Point values and raw integers.
 -- FixedPoint and Integer conversion --
 -- Author: Latch
 
-local one = FixedPoint.new(1)
-local half = one / 2              
-local negQuarter = -one / 4       
+local one = 1.0
+local half = 0.5
+local negQuarter = -0.25
 
 function onCreate(self)
         Debug.Log("\n\n ----- To Int Tests -----")
@@ -783,7 +782,7 @@ That is nothing in `onInteract`. In an `onUpdate` that runs on twenty objects it
 
 ```lua
 local getPosition, setPosition = Entity.GetPosition, Entity.SetPosition
-local step = FixedPoint.new(1) / 64
+local step = 1.0 / 64
 local limits = nil
 
 function onCreate(self)
