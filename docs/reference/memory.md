@@ -39,6 +39,28 @@ The numbers come from the same export Play uses, so they follow every edit. The 
 - **A [song](../editor/audio.md#songs)**: its patterns while it plays. In a scene whose scripts call `Music.Play`, also its samples, which pass through main RAM as it starts.
 - **Lua VM and engine state.**
 
+### Parts of the engine a game doesn't use
+
+The engine has every feature in it. When a game starts, the memory of the ones it doesn't use goes to the heap, where the scene and its scripts can have it:
+
+| Feature | RAM | It is used when |
+|---------|-----|-----------------|
+| Networking | 39 KB | a script names `Net` |
+| Movies | 31 KB | a script names `Movie` |
+| Shadows | 18 KB | an object has a shadow |
+| Skinned meshes | 16 KB | an object has a skin, or a script names `SkinnedAnim` |
+| Terrain | 15 KB | the scene has terrain |
+| Cutscenes and animations | 14 KB | the scene has one, or a script names `Cutscene` or `Animation` |
+| Songs | 14 KB | a script names `Music` |
+| Sprites and tilemaps | 12 KB | the scene has a sprite sheet or a tilemap, or a script names `Sprite` or `Tile` |
+| Agents | 11 KB | an object has an agent, or a script names `Agent` |
+| Particles | 5 KB | an object has an emitter, or a script names `Particles` |
+| Memory card | 4 KB | a script names `MemCard`, or the scene has localised strings |
+
+It counts for the whole game: one scene that uses a feature keeps it for all of them. Comments in a script don't count. The boot logo's 48 KB always go to the heap once it has played.
+
+The **RAM** meter includes all this, and its tooltip lists the features your game doesn't use. An edit during **Play** that needs one of them isn't sent to the running game. Stop it and press Play again.
+
 ### Fixed pools
 
 The engine reserves fixed-size pools for these, which is also why the editor enforces the limits:

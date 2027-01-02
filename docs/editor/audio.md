@@ -14,6 +14,7 @@ Sound effects and music are **audio clips**: WAV files the editor converts to th
 |-------|---------|
 | **Clip** | A WAV file. Channels are averaged to mono. |
 | **Source** | The WAV as it is, and the sound RAM the exported clip takes. |
+| **Listen** | **Play** plays the clip the way the console gets it, with its sample rate, the SPU's compression, **Loop**, **Trim silence** and **Volume**. With **Reverb send** on you hear the reverb of the place the object is in: the trigger zone's, the room's or the scene's. A change while it plays starts it again. **Near** and **Far** are not in it. |
 | **Name** | What scripts play it by. Starts as the object's name. |
 | **Sample rate** | The clip is resampled to this at export. Lower takes less sound RAM and sounds duller. 22050 is a good middle. |
 | **Play on start** | The clip plays from the object when the scene starts, without a script, and follows it. |
@@ -21,6 +22,8 @@ Sound effects and music are **audio clips**: WAV files the editor converts to th
 | **Near**, **Far** | For **Play on start** and sounds a script gives a place in the scene ([`Audio.PlayAt`](../lua/api-reference.md#sounds-with-a-place-in-the-scene)): full volume up to **Near**, silence from **Far** on, both in metres from the camera. The Scene view shows them as two rings around the selected object. A script can give its own. |
 | **Loop** | Plays again from the start when it ends, until stopped. |
 | **Trim silence** | Cuts the quiet part at the start, so the sound starts the moment it is triggered. |
+
+In the **Project** panel, every audio file has a small play button on its icon. It plays the file as it is, so you can listen before you use it. One sound plays at a time in the editor.
 
 ## A sound on a prop
 
